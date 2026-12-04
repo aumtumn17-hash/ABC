@@ -1,0 +1,2996 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABC // ARCHITECT BEHAVIOR CRAFT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --ink-primary: #0F172A;
+      --ink-secondary: #475569;
+      --border-hairline: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --accent-blueprint: #0284C7;
+      --accent-alert: #DC2626;
+      --accent-harmony: #059669;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 3px !important;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748B;
+    }
+
+    .architectural-grid {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(to right, #F1F5F9 1px, transparent 1px),
+        linear-gradient(to bottom, #F1F5F9 1px, transparent 1px),
+        linear-gradient(to right, #E2E8F0 1px, transparent 1px),
+        linear-gradient(to bottom, #E2E8F0 1px, transparent 1px);
+      background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .studio-shadow {
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+    }
+
+    .toast-shadow {
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+    }
+
+    .tab-btn {
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background-color: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+
+    .typology-card {
+      transition: all 0.15s ease;
+    }
+    .typology-card.active {
+      border-color: #0284C7;
+      background-color: #F0F9FF;
+      box-shadow: inset 3px 0 0 #0284C7;
+    }
+
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-toast {
+      animation: slideUpFade 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-xs selection:bg-sky-700 selection:text-white">
+
+  <!-- ==================== TOP ARCHITECTURAL STUDIO HEADER ==================== -->
+  <header class="border-b border-slate-200 bg-white px-3.5 py-2 flex flex-wrap items-center justify-between gap-2.5 sticky top-0 z-30 studio-shadow">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-slate-900 text-white flex items-center justify-center font-mono-tech font-bold text-xs tracking-tight shrink-0 border border-slate-900">
+        ABC
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-mono-tech font-bold text-xs tracking-wider text-slate-900">ABC // ARCHITECT BEHAVIOR CRAFT</span>
+          <span class="hidden sm:inline-block px-1.5 py-0.5 bg-sky-50 text-sky-800 border border-sky-200 font-mono-tech text-[9px] font-semibold">ACADEMIC STUDIO EDITION</span>
+        </div>
+        <div id="hdrSubtitle" class="text-[11px] text-slate-500 mt-0.5">
+          ระบบวิเคราะห์พฤติกรรมผู้ใช้อาคารและการวางผังโปรแกรมมิ่งเชิงสถาปัตยกรรม • พัฒนาโดย อาจารย์ณัชชา โลหะพิริยกุล
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Controls -->
+    <div class="flex flex-wrap items-center gap-2">
+      <!-- Bilingual Toggle [ ไทย | EN ] -->
+      <div class="flex items-center border border-slate-300 bg-slate-50 p-0.5 font-mono-tech text-[11px] font-semibold">
+        <button id="btnLangTH" class="px-2 py-0.5 bg-slate-900 text-white transition-colors">ไทย</button>
+        <button id="btnLangEN" class="px-2 py-0.5 text-slate-700 hover:text-slate-900 transition-colors">EN</button>
+      </div>
+
+      <!-- 16 Studio Presets Selector -->
+      <div class="flex items-center border border-slate-300 bg-white">
+        <span id="lblPresetTag" class="px-2 py-1 bg-slate-100 border-r border-slate-300 font-mono-tech text-[10px] font-semibold text-slate-700">โจทย์สตูดิโอ</span>
+        <select id="presetSelect" class="px-2.5 py-1 text-xs font-medium bg-white text-slate-900 focus:outline-none max-w-[210px] sm:max-w-[310px] cursor-pointer"></select>
+      </div>
+
+      <!-- Live Programming Metrics -->
+      <div class="hidden xl:flex items-center border border-slate-300 divide-x divide-slate-200 font-mono-tech text-[11px] bg-white">
+        <div class="px-2 py-1" title="Target Capacity">
+          <span class="text-slate-400">CAP:</span> <span id="hdrCap" class="font-semibold text-slate-900">250</span>
+        </div>
+        <div class="px-2 py-1" title="Circulation Allowance">
+          <span class="text-slate-400">CIRC:</span> <span id="hdrCircPct" class="font-semibold text-slate-900">28%</span>
+        </div>
+        <div class="px-2 py-1" title="Net Usable Area">
+          <span class="text-slate-400">NET:</span> <span id="hdrNetArea" class="font-semibold text-slate-900">0</span>m²
+        </div>
+        <div class="px-2 py-1" title="Gross Floor Area">
+          <span class="text-slate-400">GFA:</span> <span id="hdrGfaArea" class="font-semibold text-sky-700">0</span>m²
+        </div>
+        <div class="px-2 py-1 bg-slate-900 text-white">
+          <span class="text-slate-400">AUDIT:</span> <span id="hdrScore" class="font-bold">100</span>
+        </div>
+      </div>
+
+      <button id="btnCitations" class="px-2.5 py-1 border border-slate-300 bg-white hover:border-slate-900 hover:bg-slate-50 text-slate-900 transition-colors font-medium text-[11px] flex items-center gap-1.5">
+        <span class="text-sky-700">▤</span> <span id="lblCitationsBtn">บรรณานุกรมตำรา</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN 3-PANEL ARCHITECTURAL WORKSPACE ==================== -->
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-53px)]">
+
+    <!-- ==================== LEFT PANEL: STEP 0, STEP 1, STEP 2, STEP 3 (3 COLS) ==================== -->
+    <aside class="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col bg-white lg:h-[calc(100vh-53px)] overflow-y-auto">
+
+      <!-- STEP 0: PROJECT CHARTER & PROGRAMMING SCOPE -->
+      <div class="p-3 border-b border-slate-200 bg-slate-50/80">
+        <div class="flex items-center justify-between gap-1 mb-2">
+          <div class="flex items-center gap-1.5 font-semibold text-[11px] text-slate-900">
+            <span class="px-1.5 py-0.5 bg-slate-900 text-white font-mono-tech text-[9px]">STEP 0</span>
+            <span id="lblStep0Title">การกำหนดขอบเขตและกรอบโปรแกรมมิ่งโครงการ</span>
+          </div>
+        </div>
+
+        <div class="space-y-2 bg-white p-2.5 border border-slate-200 studio-shadow">
+          <div>
+            <label id="lblProjName" class="block font-mono-tech text-[9px] font-semibold text-slate-500 uppercase mb-0.5">ชื่อโครงการ (PROJECT TITLE)</label>
+            <input type="text" id="inProjectTitle" disabled class="w-full border border-slate-300 bg-white px-2 py-1 text-[11px] font-semibold text-slate-900 disabled:bg-slate-50 disabled:text-slate-800 focus:outline-none focus:border-sky-600">
+          </div>
+
+          <div class="grid grid-cols-12 gap-1.5">
+            <div class="col-span-6">
+              <label id="lblTypology" class="block font-mono-tech text-[9px] font-semibold text-slate-500 uppercase mb-0.5">ประเภทอาคาร</label>
+              <select id="inBuildingTypology" disabled class="w-full border border-slate-300 bg-white px-1.5 py-1 text-[10px] font-medium disabled:bg-slate-50 focus:outline-none focus:border-sky-600">
+                <option value="Learning & Youth Hub">Learning &amp; Youth Hub</option>
+                <option value="Residential">Residential / Live-Work</option>
+                <option value="Commercial & F&B">Commercial &amp; F&amp;B</option>
+                <option value="Hospitality">Hospitality &amp; Resort</option>
+                <option value="Cultural & Museum">Cultural &amp; Museum</option>
+                <option value="Education">Education &amp; Childcare</option>
+                <option value="Performing Arts">Performing Arts</option>
+                <option value="Culinary">Culinary Institute</option>
+                <option value="Healthcare">Healthcare / Sterile</option>
+                <option value="Transit-Oriented Mixed-Use">Transit Mixed-Use</option>
+                <option value="Urban District">Urban Masterplan</option>
+              </select>
+            </div>
+            <div class="col-span-3">
+              <label id="lblCapInput" class="block font-mono-tech text-[9px] font-semibold text-slate-500 mb-0.5">ความจุ (คน)</label>
+              <input type="number" id="inCapacity" disabled min="1" max="5000" value="250" class="w-full border border-slate-300 bg-white px-1.5 py-1 font-mono-tech text-[10px] disabled:bg-slate-50 focus:outline-none focus:border-sky-600">
+            </div>
+            <div class="col-span-3">
+              <label id="lblCircInput" class="block font-mono-tech text-[9px] font-semibold text-slate-500 mb-0.5">สัญจร %</label>
+              <input type="number" id="inCircPercent" disabled min="10" max="50" value="28" class="w-full border border-slate-300 bg-white px-1.5 py-1 font-mono-tech text-[10px] disabled:bg-slate-50 focus:outline-none focus:border-sky-600">
+            </div>
+          </div>
+
+          <div id="typologyRuleBox" class="p-2 bg-sky-50/70 border border-sky-200 text-[10px] text-sky-950 leading-snug">
+            ข้อกำหนดหลัก: เชื่อมต่อโครงข่ายรถไฟฟ้า MRT และแยกโซนใช้เสียงสูงออกจากพื้นที่อ่านหนังสือเงียบ
+          </div>
+
+          <div class="flex justify-end pt-0.5">
+            <button id="btnToggleCharterLock" class="w-full py-1 px-2 border border-slate-900 bg-slate-900 text-white hover:bg-slate-800 text-[10px] font-semibold transition-colors">
+              แก้ไขขอบเขตโครงการ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 1: OCCUPANT PROFILES, ACTIVITIES & 24H SCHEDULE -->
+      <div class="p-3 border-b border-slate-200">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="font-semibold text-[11px] text-slate-900 flex items-center gap-1.5">
+            <span class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 text-slate-800 font-mono-tech text-[9px]">STEP 1</span>
+            <span id="lblStep1Title">กลุ่มผู้ใช้อาคาร กิจกรรม และเวลา 24 ชม.</span>
+          </h2>
+          <button id="btnToggleAddPersona" class="px-2 py-0.5 border border-sky-700 bg-sky-700 text-white hover:bg-sky-800 text-[10px] font-medium transition-colors">
+            + เพิ่มกลุ่มผู้ใช้อาคาร
+          </button>
+        </div>
+
+        <!-- Custom Occupant Profile Form -->
+        <form id="formAddPersona" class="hidden mb-2.5 p-2.5 border border-slate-300 bg-slate-50 space-y-2 studio-shadow">
+          <div id="lblFormPersonaTitle" class="font-semibold text-[10px] text-slate-900 border-b border-slate-200 pb-1">
+            เพิ่มข้อมูลกลุ่มผู้ใช้อาคารและตารางกิจกรรม
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <input type="text" id="inPersonaTH" placeholder="ชื่อกลุ่มผู้ใช้อาคาร (ไทย)" required class="border border-slate-300 bg-white px-2 py-1 text-[11px]">
+            <input type="text" id="inPersonaEN" placeholder="Occupant Role (EN)" required class="border border-slate-300 bg-white px-2 py-1 text-[11px]">
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+            <div>
+              <label class="block font-mono-tech text-[9px] text-slate-500 mb-0.5">ประเภทกิจกรรม (ACTIVITY)</label>
+              <select id="inActivityType" class="w-full border border-slate-300 bg-white px-1.5 py-1">
+                <option value="Collaborative">🛠️ Maker / Collaborative</option>
+                <option value="Focused">🤫 Silent Focus / Study</option>
+                <option value="Social">☕ Social / Public Chill</option>
+                <option value="Service">🧹 Service / BOH Logistics</option>
+                <option value="Rest">🛏️ Rest / Care Recovery</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-mono-tech text-[9px] text-slate-500 mb-0.5">เสียง &amp; ความเป็นส่วนตัว</label>
+              <div class="grid grid-cols-2 gap-1">
+                <select id="inPersonaAcoustic" class="border border-slate-300 bg-white px-1 py-1">
+                  <option value="Silent">🔇 เงียบ</option>
+                  <option value="Ambient" selected>🔉 ปกติ</option>
+                  <option value="Loud">🔊 เสียงดัง</option>
+                </select>
+                <select id="inPersonaPrivacy" class="border border-slate-300 bg-white px-1 py-1 font-mono-tech">
+                  <option value="1">L1</option>
+                  <option value="2" selected>L2</option>
+                  <option value="3">L3</option>
+                  <option value="4">L4</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-1 font-mono-tech text-[10px]">
+            <div>
+              <label class="block text-[9px] text-slate-500">เริ่มกิจกรรม</label>
+              <input type="number" id="inActStart" min="0" max="23" value="9" class="w-full border border-slate-300 bg-white px-1.5 py-0.5">
+            </div>
+            <div>
+              <label class="block text-[9px] text-slate-500">สิ้นสุด</label>
+              <input type="number" id="inActEnd" min="1" max="24" value="18" class="w-full border border-slate-300 bg-white px-1.5 py-0.5">
+            </div>
+            <div>
+              <label class="block text-[9px] text-slate-500">เริ่มพักผ่อน</label>
+              <input type="number" id="inRestStart" min="0" max="23" placeholder="-" class="w-full border border-slate-300 bg-white px-1.5 py-0.5">
+            </div>
+            <div>
+              <label class="block text-[9px] text-slate-500">สิ้นสุดพัก</label>
+              <input type="number" id="inRestEnd" min="1" max="24" placeholder="-" class="w-full border border-slate-300 bg-white px-1.5 py-0.5">
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3 text-[10px] text-slate-700">
+            <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="inPersonaOdor" class="accent-slate-900"><span>💨 มีกลิ่น/ควัน</span></label>
+            <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="inPersonaSterile" class="accent-slate-900"><span>✚ ต้องการปลอดเชื้อ</span></label>
+            <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="inPersonaOneWay" class="accent-slate-900"><span>↻ เดินทางเดียว</span></label>
+          </div>
+          <div>
+            <label class="block font-mono-tech text-[9px] text-slate-500 mb-1">พื้นที่ที่เข้าใช้งาน (ASSIGNED SPACES)</label>
+            <div id="personaSpaceCheckboxes" class="grid grid-cols-2 gap-1 max-h-24 overflow-y-auto p-1.5 bg-white border border-slate-200 text-[10px]"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <input type="text" id="inConstraintTH" placeholder="ข้อกำหนดเชิงพฤติกรรม (ไทย)" class="border border-slate-300 bg-white px-2 py-1 text-[11px]">
+            <input type="text" id="inConstraintEN" placeholder="Behavioral Constraint (EN)" class="border border-slate-300 bg-white px-2 py-1 text-[11px]">
+          </div>
+          <div class="flex justify-end gap-1.5 pt-1">
+            <button type="button" id="btnCancelPersona" class="px-2.5 py-1 border border-slate-300 bg-white text-[10px] font-medium">ยกเลิก</button>
+            <button type="submit" class="px-3 py-1 bg-slate-900 text-white text-[10px] font-semibold">บันทึกข้อมูลผู้ใช้</button>
+          </div>
+        </form>
+
+        <!-- Timeline Legend -->
+        <div class="flex items-center justify-between font-mono-tech text-[9px] text-slate-500 mb-1.5">
+          <span>24-HOUR SCHEDULE</span>
+          <div class="flex items-center gap-2.5">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 bg-slate-900 inline-block"></span><span id="lblActLegend">ช่วงทำกิจกรรม</span></span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 bg-sky-600 inline-block"></span><span id="lblRestLegend">ช่วงพักผ่อน</span></span>
+          </div>
+        </div>
+
+        <div id="personaContainer" class="space-y-2"></div>
+      </div>
+
+      <!-- STEP 2: USER-TEMPORAL INTERACTION CLUSTERING -->
+      <div class="p-3 border-b border-slate-200 bg-slate-50/50">
+        <div class="flex items-center justify-between mb-1.5">
+          <h2 class="font-semibold text-[11px] text-slate-900 flex items-center gap-1.5">
+            <span class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 text-slate-800 font-mono-tech text-[9px]">STEP 2</span>
+            <span id="lblStep2Title">การวิเคราะห์ความสัมพันธ์ผู้ใช้อาคาร</span>
+          </h2>
+          <button id="btnViewUserNetwork" class="font-mono-tech text-[9px] font-semibold text-sky-700 hover:underline">
+            ดูแผนภาพ ↗
+          </button>
+        </div>
+        <div id="userClustersSummary" class="space-y-1.5 text-[10px]"></div>
+      </div>
+
+      <!-- STEP 3: SPACE PROGRAMMING & ENVIRONMENTAL / MEP SPECS -->
+      <div class="p-3 flex-1">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="font-semibold text-[11px] text-slate-900 flex items-center gap-1.5">
+            <span class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 text-slate-800 font-mono-tech text-[9px]">STEP 3</span>
+            <span id="lblStep3Title">รายการพื้นที่ใช้สอยและงานระบบอาคาร</span>
+          </h2>
+          <button id="btnToggleAddSpace" class="px-2 py-0.5 border border-sky-700 bg-sky-700 text-white hover:bg-sky-800 text-[10px] font-medium transition-colors">
+            + เพิ่มรายการพื้นที่ใช้สอย
+          </button>
+        </div>
+
+        <!-- Custom Space Node Form -->
+        <form id="formAddSpace" class="hidden mb-2.5 p-2.5 border border-slate-300 bg-slate-50 space-y-2 studio-shadow">
+          <div id="lblFormSpaceTitle" class="font-semibold text-[10px] text-slate-900 border-b border-slate-200 pb-1">
+            เพิ่มรายการพื้นที่ใช้สอยและสภาวะแวดล้อมทางกายภาพ
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <input type="text" id="inSpaceTH" placeholder="ชื่อพื้นที่ใช้สอย (ไทย)" required class="border border-slate-300 bg-white px-2 py-1 text-[11px]">
+            <input type="text" id="inSpaceEN" placeholder="Spatial Node Name (EN)" required class="border border-slate-300 bg-white px-2 py-1 text-[11px]">
+          </div>
+          <div class="grid grid-cols-3 gap-1 text-[10px]">
+            <div>
+              <label class="block font-mono-tech text-[9px] text-slate-500">กลุ่มโซน (ZONE)</label>
+              <select id="inSpaceZone" class="w-full border border-slate-300 bg-white px-1 py-1">
+                <option value="Public">Public</option>
+                <option value="Semi-Public">Semi-Public</option>
+                <option value="Private">Private</option>
+                <option value="Service">Service</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-mono-tech text-[9px] text-slate-500">พื้นที่สุทธิ (m²)</label>
+              <input type="number" id="inSpaceArea" min="4" max="2000" value="45" required class="w-full border border-slate-300 bg-white px-1.5 py-1 font-mono-tech">
+            </div>
+            <div>
+              <label class="block font-mono-tech text-[9px] text-slate-500">ระดับชั้นวางผัง</label>
+              <select id="inSpaceLevel" class="w-full border border-slate-300 bg-white px-1 py-1">
+                <option value="Ground">⬇ ชั้นล่าง (Ground)</option>
+                <option value="Upper">⬆ ชั้นบน (Upper)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-1 text-[10px]">
+            <div>
+              <label class="block font-mono-tech text-[9px] text-slate-500">ความเป็นส่วนตัว</label>
+              <select id="inSpacePrivacy" class="w-full border border-slate-300 bg-white px-1 py-1 font-mono-tech">
+                <option value="1">L1</option>
+                <option value="2" selected>L2</option>
+                <option value="3">L3</option>
+                <option value="4">L4</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-mono-tech text-[9px] text-slate-500">สายสัญจร</label>
+              <select id="inSpaceFlow" class="w-full border border-slate-300 bg-white px-1 py-1 font-mono-tech">
+                <option value="FOH" selected>FOH</option>
+                <option value="BOH">BOH</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-mono-tech text-[9px] text-slate-500">สภาวะแสง</label>
+              <select id="inSpaceDaylight" class="w-full border border-slate-300 bg-white px-1 py-1">
+                <option value="Daylight" selected>☀ แสงธรรมชาติ</option>
+                <option value="DarkBox">◼ คุมแสงทึบ</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-1 text-[10px]">
+            <div>
+              <label class="block font-mono-tech text-[9px] text-slate-500">สุขอนามัย (HYGIENE)</label>
+              <select id="inSpaceHygiene" class="w-full border border-slate-300 bg-white px-1 py-1">
+                <option value="Normal" selected>ปกติ (Normal)</option>
+                <option value="Sterile">ปลอดเชื้อ (Sterile)</option>
+                <option value="Contaminated">ปนเปื้อน/ขยะ (Dirty)</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap items-end gap-2 pb-1 text-[10px] text-slate-700">
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="inSpaceSpan" class="accent-slate-900"><span>⊞ ช่วงเสากว้าง</span></label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="inSpaceFlex" class="accent-slate-900"><span>↻ ปรับเปลี่ยนได้</span></label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="inSpaceWet" class="accent-slate-900"><span>💧 ระบบท่อน้ำ</span></label>
+            </div>
+          </div>
+          <div class="flex justify-end gap-1.5 pt-1">
+            <button type="button" id="btnCancelSpace" class="px-2.5 py-1 border border-slate-300 bg-white text-[10px] font-medium">ยกเลิก</button>
+            <button type="submit" class="px-3 py-1 bg-slate-900 text-white text-[10px] font-semibold">เพิ่มพื้นที่ใช้สอย</button>
+          </div>
+        </form>
+
+        <!-- 4-Zone Legend -->
+        <div class="grid grid-cols-4 gap-1 mb-2 text-[9px] font-mono-tech text-center">
+          <div class="border border-amber-300 bg-amber-50 text-amber-900 py-0.5 font-semibold">PUBLIC</div>
+          <div class="border border-sky-300 bg-sky-50 text-sky-900 py-0.5 font-semibold">SEMI-PUB</div>
+          <div class="border border-emerald-300 bg-emerald-50 text-emerald-900 py-0.5 font-semibold">PRIVATE</div>
+          <div class="border border-slate-300 bg-slate-100 text-slate-800 py-0.5 font-semibold">SERVICE</div>
+        </div>
+
+        <div id="spatialNodesContainer" class="space-y-1.5"></div>
+      </div>
+    </aside>
+
+    <!-- ==================== CENTER VIEWPORT: PERSISTENT THEORY BAR + 4 MODES (6 COLS) ==================== -->
+    <section class="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col bg-white lg:h-[calc(100vh-53px)]">
+
+      <!-- MECHANISM A: PERSISTENT ACTIVE THEORY & REFERENCE BAR -->
+      <div class="border-b border-sky-200 bg-sky-50/90 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-1.5 py-0.5 bg-sky-700 text-white font-mono-tech font-semibold text-[9px] shrink-0">ทฤษฎีอ้างอิง</span>
+          <span id="persistentTheoryText" class="text-sky-950 font-medium truncate">
+            Peña &amp; Parshall (2012), Problem Seeking, pp. 112–120 — การวิเคราะห์ความสัมพันธ์เชิงพื้นที่จากพฤติกรรมและเวลา
+          </span>
+        </div>
+        <button id="btnPersistentInspect" class="px-2 py-0.5 bg-white border border-sky-300 hover:border-sky-700 text-sky-900 font-medium text-[10px] transition-colors shrink-0">
+          เปิดอ่านสาระสำคัญและเลขหน้าตำรา ↗
+        </button>
+      </div>
+
+      <!-- Viewport Mode Switcher Tabs -->
+      <div class="border-b border-slate-200 px-3 py-1.5 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center border border-slate-300 bg-white p-0.5 gap-0.5">
+          <button data-tab="userNet" id="tabUserNet" class="tab-btn px-2 py-1 text-[11px] font-medium transition-colors">
+            0. ความสัมพันธ์ผู้ใช้ &amp; เวลา
+          </button>
+          <button data-tab="bubble" id="tabBubble" class="tab-btn active px-2 py-1 text-[11px] font-medium transition-colors">
+            1. แผนภาพความสัมพันธ์ 2 มิติ
+          </button>
+          <button data-tab="matrix" id="tabMatrix" class="tab-btn px-2 py-1 text-[11px] font-medium transition-colors">
+            2. ตารางเมทริกซ์ Peña
+          </button>
+          <button data-tab="three" id="tabThree" class="tab-btn px-2 py-1 text-[11px] font-medium transition-colors">
+            3. ปริมาตรอาคาร 3 มิติ
+          </button>
+        </div>
+
+        <!-- Contextual Canvas Controls -->
+        <div id="userNetControls" class="hidden font-mono-tech text-[10px] text-slate-600">
+          👥 CO-PRESENCE • 🔄 SEQUENTIAL • ⚡ CLASH
+        </div>
+        <div id="bubbleControls" class="flex items-center gap-2 text-[10px] text-slate-700">
+          <label class="flex items-center gap-1 cursor-pointer select-none">
+            <input type="checkbox" id="chkFlowArrows" checked class="accent-sky-700">
+            <span class="font-mono-tech">FOH/BOH</span>
+          </label>
+          <label class="flex items-center gap-1 cursor-pointer select-none">
+            <input type="checkbox" id="chkLinkBadges" checked class="accent-sky-700">
+            <span id="lblShowBadges">ป้ายที่มาของเส้น</span>
+          </label>
+          <button id="btnResetPhysics" class="px-2 py-0.5 border border-slate-300 bg-white hover:border-slate-900 font-mono-tech text-[10px]">
+            จัดสมดุลผัง
+          </button>
+        </div>
+        <div id="matrixControls" class="hidden font-mono-tech text-[10px] text-slate-600">
+          ● A (+5) → ◐ E (+3) → ○ I (+1) → · O (0) → ✕ X (-5) → ⚡ XX (-10)
+        </div>
+        <div id="threeControls" class="hidden font-mono-tech text-[10px] text-slate-600">
+          DRAG: ORBIT 360° • SCROLL: ZOOM
+        </div>
+      </div>
+
+      <!-- Canvas / Matrix Display Area -->
+      <div class="relative flex-1 min-h-[440px] architectural-grid overflow-hidden">
+
+        <!-- TAB 0: User-Activity-Time Clustering Network -->
+        <div id="viewUserNet" class="hidden absolute inset-0">
+          <canvas id="userNetCanvas"></canvas>
+          <div class="absolute bottom-3 left-3 bg-white/95 border border-slate-300 px-2.5 py-1.5 text-[10px] pointer-events-none space-y-1 studio-shadow">
+            <div id="lblUserNetLegend" class="font-semibold text-slate-900">สัญลักษณ์การวิเคราะห์ความสัมพันธ์ของผู้ใช้อาคาร</div>
+            <div class="flex flex-wrap items-center gap-3 text-slate-700">
+              <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-emerald-600 inline-block"></span> 👥 ใช้งานร่วมกัน (Co-Presence)</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-0.5 border-b-2 border-dashed border-sky-600 inline-block"></span> 🔄 ส่งต่อบริการ (Sequential)</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-red-600 inline-block"></span> ⚡ เวลา/เสียงขัดแย้ง (Clash)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 1: 2D Spatial Bubble Diagram -->
+        <div id="viewBubble" class="absolute inset-0">
+          <canvas id="bubbleCanvas"></canvas>
+          <div id="linkTooltip" class="hidden absolute z-20 bg-slate-900 text-white px-2.5 py-1.5 text-[10px] pointer-events-none max-w-xs toast-shadow"></div>
+          <div class="absolute bottom-3 left-3 bg-white/95 border border-slate-300 px-2.5 py-1.5 text-[10px] pointer-events-none space-y-1 studio-shadow">
+            <div id="lblCanvasLegendTitle" class="font-semibold text-slate-900">คำอธิบายสัญลักษณ์แผนภาพเชิงพื้นที่</div>
+            <div class="flex flex-wrap items-center gap-2.5 text-slate-600 font-mono-tech text-[9px]">
+              <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-sky-600 inline-block"></span> FOH</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-red-600 inline-block"></span> BOH</span>
+              <span>[L1–L4] Privacy</span>
+              <span>☀ Daylight</span>
+              <span>⬇ Ground</span>
+              <span>⊞ Span</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Peña Half-Matrix -->
+        <div id="viewMatrix" class="hidden absolute inset-0 overflow-auto bg-white p-4">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+            <div>
+              <div id="lblMatrixTitle" class="font-semibold text-xs text-slate-900">ตารางเมทริกซ์แสดงระดับความสัมพันธ์เชิงพื้นที่ (PEÑA CLOSENESS MATRIX)</div>
+              <div id="lblMatrixSub" class="text-[11px] text-slate-500">คลิกที่ช่องตารางเพื่อปรับระดับความสัมพันธ์ ระบบจะคำนวณสมดุลแรงดึงดูดและตรวจสอบข้อขัดแย้งทันที</div>
+            </div>
+            <div class="flex flex-wrap gap-1 font-mono-tech text-[10px]">
+              <span class="px-1.5 py-0.5 bg-emerald-50 text-emerald-900 border border-emerald-300">● A (+5)</span>
+              <span class="px-1.5 py-0.5 bg-sky-50 text-sky-900 border border-sky-300">◐ E (+3)</span>
+              <span class="px-1.5 py-0.5 bg-slate-100 text-slate-800 border border-slate-300">○ I (+1)</span>
+              <span class="px-1.5 py-0.5 bg-white text-slate-500 border border-slate-200">· O (0)</span>
+              <span class="px-1.5 py-0.5 bg-amber-50 text-amber-900 border border-amber-400">✕ X (-5)</span>
+              <span class="px-1.5 py-0.5 bg-red-50 text-red-900 border border-red-400 font-bold">⚡ XX (-10)</span>
+            </div>
+          </div>
+          <div id="matrixTableContainer" class="overflow-x-auto"></div>
+        </div>
+
+        <!-- TAB 3: 3D Ching Massing -->
+        <div id="viewThree" class="hidden absolute inset-0 bg-slate-50">
+          <div id="threeContainer" class="w-full h-full"></div>
+          <div class="absolute top-3 left-3 bg-white/95 border border-slate-300 px-3 py-2 text-[10px] pointer-events-none studio-shadow">
+            <div class="font-mono-tech font-bold text-slate-900" id="threeOverlayTitle">TYPOLOGY 01: LINEAR / COURTYARD SPINE</div>
+            <div class="text-slate-600 mt-0.5" id="threeOverlaySub">Francis D.K. Ching (2014) — Architecture: Form, Space, and Order, p. 358</div>
+          </div>
+        </div>
+
+        <!-- MECHANISM B: CONTEXTUAL REFERENCE POP-UP CARD (INTERACTIVE TOAST DRAWER) -->
+        <div id="refToastCard" class="hidden absolute bottom-3 right-3 z-30 w-72 sm:w-80 bg-white border border-slate-900 p-3 toast-shadow animate-toast">
+          <div class="flex items-start justify-between gap-2 border-b border-slate-200 pb-1.5">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 bg-sky-600 inline-block"></span>
+              <span id="toastBadge" class="font-mono-tech font-bold text-[9px] text-sky-800 uppercase">ACADEMIC REFERENCE</span>
+            </div>
+            <button id="btnCloseToast" class="text-slate-400 hover:text-slate-900 font-mono-tech text-xs leading-none">✕</button>
+          </div>
+          <div id="toastBookTitle" class="font-semibold text-[11px] text-slate-900 mt-1.5">
+            Peña &amp; Parshall (2012) — Problem Seeking
+          </div>
+          <div id="toastReason" class="text-[10px] text-slate-600 mt-1 leading-relaxed">
+            ใช้เกณฑ์การจำแนกพื้นที่สุทธิ (Net Area) และสัดส่วนพื้นที่ทางสัญจร (Circulation Factor) ตามประเภทอาคาร
+          </div>
+          <div class="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between">
+            <span id="toastPages" class="font-mono-tech text-[9px] text-slate-500">pp. 12–48</span>
+            <button id="btnToastOpenBook" class="px-2 py-0.5 bg-slate-900 text-white hover:bg-sky-800 text-[10px] font-medium transition-colors">
+              เปิดอ่านสาระสำคัญและเลขหน้าตำรา
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== RIGHT PANEL: AUDITOR & 3 CHING TYPOLOGIES (3 COLS) ==================== -->
+    <aside class="lg:col-span-3 flex flex-col bg-white lg:h-[calc(100vh-53px)] overflow-y-auto">
+      <!-- Architectural Logic & Conflict Auditor -->
+      <div class="p-3 border-b border-slate-200">
+        <div class="flex items-center justify-between mb-2">
+          <h2 id="lblAuditorHeader" class="font-semibold text-[11px] text-slate-900 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-sky-700" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l6.5 12H1.5L8 1.5z"/><line x1="8" y1="6" x2="8" y2="9.5"/><circle cx="8" cy="11.5" r="0.6" fill="currentColor"/></svg>
+            <span>ระบบประเมินและตรวจสอบข้อขัดแย้งเชิงสถาปัตยกรรม</span>
+          </h2>
+          <span id="auditScoreBadge" class="font-mono-tech text-[11px] font-bold px-2 py-0.5 bg-emerald-600 text-white">
+            100 / 100
+          </span>
+        </div>
+
+        <div class="w-full h-1.5 bg-slate-100 mb-2.5 overflow-hidden">
+          <div id="auditScoreBar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 100%"></div>
+        </div>
+
+        <div id="auditLogContainer" class="space-y-1.5 max-h-[220px] overflow-y-auto pr-0.5"></div>
+      </div>
+
+      <!-- 3 Viable Spatial Typologies (Ching) -->
+      <div class="p-3 flex-1 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h2 id="lblTypologiesHeader" class="font-semibold text-[11px] text-slate-900">
+              ทางเลือกการจัดวางผังและปริมาตรอาคาร 3 รูปแบบ
+            </h2>
+            <span class="font-mono-tech text-[9px] text-slate-400">CHING (2014)</span>
+          </div>
+
+          <div class="space-y-2" id="typologyList">
+            <!-- Option 1: Linear Spine -->
+            <div data-typology="linear" class="typology-card active border border-slate-200 p-2 cursor-pointer hover:border-slate-400">
+              <div class="flex items-start gap-2.5">
+                <svg class="w-14 h-10 shrink-0 border border-slate-200 bg-white p-1" viewBox="0 0 56 40">
+                  <rect x="4" y="14" width="10" height="12" fill="#F59E0B" stroke="#0F172A" stroke-width="1"/>
+                  <rect x="18" y="14" width="10" height="12" fill="#0EA5E9" stroke="#0F172A" stroke-width="1"/>
+                  <rect x="32" y="14" width="10" height="12" fill="#10B981" stroke="#0F172A" stroke-width="1"/>
+                  <rect x="44" y="8" width="8" height="24" fill="#475569" stroke="#0F172A" stroke-width="1"/>
+                  <line x1="14" y1="20" x2="32" y2="20" stroke="#0F172A" stroke-width="1.5"/>
+                </svg>
+                <div>
+                  <div class="font-mono-tech font-bold text-[10px] text-slate-900">01. LINEAR / COURTYARD SPINE</div>
+                  <div id="lblTypo1Desc" class="text-[10px] text-slate-600 mt-0.5">จัดเรียงลำดับการเข้าถึงตามแกนเส้นตรงจาก Public → Private โดยมีแนวบริการ BOH ขนาบแยกส่วน</div>
+                  <div class="font-mono-tech text-[9px] text-sky-700 mt-0.5">Ching (2014), p. 358</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Option 2: Central Core -->
+            <div data-typology="central" class="typology-card border border-slate-200 p-2 cursor-pointer hover:border-slate-400">
+              <div class="flex items-start gap-2.5">
+                <svg class="w-14 h-10 shrink-0 border border-slate-200 bg-white p-1" viewBox="0 0 56 40">
+                  <rect x="22" y="14" width="12" height="12" fill="#0F172A"/>
+                  <rect x="6" y="6" width="12" height="10" fill="#F59E0B" stroke="#0F172A" stroke-width="1"/>
+                  <rect x="38" y="6" width="12" height="10" fill="#0EA5E9" stroke="#0F172A" stroke-width="1"/>
+                  <rect x="6" y="24" width="12" height="10" fill="#475569" stroke="#0F172A" stroke-width="1"/>
+                  <rect x="38" y="24" width="12" height="10" fill="#10B981" stroke="#0F172A" stroke-width="1"/>
+                  <line x1="18" y1="14" x2="22" y2="16" stroke="#0F172A" stroke-width="1"/>
+                  <line x1="38" y1="14" x2="34" y2="16" stroke="#0F172A" stroke-width="1"/>
+                </svg>
+                <div>
+                  <div class="font-mono-tech font-bold text-[10px] text-slate-900">02. CENTRAL CORE / CONCENTRIC</div>
+                  <div id="lblTypo2Desc" class="text-[10px] text-slate-600 mt-0.5">รวมแกนสัญจรแนวดิ่งไว้ศูนย์กลาง ลดระยะทางเดินหนีไฟสูงสุดและเพิ่มประสิทธิภาพพื้นที่</div>
+                  <div class="font-mono-tech text-[9px] text-sky-700 mt-0.5">Ching (2014), p. 352</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Option 3: Clustered & Split-Level -->
+            <div data-typology="clustered" class="typology-card border border-slate-200 p-2 cursor-pointer hover:border-slate-400">
+              <div class="flex items-start gap-2.5">
+                <svg class="w-14 h-10 shrink-0 border border-slate-200 bg-white p-1" viewBox="0 0 56 40">
+                  <rect x="5" y="20" width="13" height="14" fill="#F59E0B" stroke="#0F172A" stroke-width="1"/>
+                  <rect x="22" y="8" width="12" height="12" fill="#0EA5E9" stroke="#0F172A" stroke-width="1"/>
+                  <rect x="38" y="18" width="13" height="15" fill="#10B981" stroke="#0F172A" stroke-width="1"/>
+                  <path d="M18 25 L22 16 M34 16 L38 24" stroke="#0F172A" stroke-width="1.2" stroke-dasharray="2,1"/>
+                </svg>
+                <div>
+                  <div class="font-mono-tech font-bold text-[10px] text-slate-900">03. CLUSTERED &amp; SPLIT-LEVEL</div>
+                  <div id="lblTypo3Desc" class="text-[10px] text-slate-600 mt-0.5">แยกกลุ่มอาคารย่อยคั่นด้วยคอร์ทสีเขียวและการเล่นระดับ ลดการรบกวนข้ามโซน</div>
+                  <div class="font-mono-tech text-[9px] text-sky-700 mt-0.5">Ching (2014), p. 370</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="typologyNarrative" class="mt-2.5 p-2.5 bg-slate-50 border border-slate-200 text-[11px] text-slate-700 leading-relaxed"></div>
+        </div>
+
+        <!-- Export Deliverables Buttons -->
+        <div class="mt-3 pt-2.5 border-t border-slate-200 grid grid-cols-2 gap-1.5">
+          <button id="btnExportBrief" class="py-2 px-2 bg-slate-900 text-white font-mono-tech text-[10px] font-semibold hover:bg-slate-800 transition-colors flex items-center justify-center gap-1">
+            <span>↗</span> <span>EXPORT JSON</span>
+          </button>
+          <button id="btnExportCsv" class="py-2 px-2 border border-slate-300 bg-white text-slate-900 font-mono-tech text-[10px] font-semibold hover:border-slate-900 transition-colors flex items-center justify-center gap-1">
+            <span>⊞</span> <span>EXPORT CSV</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ==================== MODAL 1: ACADEMIC BIBLIOGRAPHY & STUDY VIEWER ==================== -->
+  <div id="citationsModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-[1px] z-50 flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-900 max-w-3xl w-full max-h-[85vh] flex flex-col toast-shadow">
+      <div class="px-4 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+        <div>
+          <div class="font-semibold text-xs text-slate-900">บรรณานุกรมตำราวิชาการและมาตรฐานกฎหมายควบคุมอาคาร (ACADEMIC BIBLIOGRAPHY)</div>
+          <div id="lblCitationsSub" class="text-[11px] text-slate-500">รายการเอกสารอ้างอิงทางทฤษฎีสถาปัตยกรรมที่ใช้เป็นฐานการคำนวณในระบบ ABC</div>
+        </div>
+        <button id="btnCloseCitations" class="w-7 h-7 border border-slate-300 bg-white hover:border-slate-900 font-mono-tech font-bold text-slate-700">✕</button>
+      </div>
+      <div id="citationsScrollBody" class="p-4 overflow-y-auto space-y-2.5 text-xs leading-relaxed">
+        <div id="cite-pena" class="border border-slate-200 p-3 transition-colors">
+          <div class="font-bold text-slate-900">1. Peña, W. M., &amp; Parshall, S. A. (2012). <em>Problem Seeking: An Architectural Programming Primer</em> (5th ed.). John Wiley &amp; Sons.</div>
+          <div class="text-slate-600 mt-1">• <strong>หน้าอ้างอิงสำคัญ (pp. 12–48, 112–125):</strong> หลักการวิเคราะห์ 4 มิติ (Function, Form, Economy, Time), การคำนวณพื้นที่สุทธิต่อพื้นที่รวม (Net-to-Gross) และตาราง Closeness Rating Matrix (A, E, I, O, U, X, XX)</div>
+        </div>
+        <div id="cite-duerk" class="border border-slate-200 p-3 transition-colors">
+          <div class="font-bold text-slate-900">2. Duerk, D. P. (1993). <em>Architectural Programming: Information Organizing for Design</em>. Van Nostrand Reinhold.</div>
+          <div class="text-slate-600 mt-1">• <strong>หน้าอ้างอิงสำคัญ (pp. 65–94):</strong> กระบวนการแปลงกิจกรรมสู่ Space Issue, ข้อกำหนดสมรรถนะอาคาร (Performance Requirements) และสัมประสิทธิ์พื้นที่ส่วนกลาง (Unassigned Area Factor)</div>
+        </div>
+        <div id="cite-hall" class="border border-slate-200 p-3 transition-colors">
+          <div class="font-bold text-slate-900">3. Hall, E. T. (1966). <em>The Hidden Dimension</em>. Anchor Books.</div>
+          <div class="text-slate-600 mt-1">• <strong>หน้าอ้างอิงสำคัญ (pp. 113–129):</strong> ทฤษฎีระยะห่างทางพฤติกรรมและจิตวิทยา (Proxemics) 4 ระดับ ได้แก่ Intimate (0–0.45 ม.), Personal (0.45–1.20 ม.), Social (1.20–3.60 ม.) และ Public (&gt;3.60 ม.)</div>
+        </div>
+        <div id="cite-neufert" class="border border-slate-200 p-3 transition-colors">
+          <div class="font-bold text-slate-900">4. Neufert, E., &amp; Neufert, P. (2019). <em>Architects' Data</em> (5th ed.). Wiley-Blackwell.</div>
+          <div class="text-slate-600 mt-1">• <strong>หน้าอ้างอิงสำคัญ (pp. 32–60, 140–155):</strong> เกณฑ์มิติพื้นที่มาตรฐาน ระยะดิ่งสุทธิ (Clear Ceiling Height), การพึ่งพาแสงธรรมชาติ (Daylight Dependency) และมาตรฐานการออกแบบเพื่อทุกคน (Universal Design Ø1.50 ม.)</div>
+        </div>
+        <div id="cite-panero" class="border border-slate-200 p-3 transition-colors">
+          <div class="font-bold text-slate-900">5. Panero, J., &amp; Zelnik, M. (1979). <em>Human Dimension and Interior Space</em>. Architectural Press.</div>
+          <div class="text-slate-600 mt-1">• <strong>หน้าอ้างอิงสำคัญ (pp. 70–115):</strong> การยศาสตร์และสัดส่วนร่างกายมนุษย์ขณะทำกิจกรรม (Anthropometrics &amp; Activity Clearance Envelopes)</div>
+        </div>
+        <div id="cite-ching" class="border border-slate-200 p-3 transition-colors">
+          <div class="font-bold text-slate-900">6. Ching, F. D. K. (2014). <em>Architecture: Form, Space, and Order</em> (4th ed.). John Wiley &amp; Sons.</div>
+          <div class="text-slate-600 mt-1">• <strong>หน้าอ้างอิงสำคัญ (pp. 240–305, 352–375):</strong> รูปแบบทางสัญจร (Circulation-to-Space) และหลักการจัดองค์ประกอบมวลอาคาร 3 มิติ (Centralized p. 352, Linear p. 358, Clustered p. 370)</div>
+        </div>
+        <div id="cite-code" class="border border-slate-200 p-3 transition-colors">
+          <div class="font-bold text-slate-900">7. กฎกระทรวง ฉบับที่ 33 และ ฉบับที่ 55 (พ.ศ. 2522) ตาม พ.ร.บ. ควบคุมอาคาร &amp; NFPA 101 Life Safety Code</div>
+          <div class="text-slate-600 mt-1">• <strong>ข้อกำหนดกฎหมายบังคับ:</strong> ระยะทางเดินหนีไฟสูงสุด (Maximum Travel Distance ≤ 30–45 ม.), ความกว้างช่องทางเดินและบันไดหนีไฟ และการแยกส่วนปลอดเชื้อ/ขยะอันตราย</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-300 p-3 text-[11px] text-slate-700">
+          <strong>ผู้พัฒนาและเรียบเรียงทางวิชาการ:</strong> อาจารย์ณัชชา โลหะพิริยกุล สาขาวิชาสถาปัตยกรรม คณะวิศวกรรมศาสตร์และสถาปัตยกรรมศาสตร์ มหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ ศูนย์นนทบุรี
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: EXPORT BRIEF / CSV ==================== -->
+  <div id="exportModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-[1px] z-50 flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-900 max-w-2xl w-full max-h-[85vh] flex flex-col toast-shadow">
+      <div class="px-4 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+        <div id="lblExportModalTitle" class="font-semibold text-xs text-slate-900">รายงานข้อมูลโปรแกรมมิ่งทางสถาปัตยกรรม (EXPORT)</div>
+        <button id="btnCloseExport" class="w-7 h-7 border border-slate-300 bg-white hover:border-slate-900 font-mono-tech font-bold text-slate-700">✕</button>
+      </div>
+      <div class="p-4 overflow-y-auto flex-1">
+        <textarea id="exportTextOutput" readonly class="w-full h-72 p-3 border border-slate-300 font-mono-tech text-[11px] bg-slate-50 focus:outline-none"></textarea>
+      </div>
+      <div class="px-4 py-3 border-t border-slate-200 bg-slate-50 flex justify-between items-center">
+        <span id="copyFeedback" class="font-mono-tech text-[11px] text-emerald-700 font-semibold"></span>
+        <div class="flex gap-2">
+          <button id="btnCopyBrief" class="px-3 py-1.5 border border-slate-300 bg-white hover:border-slate-900 font-mono-tech text-[11px] font-semibold">
+            COPY TO CLIPBOARD
+          </button>
+          <button id="btnDownloadFile" class="px-3 py-1.5 bg-slate-900 text-white hover:bg-slate-800 font-mono-tech text-[11px] font-semibold">
+            DOWNLOAD FILE
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. BILINGUAL DICTIONARY & INTERACTIVE THEORY REFERENCE ENGINE
+     * ============================================================================
+     */
+    let currentLang = "TH";
+    let exportFormat = "JSON";
+    let isCharterLocked = true;
+    let activeTheoryCiteId = "cite-pena";
+    let toastTimeout = null;
+
+    const THEORY_CATALOG = {
+      charter: {
+        citeId: "cite-pena",
+        badgeTH: "อ้างอิงการกำหนดกรอบโครงการ",
+        badgeEN: "PROJECT CHARTER REFERENCE",
+        bookTH: "Peña & Parshall (2012) & Duerk (1993)",
+        bookEN: "Peña & Parshall (2012) & Duerk (1993)",
+        reasonTH: "คำนวณสัดส่วนพื้นที่สุทธิต่อพื้นที่รวม (Net-to-Gross Area) และค่าเผื่อพื้นที่ส่วนกลาง (Unassigned Space Factor) ตามประเภทอาคาร",
+        reasonEN: "Calculating Net-to-Gross Floor Area (GFA) and Unassigned Circulation Factor per building typology.",
+        pages: "Problem Seeking pp. 12–48 • Duerk p. 82"
+      },
+      userNet: {
+        citeId: "cite-hall",
+        badgeTH: "อ้างอิงทฤษฎีพฤติกรรมและระยะห่าง",
+        badgeEN: "PROXEMICS & SCHEDULE REFERENCE",
+        bookTH: "Edward T. Hall (1966) & Panero & Zelnik (1979)",
+        bookEN: "Edward T. Hall (1966) & Panero & Zelnik (1979)",
+        reasonTH: "วิเคราะห์ความซ้อนทับของช่วงเวลาและระดับระยะห่างทางจิตวิทยา (Proxemics L1–L4) เพื่อจัดกลุ่มความสัมพันธ์ของผู้ใช้อาคาร",
+        reasonEN: "Analyzing temporal schedule overlaps and Proxemics thresholds (L1–L4) to cluster occupant interactions.",
+        pages: "The Hidden Dimension pp. 113–129"
+      },
+      bubble: {
+        citeId: "cite-pena",
+        badgeTH: "อ้างอิงแผนภาพความสัมพันธ์เชิงพื้นที่",
+        badgeEN: "BUBBLE DIAGRAMMING REFERENCE",
+        bookTH: "Peña & Parshall (2012) — Problem Seeking",
+        bookEN: "Peña & Parshall (2012) — Problem Seeking",
+        reasonTH: "แปลงผลการจัดกลุ่มผู้ใช้อาคารและตารางเวลา ให้เป็นเส้นเชื่อมและสัญลักษณ์ความสัมพันธ์เชิงพื้นที่ (A, E, I, O, X, XX)",
+        reasonEN: "Translating occupant temporal clusters into spatial adjacency links and behavioral symbols (A, E, I, O, X, XX).",
+        pages: "Problem Seeking pp. 112–120"
+      },
+      spaceEnv: {
+        citeId: "cite-neufert",
+        badgeTH: "อ้างอิงมาตรฐานสภาวะแวดล้อมและงานระบบ",
+        badgeEN: "ENVIRONMENTAL & MEP STANDARDS",
+        bookTH: "Ernst Neufert (2019) — Architects' Data (5th ed.)",
+        bookEN: "Ernst Neufert (2019) — Architects' Data (5th ed.)",
+        reasonTH: "กำหนดเกณฑ์การพึ่งพาแสงธรรมชาติ (Daylight), ช่วงเสาโครงสร้าง (Long-Span), ระดับชั้นวางผัง และการซ้อนแนวดิ่งของงานระบบเปียก (Wet-Core)",
+        reasonEN: "Enforcing daylight dependency, structural clear-span, ground/upper level allocation, and vertical wet-core stacking.",
+        pages: "Architects' Data pp. 32–60, 140–155"
+      },
+      matrix: {
+        citeId: "cite-code",
+        badgeTH: "อ้างอิงตารางความสัมพันธ์และกฎหมายอาคาร",
+        badgeEN: "MATRIX & SAFETY CODE REFERENCE",
+        bookTH: "Peña Matrix (2012) & กฎกระทรวงฯ ฉบับที่ 33/55",
+        bookEN: "Peña Matrix (2012) & NFPA 101 / TBC 33/55",
+        reasonTH: "ตรวจสอบความขัดแย้งข้ามสายสัญจร (FOH/BOH), การป้องกันเสียง/กลิ่น และระยะทางหนีไฟสูงสุดตามกฎหมายควบคุมอาคาร",
+        reasonEN: "Auditing FOH/BOH cross-circulation, acoustic/olfactory isolation, and maximum egress travel distance.",
+        pages: "Peña p. 118 • กฎกระทรวงฯ 33/55"
+      },
+      three: {
+        citeId: "cite-ching",
+        badgeTH: "อ้างอิงทฤษฎีรูปทรงและองค์ประกอบ 3 มิติ",
+        badgeEN: "SPATIAL ORGANIZATION REFERENCE",
+        bookTH: "Francis D.K. Ching (2014) — Form, Space, and Order",
+        bookEN: "Francis D.K. Ching (2014) — Form, Space, and Order",
+        reasonTH: "สังเคราะห์มวลอาคาร 3 มิติ 3 ทางเลือก: Linear Spine (p. 358), Central Core (p. 352) และ Clustered Pavilions (p. 370)",
+        reasonEN: "Synthesizing 3D massing archetypes: Linear Spine (p. 358), Central Core (p. 352), and Clustered Pavilions (p. 370).",
+        pages: "Form, Space & Order pp. 352–375"
+      }
+    };
+
+    const I18N = {
+      TH: {
+        subtitle: "ระบบวิเคราะห์พฤติกรรมผู้ใช้อาคารและการวางผังโปรแกรมมิ่งเชิงสถาปัตยกรรม • พัฒนาโดย อาจารย์ณัชชา โลหะพิริยกุล",
+        presetTag: "โจทย์สตูดิโอ",
+        citationsBtn: "บรรณานุกรมตำรา",
+        persistentInspect: "เปิดอ่านสาระสำคัญและเลขหน้าตำรา ↗",
+        step0Title: "การกำหนดขอบเขตและกรอบโปรแกรมมิ่งโครงการ",
+        projName: "ชื่อโครงการ (PROJECT TITLE)",
+        typology: "ประเภทอาคาร",
+        capInput: "ความจุ (คน)",
+        circInput: "สัญจร %",
+        lockBtn: "แก้ไขขอบเขตโครงการ",
+        unlockBtn: "ยืนยันขอบเขตโครงการ",
+        step1Title: "กลุ่มผู้ใช้อาคาร กิจกรรม และเวลา 24 ชม.",
+        addPersonaBtn: "+ เพิ่มกลุ่มผู้ใช้อาคาร",
+        formPersonaTitle: "เพิ่มข้อมูลกลุ่มผู้ใช้อาคารและตารางกิจกรรม",
+        actLegend: "ช่วงทำกิจกรรม",
+        restLegend: "ช่วงพักผ่อน",
+        step2Title: "การวิเคราะห์ความสัมพันธ์ผู้ใช้อาคาร",
+        step3Title: "รายการพื้นที่ใช้สอยและงานระบบอาคาร",
+        addSpaceBtn: "+ เพิ่มรายการพื้นที่ใช้สอย",
+        formSpaceTitle: "เพิ่มรายการพื้นที่ใช้สอยและสภาวะแวดล้อมทางกายภาพ",
+        tabUserNet: "0. ความสัมพันธ์ผู้ใช้ & เวลา",
+        tabBubble: "1. แผนภาพความสัมพันธ์ 2 มิติ",
+        tabMatrix: "2. ตารางเมทริกซ์ Peña",
+        tabThree: "3. ปริมาตรอาคาร 3 มิติ",
+        showBadges: "ป้ายที่มาของเส้น",
+        resetPhysics: "จัดสมดุลผัง",
+        userNetLegend: "สัญลักษณ์การวิเคราะห์ความสัมพันธ์ของผู้ใช้อาคาร",
+        canvasLegendTitle: "คำอธิบายสัญลักษณ์แผนภาพเชิงพื้นที่",
+        matrixTitle: "ตารางเมทริกซ์แสดงระดับความสัมพันธ์เชิงพื้นที่ (PEÑA CLOSENESS MATRIX)",
+        matrixSub: "คลิกที่ช่องตารางเพื่อปรับระดับความสัมพันธ์ ระบบจะคำนวณสมดุลแรงดึงดูดและตรวจสอบข้อขัดแย้งทันที",
+        auditorHeader: "ระบบประเมินและตรวจสอบข้อขัดแย้งเชิงสถาปัตยกรรม",
+        typologiesHeader: "ทางเลือกการจัดวางผังและปริมาตรอาคาร 3 รูปแบบ",
+        typo1Desc: "จัดเรียงลำดับการเข้าถึงตามแกนเส้นตรงจาก Public → Private โดยมีแนวบริการ BOH ขนาบแยกส่วน",
+        typo2Desc: "รวมแกนสัญจรแนวดิ่งไว้ศูนย์กลาง ลดระยะทางเดินหนีไฟสูงสุดและเพิ่มประสิทธิภาพพื้นที่",
+        typo3Desc: "แยกกลุ่มอาคารย่อยคั่นด้วยคอร์ทสีเขียวและการเล่นระดับ ลดการรบกวนข้ามโซน",
+        cleanTitle: "✓ โครงสร้างโซนนิ่งและทางสัญจรผ่านเกณฑ์มาตรฐาน (CLEAN ZONING)",
+        cleanDesc: "ไม่พบการซ้อนทับของเส้นทางสัญจร FOH/BOH หรือการละเมิดระยะห่างทางเสียง เวลา และสุขอนามัย พร้อมพัฒนาสู่ผังบริเวณ",
+        citationsSub: "รายการเอกสารอ้างอิงทางทฤษฎีสถาปัตยกรรมที่ใช้เป็นฐานการคำนวณในระบบ ABC",
+        typologyNarratives: {
+          linear: "จัดเรียงลำดับการเข้าถึงตามแนวแกนเส้นตรง (Sequential Progression) แยกแนวบริการ BOH ขนานด้านหลังเพื่อป้องกันการซ้อนทับของทางสัญจร (Cross-Circulation) อ้างอิง Ching (2014), p. 358",
+          central: "รวมแกนสัญจรแนวดิ่งไว้ศูนย์กลาง (Vertical Core Anchor) ลดระยะทางเดินหนีไฟสูงสุด (Maximum Egress Travel Distance) และเพิ่มประสิทธิภาพการใช้พื้นที่ อ้างอิง Ching (2014), p. 352",
+          clustered: "แยกกลุ่มก้อนพื้นที่ใช้สอยออกจากกันด้วยคอร์ทสีเขียวและการเล่นระดับ (Split-Level) ใช้ช่องว่างธรรมชาติเป็นตัวกรองเสียงและความเป็นส่วนตัว อ้างอิง Ching (2014), p. 370"
+        }
+      },
+      EN: {
+        subtitle: "Behavioral-First Architectural Programming Engine • Developed by Lecturer Natcha Lohapiriyakul",
+        presetTag: "STUDIO PRESET",
+        citationsBtn: "Academic Bibliography",
+        persistentInspect: "Inspect Textbook & Pages ↗",
+        step0Title: "PROJECT CHARTER & PROGRAMMING SCOPE",
+        projName: "PROJECT TITLE",
+        typology: "TYPOLOGY",
+        capInput: "CAPACITY",
+        circInput: "CIRC %",
+        lockBtn: "Edit Project Scope",
+        unlockBtn: "Confirm Project Scope",
+        step1Title: "OCCUPANT PROFILES, ACTIVITIES & 24H SCHEDULE",
+        addPersonaBtn: "+ Add Occupant",
+        formPersonaTitle: "ADD OCCUPANT PROFILE & ACTIVITY SCHEDULE",
+        actLegend: "ACTIVE",
+        restLegend: "REST",
+        step2Title: "USER-TEMPORAL INTERACTION CLUSTERING",
+        step3Title: "SPACE PROGRAMMING & ENVIRONMENTAL SPECS",
+        addSpaceBtn: "+ Add Spatial Node",
+        formSpaceTitle: "ADD SPATIAL NODE & ENVIRONMENTAL SPECS",
+        tabUserNet: "0. User-Temporal Network",
+        tabBubble: "1. 2D Spatial Bubble",
+        tabMatrix: "2. Peña Half-Matrix",
+        tabThree: "3. 3D Massing Synthesis",
+        showBadges: "Link Provenance",
+        resetPhysics: "Re-Layout",
+        userNetLegend: "USER-ACTIVITY-TIME CLUSTERING LEGEND",
+        canvasLegendTitle: "SPATIAL BUBBLE DIAGRAM LEGEND",
+        matrixTitle: "PEÑA CLOSENESS RATING MATRIX (INTERACTIVE)",
+        matrixSub: "Click any cell to cycle spatial closeness ratings. Spring equilibrium and conflict audits update live.",
+        auditorHeader: "ARCHITECTURAL LOGIC & CONFLICT AUDITOR",
+        typologiesHeader: "3 VIABLE SPATIAL MASSING TYPOLOGIES",
+        typo1Desc: "Sequential axis from Public → Private with parallel separated BOH service spine.",
+        typo2Desc: "Centralized vertical circulation core minimizing maximum egress travel distance.",
+        typo3Desc: "Discrete functional pods separated by green courts and split-level topography.",
+        cleanTitle: "✓ CLEAN ZONING & CIRCULATION COMPLIANCE",
+        cleanDesc: "Zero FOH/BOH cross-circulation or temporal/acoustic/hygiene breaches detected. Ready for schematic site design.",
+        citationsSub: "Peer-reviewed architectural standards and life-safety building codes embedded in ABC",
+        typologyNarratives: {
+          linear: "Sequential spatial progression along a primary circulation spine with a parallel isolated BOH service corridor preventing cross-circulation (Ching, 2014, p. 358).",
+          central: "Concentric layout anchored around a central vertical circulation core, optimizing net-to-gross efficiency and minimizing egress travel distance (Ching, 2014, p. 352).",
+          clustered: "Articulated pavilion clusters buffered by micro-climate courtyards and split-level transitions for superior acoustic and visual privacy (Ching, 2014, p. 370)."
+        }
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 2. COMPLETE 16 BILINGUAL STUDIO PRESETS (STUDIO I – THESIS)
+     * ============================================================================
+     */
+    const STUDIO_PRESETS = {
+      P01: {
+        id: "P01", level: "STUDIO I", typology: "Residential", capacity: 12, circPct: 15,
+        titleTH: "01. ศาลาพักผ่อนและพื้นที่ไตร่ตรองสเกลมนุษย์",
+        titleEN: "01. Micro-Pavilion & Contemplation Shelter",
+        ruleTH: "เปิดรับแสงธรรมชาติและมุมมองภูมิทัศน์ 100% ปราศจากสิ่งกีดขวางสายตา (Neufert)",
+        ruleEN: "100% passive daylight & unobstructed landscape vista (Neufert)",
+        personas: [
+          { id: "U1", roleTH: "ผู้มาพักผ่อนและทำสมาธิ", roleEN: "Solo Contemplator", activity: "Rest", start: 6, end: 18, restStart: 12, restEnd: 14, acoustic: "Silent", odor: "None", sterile: false, oneWay: false, privacy: 4, spaces: ["THRESH", "MEDIT"], constraintTH: "มุมมองสงบเงียบ ระดับเสียง < 35 dBA", constraintEN: "Silent Vista < 35 dBA" },
+          { id: "U2", roleTH: "ผู้สัญจรแวะพักชั่วคราว", roleEN: "Casual Passersby", activity: "Social", start: 8, end: 20, restStart: null, restEnd: null, acoustic: "Ambient", odor: "None", sterile: false, oneWay: false, privacy: 1, spaces: ["THRESH", "GATHER"], constraintTH: "ระยะการยศาสตร์ที่นั่งพักคอย", constraintEN: "Ergonomic Seating Clearance" }
+        ],
+        spaces: [
+          { id: "THRESH", nameTH: "โถงเปลี่ยนผ่านทางเข้า", nameEN: "Threshold Entry", zone: "Public", area: 12, height: 3.2, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: false, flex: false, wet: false },
+          { id: "GATHER", nameTH: "ลานนั่งพักใต้ร่มเงา", nameEN: "Shaded Bench Deck", zone: "Semi-Public", area: 24, height: 3.6, flow: "FOH", privacy: 2, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: true, wet: false },
+          { id: "MEDIT", nameTH: "มุมสงบไตร่ตรอง", nameEN: "Contemplation Alcove", zone: "Private", area: 16, height: 4.2, flow: "FOH", privacy: 4, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: false, flex: false, wet: false },
+          { id: "STOR", nameTH: "ห้องเก็บอุปกรณ์ดูแลสวน", nameEN: "Maintenance Closet", zone: "Service", area: 6, height: 2.6, flow: "BOH", privacy: 3, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "DarkBox", longSpan: false, flex: false, wet: true }
+        ],
+        rules: [
+          { from: "THRESH", to: "GATHER", rating: "A", score: 5, reasonTH: "ลำดับการเข้าถึงต่อเนื่องตามแกนสายตา (Ching, p. 240)", reasonEN: "Direct sequential entry flow (Ching, p. 240)" },
+          { from: "GATHER", to: "MEDIT", rating: "I", score: 1, reasonTH: "การเปลี่ยนผ่านระดับความเป็นส่วนตัวและเสียง", reasonEN: "Controlled visual & acoustic transition" },
+          { from: "MEDIT", to: "STOR", rating: "X", score: -5, reasonTH: "เสียงอุปกรณ์ซ่อมบำรุงรบกวนพื้นที่ทำสมาธิ", reasonEN: "Maintenance noise disrupts silent contemplation" },
+          { from: "THRESH", to: "STOR", rating: "E", score: 3, reasonTH: "เข้าถึงงานบริการได้โดยไม่ผ่านมุมสงบ", reasonEN: "Service access without crossing meditation alcove" }
+        ]
+      },
+
+      P02: {
+        id: "P02", level: "STUDIO II", typology: "Residential", capacity: 16, circPct: 22,
+        titleTH: "02. บ้านพักอาศัยพร้อมห้องผู้สูงอายุและสตูดิโอศิลปะเด็ก",
+        titleEN: "02. Inclusive Artisan Residence (Elderly + Kids Art Studio)",
+        ruleTH: "Universal Design: ห้องนอนผู้สูงอายุอยู่ชั้นล่าง รัศมีวีลแชร์ Ø1.50 ม. แยกเสียงเด็ก 13:00-15:00 น.",
+        ruleEN: "Universal Design: Ground-level elderly suite Ø1.50m turn; isolate kids noise 13:00-15:00",
+        personas: [
+          { id: "U1", roleTH: "ผู้สูงอายุ (82 ปี • วอล์กเกอร์)", roleEN: "Elderly Resident (82y • Walker)", activity: "Rest", start: 6, end: 20, restStart: 13, restEnd: 15, acoustic: "Silent", odor: "None", sterile: false, oneWay: false, privacy: 4, spaces: ["ELDER", "LIVING"], constraintTH: "ชั้นล่างเท่านั้น • พักผ่อนกลางวัน 13:00-15:00 น.", constraintEN: "Ground Only • Nap 13:00-15:00" },
+          { id: "U2", roleTH: "กลุ่มเด็กเรียนศิลปะ (12 คน)", roleEN: "Kids Art Class (12 Kids)", activity: "Collaborative", start: 9, end: 16, restStart: null, restEnd: null, acoustic: "Loud", odor: "Low", sterile: false, oneWay: false, privacy: 1, spaces: ["FOYER", "STUDIO"], constraintTH: "เสียงดังช่วงบ่ายซ้อนทับเวลาพักผ่อนผู้สูงอายุ", constraintEN: "Afternoon noise overlaps elderly nap" },
+          { id: "U3", roleTH: "สมาชิกครอบครัวและครัวไทย", roleEN: "Family & Thai Kitchen", activity: "Service", start: 7, end: 21, restStart: null, restEnd: null, acoustic: "Ambient", odor: "High", sterile: false, oneWay: false, privacy: 3, spaces: ["KITCH", "LIVING", "MASTER"], constraintTH: "ระบบระบายควันและป้องกันกลิ่นเข้าส่วนพักอาศัย", constraintEN: "Exhaust & Odor Containment" }
+        ],
+        spaces: [
+          { id: "FOYER", nameTH: "เฉลียงต้อนรับหน้าบ้าน", nameEN: "Arrival Foyer", zone: "Public", area: 12, height: 3.0, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: false, flex: false, wet: false },
+          { id: "STUDIO", nameTH: "สตูดิโอสอนศิลปะเด็ก", nameEN: "Kids Art Studio", zone: "Public", area: 36, height: 3.6, flow: "FOH", privacy: 1, nuisance: "High", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: true, wet: true },
+          { id: "LIVING", nameTH: "โถงนั่งเล่นและรับประทานอาหาร", nameEN: "Family Living & Dining", zone: "Semi-Public", area: 42, height: 3.2, flow: "FOH", privacy: 2, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: false, wet: false },
+          { id: "ELDER", nameTH: "ห้องนอนผู้สูงอายุและห้องน้ำในตัว", nameEN: "Elderly Suite + Ensuite", zone: "Private", area: 28, height: 3.0, flow: "FOH", privacy: 4, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: false, flex: false, wet: true },
+          { id: "MASTER", nameTH: "ห้องนอนใหญ่ (ชั้นบน)", nameEN: "Master Bedroom (Upper)", zone: "Private", area: 32, height: 3.0, flow: "FOH", privacy: 4, nuisance: "Low", hygiene: "Normal", level: "Upper", daylight: "Daylight", longSpan: false, flex: false, wet: true },
+          { id: "KITCH", nameTH: "ครัวไทยและลานซักล้าง", nameEN: "Thai Kitchen & Laundry", zone: "Service", area: 20, height: 2.8, flow: "BOH", privacy: 3, nuisance: "High", hygiene: "Contaminated", level: "Ground", daylight: "Daylight", longSpan: false, flex: false, wet: true }
+        ],
+        rules: [
+          { from: "FOYER", to: "STUDIO", rating: "A", score: 5, reasonTH: "ผู้เรียนเข้าสู่สตูดิโอได้โดยตรงไม่ต้องผ่านส่วนพักอาศัยส่วนตัว", reasonEN: "Direct student entry without entering private home" },
+          { from: "FOYER", to: "LIVING", rating: "E", score: 3, reasonTH: "ลำดับการเข้าถึงส่วนกลางครอบครัว", reasonEN: "Family entry sequence" },
+          { from: "LIVING", to: "ELDER", rating: "A", score: 5, reasonTH: "ผู้สูงอายุเข้าถึงพื้นที่ส่วนกลางได้ในระยะสั้นและไร้ต่างระดับ", reasonEN: "Short level access for elderly supervision (Neufert)" },
+          { from: "LIVING", to: "KITCH", rating: "E", score: 3, reasonTH: "เสิร์ฟอาหารสะดวกโดยมีประตูปิดกั้นกลิ่น", reasonEN: "Meal service connection with odor door" },
+          { from: "STUDIO", to: "ELDER", rating: "XX", score: -10, reasonTH: "ข้อขัดแย้งวิกฤต: เสียงเด็กเรียนศิลปะซ้อนทับเวลาพักผ่อนกลางวัน (13:00-15:00 น.)", reasonEN: "CRITICAL: Kids noise clashes with 13:00-15:00 elderly nap" },
+          { from: "KITCH", to: "ELDER", rating: "X", score: -5, reasonTH: "มลภาวะกลิ่นควันอาหารรบกวนห้องนอนผู้สูงอายุ", reasonEN: "Heavy cooking odor/smoke intrusion" },
+          { from: "KITCH", to: "MASTER", rating: "X", score: -5, reasonTH: "เสียงและกลิ่นครัวลอยรบกวนพื้นที่นอน", reasonEN: "Acoustic & thermal dispersion to sleeping zone" }
+        ]
+      },
+
+      P03: {
+        id: "P03", level: "STUDIO II", typology: "Residential", capacity: 15, circPct: 22,
+        titleTH: "03. โฮมออฟฟิศและสตูดิโอออกแบบสถาปัตยกรรม (SOHO)",
+        titleEN: "03. SOHO: Home Office & Design Studio",
+        ruleTH: "แยกทางเข้าผู้ติดต่อและห้องประชุมออกจากโซนพักอาศัยส่วนตัวของครอบครัวเด็ดขาด",
+        ruleEN: "Strict separation between public client reception and private family quarters",
+        personas: [
+          { id: "U1", roleTH: "ทีมสถาปนิก (6 คน)", roleEN: "Architect Team (6 Staff)", activity: "Collaborative", start: 9, end: 18, restStart: null, restEnd: null, acoustic: "Ambient", odor: "None", sterile: false, oneWay: false, privacy: 2, spaces: ["WORK", "MEET", "MODEL"], constraintTH: "เชื่อมต่อห้องทำหุ่นจำลองสะดวก", constraintEN: "Direct Model Workshop Access" },
+          { id: "U2", roleTH: "ลูกค้าผู้มาติดต่อ", roleEN: "Visiting Clients", activity: "Social", start: 10, end: 17, restStart: null, restEnd: null, acoustic: "Ambient", odor: "None", sterile: false, oneWay: false, privacy: 1, spaces: ["RECEP", "MEET"], constraintTH: "ห้ามเดินผ่านส่วนพักอาศัยครอบครัว", constraintEN: "No Access to Family Quarters" },
+          { id: "U3", roleTH: "ครอบครัวเจ้าของบ้าน", roleEN: "Homeowner Family", activity: "Rest", start: 6, end: 23, restStart: 22, restEnd: 6, acoustic: "Silent", odor: "None", sterile: false, oneWay: false, privacy: 4, spaces: ["FAM_LIV", "FAM_BED"], constraintTH: "ความเป็นส่วนตัวสูงทั้งสายตาและเสียง", constraintEN: "Strict Acoustic & Visual Privacy" }
+        ],
+        spaces: [
+          { id: "RECEP", nameTH: "โถงต้อนรับและแกลเลอรีผลงาน", nameEN: "Client Gallery & Reception", zone: "Public", area: 22, height: 3.4, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: false, flex: true, wet: false },
+          { id: "MEET", nameTH: "ห้องประชุมและคลังวัสดุ", nameEN: "Material Library & Meeting", zone: "Public", area: 20, height: 3.2, flow: "FOH", privacy: 2, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: false, flex: false, wet: false },
+          { id: "WORK", nameTH: "โถงสตูดิโอออกแบบ", nameEN: "Design Studio Workspace", zone: "Semi-Public", area: 45, height: 3.4, flow: "FOH", privacy: 2, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: false, wet: false },
+          { id: "MODEL", nameTH: "ห้องทำหุ่นจำลองและพล็อตแบบ", nameEN: "Model Workshop & Plotter", zone: "Service", area: 18, height: 3.0, flow: "BOH", privacy: 3, nuisance: "High", hygiene: "Normal", level: "Ground", daylight: "DarkBox", longSpan: false, flex: false, wet: true },
+          { id: "FAM_LIV", nameTH: "ห้องนั่งเล่นส่วนตัวครอบครัว", nameEN: "Private Family Living", zone: "Private", area: 35, height: 3.0, flow: "FOH", privacy: 4, nuisance: "Low", hygiene: "Normal", level: "Upper", daylight: "Daylight", longSpan: false, flex: false, wet: true },
+          { id: "FAM_BED", nameTH: "โซนห้องนอนครอบครัว", nameEN: "Family Bedrooms", zone: "Private", area: 48, height: 3.0, flow: "FOH", privacy: 4, nuisance: "Low", hygiene: "Normal", level: "Upper", daylight: "Daylight", longSpan: false, flex: false, wet: true }
+        ],
+        rules: [
+          { from: "RECEP", to: "MEET", rating: "A", score: 5, reasonTH: "ต้อนรับผู้ติดต่อเข้าห้องประชุมทันที", reasonEN: "Direct client briefing zone" },
+          { from: "MEET", to: "WORK", rating: "E", score: 3, reasonTH: "เชื่อมโยงทีมออกแบบและห้องประชุม", reasonEN: "Studio team collaboration" },
+          { from: "WORK", to: "MODEL", rating: "A", score: 5, reasonTH: "สะดวกต่อการทำหุ่นจำลองและพิมพ์แบบ", reasonEN: "Rapid prototyping workflow" },
+          { from: "FAM_LIV", to: "FAM_BED", rating: "A", score: 5, reasonTH: "แกนพื้นที่พักอาศัยส่วนตัว", reasonEN: "Domestic private core" },
+          { from: "RECEP", to: "FAM_BED", rating: "XX", score: -10, reasonTH: "บุคคลภายนอกห้ามเข้าใกล้โซนห้องนอนครอบครัว", reasonEN: "Public visitors must never cross private bedrooms" },
+          { from: "MODEL", to: "FAM_BED", rating: "X", score: -5, reasonTH: "กลิ่นสารเคมีและเสียงเครื่องตัดเลเซอร์รบกวน", reasonEN: "Laser cutter/spray fumes & noise" }
+        ]
+      },
+
+      P04: {
+        id: "P04", level: "STUDIO III", typology: "Commercial & F&B", capacity: 60, circPct: 25,
+        titleTH: "04. คาเฟ่และโรงคั่วกาแฟขนาดเล็ก (แยกสาย FOH/BOH)",
+        titleEN: "04. Artisanal Cafe & Micro-Roastery (FOH/BOH)",
+        ruleTH: "ห้ามเส้นทางขนส่งวัตถุดิบและขยะเปียก (BOH) ตัดผ่านพื้นที่นั่งลูกค้า (FOH)",
+        ruleEN: "Zero Cross-Circulation between BOH delivery/waste and FOH customer seating",
+        personas: [
+          { id: "U1", roleTH: "ผู้ใช้บริการคาเฟ่", roleEN: "Cafe Customers", activity: "Social", start: 8, end: 20, restStart: null, restEnd: null, acoustic: "Ambient", odor: "None", sterile: false, oneWay: false, privacy: 1, spaces: ["COURTYD", "BAR", "SEAT"], constraintTH: "มองเห็นเคาน์เตอร์สั่งเครื่องดื่มชัดเจน", constraintEN: "Clear Counter Sightline" },
+          { id: "U2", roleTH: "บาริสต้าและทีมคั่วเมล็ด (BOH)", roleEN: "Roaster & Baristas (BOH)", activity: "Service", start: 6, end: 19, restStart: null, restEnd: null, acoustic: "Loud", odor: "High", sterile: false, oneWay: false, privacy: 3, spaces: ["BAR", "ROAST", "KITCH_B", "DOCK"], constraintTH: "แยกทางขนส่งเมล็ดกาแฟและทิ้งขยะเปียก", constraintEN: "Separate Bean Delivery & Waste" }
+        ],
+        spaces: [
+          { id: "COURTYD", nameTH: "คอร์ทต้อนรับทางเข้า", nameEN: "Entrance Courtyard", zone: "Public", area: 28, height: 4.0, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: false, flex: true, wet: false },
+          { id: "BAR", nameTH: "บาร์กาแฟและจุดสั่งเครื่องดื่ม", nameEN: "Slow Bar & Espresso Counter", zone: "Public", area: 24, height: 3.5, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: false, flex: false, wet: true },
+          { id: "SEAT", nameTH: "โถงที่นั่งผู้ใช้บริการ", nameEN: "Customer Seating Hall", zone: "Semi-Public", area: 65, height: 3.8, flow: "FOH", privacy: 2, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: true, wet: false },
+          { id: "ROAST", nameTH: "ห้องคั่วกาแฟกระจกใส", nameEN: "Micro-Roastery Glass Room", zone: "Semi-Public", area: 30, height: 4.2, flow: "BOH", privacy: 2, nuisance: "High", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: false, flex: false, wet: false },
+          { id: "KITCH_B", nameTH: "ครัวเบเกอรีและเตรียมวัตถุดิบ", nameEN: "Bakery & Prep Kitchen", zone: "Service", area: 26, height: 3.0, flow: "BOH", privacy: 3, nuisance: "High", hygiene: "Contaminated", level: "Ground", daylight: "DarkBox", longSpan: false, flex: false, wet: true },
+          { id: "DOCK", nameTH: "จุดรับส่งสินค้าและพักขยะ", nameEN: "Service Delivery & Waste", zone: "Service", area: 16, height: 3.0, flow: "BOH", privacy: 4, nuisance: "High", hygiene: "Contaminated", level: "Ground", daylight: "DarkBox", longSpan: false, flex: false, wet: true }
+        ],
+        rules: [
+          { from: "COURTYD", to: "BAR", rating: "A", score: 5, reasonTH: "สร้างการรับรู้จุดสั่งเครื่องดื่มทันทีที่เดินเข้า", reasonEN: "Immediate ordering orientation" },
+          { from: "BAR", to: "SEAT", rating: "A", score: 5, reasonTH: "การเสิร์ฟเครื่องดื่มฝั่ง FOH", reasonEN: "FOH beverage serving flow" },
+          { from: "BAR", to: "KITCH_B", rating: "A", score: 5, reasonTH: "เติมเบเกอรีจากส่วนบริการหลังร้านได้โดยตรง", reasonEN: "Direct BOH pastry replenishment" },
+          { from: "KITCH_B", to: "DOCK", rating: "A", score: 5, reasonTH: "ลำเลียงวัตถุดิบและทิ้งขยะหลังร้าน", reasonEN: "Clean-to-dirty waste & raw supply flow" },
+          { from: "ROAST", to: "SEAT", rating: "E", score: 3, reasonTH: "แสดงกระบวนการคั่วผ่านผนังกระจกกันเสียง", reasonEN: "Visual theatre behind acoustic glass" },
+          { from: "DOCK", to: "SEAT", rating: "XX", score: -10, reasonTH: "การซ้อนทับของทางสัญจร: เส้นทางขนขยะตัดผ่านโถงนั่งผู้ใช้บริการ", reasonEN: "FOH/BOH Cross-Circulation & garbage odor breach" }
+        ]
+      },
+
+      P05: {
+        id: "P05", level: "STUDIO III", typology: "Education", capacity: 90, circPct: 28,
+        titleTH: "05. ห้องสมุดชุมชนและพื้นที่ทำงานร่วม (Co-Working)",
+        titleEN: "05. Community Library & Co-Working Space",
+        ruleTH: "Acoustic Zoning: ไล่ระดับเสียงจากลานเด็ก (Active) → Co-working → โถงอ่านหนังสือเงียบ (<35 dBA)",
+        ruleEN: "Acoustic Gradient: Children Yard (Active) → Co-working → Silent Reading (<35 dBA)",
+        personas: [
+          { id: "U1", roleTH: "ผู้อ่านหนังสือต้องการสมาธิสูง", roleEN: "Deep-Focus Readers", activity: "Focused", start: 9, end: 21, restStart: null, restEnd: null, acoustic: "Silent", odor: "None", sterile: false, oneWay: false, privacy: 4, spaces: ["LOBBY", "SILENT"], constraintTH: "ระดับเสียงรบกวนต้องต่ำกว่า 35 dBA", constraintEN: "Acoustic < 35 dBA" },
+          { id: "U2", roleTH: "กลุ่มเด็กและกิจกรรมเล่านิทาน", roleEN: "Children Story Group", activity: "Collaborative", start: 10, end: 17, restStart: null, restEnd: null, acoustic: "Loud", odor: "None", sterile: false, oneWay: false, privacy: 1, spaces: ["LOBBY", "KIDS_L"], constraintTH: "อยู่ชั้นล่างเพื่อความปลอดภัยและควบคุมเสียง", constraintEN: "Ground Floor Safety" },
+          { id: "U3", roleTH: "บรรณารักษ์และรถเข็นหนังสือ", roleEN: "Librarians & Book Logistics", activity: "Service", start: 8, end: 20, restStart: null, restEnd: null, acoustic: "Ambient", odor: "None", sterile: false, oneWay: false, privacy: 3, spaces: ["LOBBY", "CATAL", "SILENT"], constraintTH: "ทางลาดและลิฟต์ขนหนังสือเชื่อมต่อ", constraintEN: "Book Cart Lift Access" }
+        ],
+        spaces: [
+          { id: "LOBBY", nameTH: "โถงยืม-คืนและประชาสัมพันธ์", nameEN: "Info Desk & Self-Check", zone: "Public", area: 35, height: 3.6, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: false, flex: false, wet: false },
+          { id: "KIDS_L", nameTH: "มุมหนังสือเด็กและลานนิทาน", nameEN: "Children Reading Pit", zone: "Public", area: 48, height: 3.4, flow: "FOH", privacy: 1, nuisance: "High", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: true, wet: false },
+          { id: "COWORK", nameTH: "พื้นที่ทำงานร่วมและประชุมกลุ่ม", nameEN: "Collaborative Co-Working", zone: "Semi-Public", area: 75, height: 3.6, flow: "FOH", privacy: 2, nuisance: "Low", hygiene: "Normal", level: "Upper", daylight: "Daylight", longSpan: true, flex: true, wet: false },
+          { id: "SILENT", nameTH: "โถงอ่านหนังสือเงียบและชั้นหนังสือ", nameEN: "Silent Reading Stacks", zone: "Private", area: 90, height: 4.0, flow: "FOH", privacy: 4, nuisance: "Low", hygiene: "Normal", level: "Upper", daylight: "Daylight", longSpan: true, flex: false, wet: false },
+          { id: "CATAL", nameTH: "ห้องซ่อมหนังสือและสำนักงานบรรณารักษ์", nameEN: "Book Sorting & BOH Office", zone: "Service", area: 30, height: 3.0, flow: "BOH", privacy: 3, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "DarkBox", longSpan: false, flex: false, wet: false }
+        ],
+        rules: [
+          { from: "LOBBY", to: "KIDS_L", rating: "A", score: 5, reasonTH: "ดูแลความปลอดภัยเด็กได้ง่ายใกล้เคาน์เตอร์", reasonEN: "Easy supervision & ground access" },
+          { from: "LOBBY", to: "COWORK", rating: "E", score: 3, reasonTH: "เป็นโซนกันชนเสียงระดับกลาง (Acoustic Buffer)", reasonEN: "Semi-public acoustic buffer zone" },
+          { from: "COWORK", to: "SILENT", rating: "I", score: 1, reasonTH: "ไล่ระดับความสงบจากกึ่งสาธารณะสู่ส่วนตัว", reasonEN: "Graduated acoustic zoning" },
+          { from: "LOBBY", to: "CATAL", rating: "A", score: 5, reasonTH: "คัดแยกหนังสือที่รับคืนทันที", reasonEN: "Returned book processing flow" },
+          { from: "KIDS_L", to: "SILENT", rating: "XX", score: -10, reasonTH: "มลภาวะทางเสียง: เสียงเด็กทำกิจกรรมรบกวนโซนอ่านหนังสือเงียบ", reasonEN: "Severe acoustic conflict between children and silent study" }
+        ]
+      },
+
+      P06: {
+        id: "P06", level: "STUDIO IV", typology: "Learning & Youth Hub", capacity: 250, circPct: 28,
+        titleTH: "06. พื้นที่สร้างสรรค์และเรียนรู้สำหรับคนรุ่นใหม่ (Rattanathibet TOD)",
+        titleEN: "06. Next-Gen Youth Creative & Learning Hub (Rattanathibet TOD)",
+        ruleTH: "เชื่อมต่อ Skywalk รถไฟฟ้า MRT • แยกโซนใช้เสียงสูง (Maker/E-Sport) ออกจาก Silent Study",
+        ruleEN: "Direct MRT Skywalk Interface • Isolate high-energy Maker/E-Sport from Silent Study",
+        personas: [
+          { id: "U1", roleTH: "กลุ่มเยาวชนสร้างสรรค์ (15–24 ปี)", roleEN: "Gen-Z Creators (15–24y)", activity: "Collaborative", start: 10, end: 22, restStart: null, restEnd: null, acoustic: "Loud", odor: "None", sterile: false, oneWay: false, privacy: 2, spaces: ["TOD_PLZ", "GALLERY", "MAKER", "ESPORT"], constraintTH: "พื้นที่เวิร์กชอป สตูดิโอพอดแคสต์ และสื่อดิจิทัล", constraintEN: "High-Energy Maker & Media Lab" },
+          { id: "U2", roleTH: "นักเรียนเตรียมสอบและทำพอร์ตโฟลิโอ", roleEN: "Exam & Portfolio Students", activity: "Focused", start: 9, end: 21, restStart: null, restEnd: null, acoustic: "Silent", odor: "None", sterile: false, oneWay: false, privacy: 4, spaces: ["GALLERY", "FOCUS"], constraintTH: "ป้องกันเสียงรบกวนจากลานอีสปอร์ต 100%", constraintEN: "Zero Acoustic Bleed from E-Sport" },
+          { id: "U3", roleTH: "ผู้สัญจรรถไฟฟ้า MRT และชุมชน", roleEN: "Commuters & Community", activity: "Social", start: 7, end: 21, restStart: null, restEnd: null, acoustic: "Ambient", odor: "None", sterile: false, oneWay: false, privacy: 1, spaces: ["TOD_PLZ", "GALLERY"], constraintTH: "เชื่อมต่อทางเดินลอยฟ้า Skywalk", constraintEN: "Direct MRT Skywalk Connection" },
+          { id: "U4", roleTH: "เจ้าหน้าที่ดูแลระบบและคลัง AV (BOH)", roleEN: "Facility & AV Techs (BOH)", activity: "Service", start: 8, end: 22, restStart: null, restEnd: null, acoustic: "Ambient", odor: "Low", sterile: false, oneWay: false, privacy: 3, spaces: ["AV_BOH", "MAKER", "ESPORT"], constraintTH: "เส้นทางขนย้ายอุปกรณ์และขยะแยกส่วน", constraintEN: "Secure Equipment & Waste Route" }
+        ],
+        spaces: [
+          { id: "TOD_PLZ", nameTH: "ลานกิจกรรมเชื่อมสถานี MRT", nameEN: "MRT Transit Plaza & Amphitheater", zone: "Public", area: 120, height: 5.5, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: true, wet: false },
+          { id: "GALLERY", nameTH: "แกลเลอรีแสดงผลงานเยาวชนและคาเฟ่", nameEN: "Youth Showcase & Pop-Up Cafe", zone: "Public", area: 85, height: 4.0, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: true, wet: true },
+          { id: "MAKER", nameTH: "ห้องปฏิบัติการ Maker และพอดแคสต์", nameEN: "Maker FabLab & Podcast Studios", zone: "Semi-Public", area: 110, height: 3.8, flow: "FOH", privacy: 2, nuisance: "High", hygiene: "Normal", level: "Upper", daylight: "Daylight", longSpan: true, flex: true, wet: true },
+          { id: "ESPORT", nameTH: "ลานดิจิทัลมีเดียและอีสปอร์ต", nameEN: "Digital Media & E-Sport Arena", zone: "Semi-Public", area: 95, height: 4.2, flow: "FOH", privacy: 2, nuisance: "High", hygiene: "Normal", level: "Upper", daylight: "DarkBox", longSpan: true, flex: true, wet: false },
+          { id: "FOCUS", nameTH: "โซนอ่านหนังสือเงียบและทำพอร์ตฯ", nameEN: "Silent Study & Portfolio Pods", zone: "Private", area: 90, height: 3.2, flow: "FOH", privacy: 4, nuisance: "Low", hygiene: "Normal", level: "Upper", daylight: "Daylight", longSpan: false, flex: false, wet: false },
+          { id: "AV_BOH", nameTH: "คลังอุปกรณ์ AV และจุดบริการ BOH", nameEN: "AV Gear Vault & BOH Loading", zone: "Service", area: 45, height: 3.2, flow: "BOH", privacy: 3, nuisance: "Low", hygiene: "Contaminated", level: "Ground", daylight: "DarkBox", longSpan: false, flex: false, wet: true }
+        ],
+        rules: [
+          { from: "TOD_PLZ", to: "GALLERY", rating: "A", score: 5, reasonTH: "เปิดรับกระแสคนเดินจากสถานีรถไฟฟ้าเข้าสู่พื้นที่แสดงผลงาน", reasonEN: "Public civic threshold from MRT commuter flow" },
+          { from: "GALLERY", to: "MAKER", rating: "E", score: 3, reasonTH: "ต่อยอดจากพื้นที่ชมผลงานสู่พื้นที่ลงมือสร้างสรรค์", reasonEN: "Active creative zone progression" },
+          { from: "MAKER", to: "AV_BOH", rating: "A", score: 5, reasonTH: "เบิกจ่ายเครื่องมือช่างและอุปกรณ์โสตทัศนูปกรณ์สะดวก", reasonEN: "Direct heavy equipment & material supply" },
+          { from: "GALLERY", to: "FOCUS", rating: "I", score: 1, reasonTH: "แยกทางขึ้นสู่โซนอ่านหนังสือเงียบชั้นบน", reasonEN: "Controlled vertical access to quiet tier" },
+          { from: "ESPORT", to: "FOCUS", rating: "XX", score: -10, reasonTH: "มลภาวะทางเสียงวิกฤต: เสียงจากลานอีสปอร์ตรบกวนสมาธิการเรียนอย่างรุนแรง", reasonEN: "CRITICAL ACOUSTIC: Gaming crowd noise ruins silent study" },
+          { from: "MAKER", to: "FOCUS", rating: "X", score: -5, reasonTH: "เสียงเครื่องพิมพ์ 3 มิติและงานช่างรบกวนโซนเงียบ", reasonEN: "3D printer/workshop vibration & noise" },
+          { from: "AV_BOH", to: "TOD_PLZ", rating: "X", score: -5, reasonTH: "รถเข็นอุปกรณ์และขยะไม่ควรตัดผ่านลานหน้าสถานี", reasonEN: "Service trolley must not cross main MRT plaza" }
+        ]
+      },
+
+      P07: {
+        id: "P07", level: "STUDIO III", typology: "Commercial & F&B", capacity: 45, circPct: 25,
+        titleTH: "07. คาเฟ่สัตว์เลี้ยงและศูนย์ดูแลอาบน้ำตัดขนครบวงจร",
+        titleEN: "07. Pet-Friendly Wellness Cafe & Grooming",
+        ruleTH: "Double-Gate Airlock กันสัตว์หลุด • แยกขนสัตว์และกลิ่นออกจากครัวอาหารคน 100%",
+        ruleEN: "Double-Gate Airlock • 100% hygiene barrier between grooming hair/odor and human kitchen",
+        personas: [
+          { id: "U1", roleTH: "เจ้าของสัตว์เลี้ยงและผู้ใช้บริการคาเฟ่", roleEN: "Pet Owners & Diners", activity: "Social", start: 9, end: 20, restStart: null, restEnd: null, acoustic: "Ambient", odor: "None", sterile: false, oneWay: false, privacy: 2, spaces: ["AIRLOCK", "PET_CAFE", "PLAY_YD"], constraintTH: "แยกสุขอนามัยออกจากส่วนอาบน้ำตัดขน", constraintEN: "Hygiene Separation from Grooming" },
+          { id: "U2", roleTH: "ช่างกรูมมิ่งและสัตวแพทย์", roleEN: "Groomers & Vet Staff", activity: "Service", start: 9, end: 18, restStart: null, restEnd: null, acoustic: "Loud", odor: "High", sterile: true, oneWay: false, privacy: 3, spaces: ["GROOM", "FOOD_K"], constraintTH: "ระบบกรองขน/กลิ่นและประตูนิรภัย 2 ชั้น", constraintEN: "Hair/Odor Filtration & Double Door" }
+        ],
+        spaces: [
+          { id: "AIRLOCK", nameTH: "โถงประตูนิรภัย 2 ชั้น (กันสัตว์หลุด)", nameEN: "Double-Gate Pet Foyer", zone: "Public", area: 16, height: 3.2, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: false, flex: false, wet: false },
+          { id: "PET_CAFE", nameTH: "โซนคาเฟ่คนและสัตว์เลี้ยง", nameEN: "Human & Pet Dining Lounge", zone: "Semi-Public", area: 55, height: 3.5, flow: "FOH", privacy: 2, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: false, wet: false },
+          { id: "PLAY_YD", nameTH: "สนามหญ้าฝึกทักษะและจุดล้างเท้า", nameEN: "Agility Lawn & Wash Station", zone: "Semi-Public", area: 45, height: 4.0, flow: "FOH", privacy: 2, nuisance: "High", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: true, wet: true },
+          { id: "GROOM", nameTH: "ห้องอาบน้ำตัดขนและสปาสัตว์", nameEN: "Grooming & Spa Cubicles", zone: "Private", area: 34, height: 3.0, flow: "BOH", privacy: 3, nuisance: "High", hygiene: "Contaminated", level: "Ground", daylight: "DarkBox", longSpan: false, flex: false, wet: true },
+          { id: "FOOD_K", nameTH: "ครัวปรุงอาหารคน (ปลอดเชื้อ)", nameEN: "Human Kitchen (Sterile Food)", zone: "Service", area: 24, height: 3.0, flow: "BOH", privacy: 4, nuisance: "Low", hygiene: "Sterile", level: "Ground", daylight: "DarkBox", longSpan: false, flex: false, wet: true }
+        ],
+        rules: [
+          { from: "AIRLOCK", to: "PET_CAFE", rating: "A", score: 5, reasonTH: "ป้องกันสัตว์เลี้ยงวิ่งหลุดออกถนน", reasonEN: "Escape-proof entry sequence" },
+          { from: "PET_CAFE", to: "PLAY_YD", rating: "E", score: 3, reasonTH: "เชื่อมต่อมุมมองระหว่างเจ้าของกับสนามหญ้า", reasonEN: "Indoor-outdoor visual connection" },
+          { from: "PET_CAFE", to: "FOOD_K", rating: "A", score: 5, reasonTH: "ช่องเสิร์ฟอาหารที่ถูกสุขลักษณะ", reasonEN: "Food service window" },
+          { from: "GROOM", to: "FOOD_K", rating: "XX", score: -10, reasonTH: "ละเมิดมาตรฐานสุขอนามัย: ห้ามขนสัตว์ปนเปื้อนเข้าใกล้ครัวอาหารคน", reasonEN: "CRITICAL HYGIENE: Pet hair/dander prohibited near human kitchen" },
+          { from: "GROOM", to: "PET_CAFE", rating: "X", score: -5, reasonTH: "เสียงเครื่องเป่าขนและกลิ่นรบกวนโซนอาหาร", reasonEN: "Dryer noise & wet dog odor" }
+        ]
+      },
+
+      P08: {
+        id: "P08", level: "STUDIO IV", typology: "Hospitality", capacity: 80, circPct: 30,
+        titleTH: "08. บูติกรีสอร์ทและสปาเพื่อสุขภาพ (Boutique Eco-Resort)",
+        titleEN: "08. Boutique Eco-Resort & Spa",
+        ruleTH: "Invisibility Rule: แยกเส้นทางรถบริการและผ้าซักรีด (BOH) ให้พ้นสายตาผู้เข้าพัก 100%",
+        ruleEN: "Invisibility Rule: 100% visual & acoustic isolation of BOH carts/laundry from guest villas",
+        personas: [
+          { id: "U1", roleTH: "ผู้เข้าพักรีสอร์ท", roleEN: "Resort Wellness Guests", activity: "Rest", start: 7, end: 23, restStart: 22, restEnd: 7, acoustic: "Silent", odor: "None", sterile: false, oneWay: false, privacy: 4, spaces: ["LOBBY_R", "POOL", "DINING", "SPA", "VILLAS"], constraintTH: "Invisibility Rule: ห้ามมองเห็นรถเข็นแม่บ้าน", constraintEN: "Invisibility Rule: Zero BOH Sight" },
+          { id: "U2", roleTH: "ฝ่ายแม่บ้านและรถบริการ (BOH)", roleEN: "Housekeeping & Carts (BOH)", activity: "Service", start: 7, end: 18, restStart: null, restEnd: null, acoustic: "Loud", odor: "High", sterile: false, oneWay: false, privacy: 3, spaces: ["BOH_HUB", "DINING", "VILLAS"], constraintTH: "ทางสัญจรบริการแยกด้านหลังโครงการ", constraintEN: "Back-of-House Service Spine" }
+        ],
+        spaces: [
+          { id: "LOBBY_R", nameTH: "ศาลาต้อนรับและลงทะเบียนเข้าพัก", nameEN: "Arrival Pavilion & Reception", zone: "Public", area: 75, height: 4.5, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: false, wet: false },
+          { id: "POOL", nameTH: "สระว่ายน้ำหลักและลานพักผ่อน", nameEN: "Infinity Pool & Sunset Deck", zone: "Semi-Public", area: 140, height: 4.0, flow: "FOH", privacy: 2, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: false, wet: true },
+          { id: "DINING", nameTH: "ห้องอาหารออร์แกนิก", nameEN: "All-Day Organic Restaurant", zone: "Semi-Public", area: 95, height: 3.8, flow: "FOH", privacy: 2, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: false, wet: false },
+          { id: "SPA", nameTH: "สปาและวารีบำบัด", nameEN: "Hydrotherapy & Spa Suites", zone: "Private", area: 80, height: 3.2, flow: "FOH", privacy: 4, nuisance: "Low", hygiene: "Sterile", level: "Ground", daylight: "Daylight", longSpan: false, flex: false, wet: true },
+          { id: "VILLAS", nameTH: "กลุ่มพูลวิลล่าส่วนตัว", nameEN: "Private Pool Villas Cluster", zone: "Private", area: 240, height: 3.4, flow: "FOH", privacy: 4, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: false, flex: false, wet: true },
+          { id: "BOH_HUB", nameTH: "ศูนย์ซักรีด ครัวกลาง และพักขยะ", nameEN: "Central Laundry, Kitchen & Waste", zone: "Service", area: 85, height: 3.2, flow: "BOH", privacy: 4, nuisance: "High", hygiene: "Contaminated", level: "Ground", daylight: "DarkBox", longSpan: false, flex: false, wet: true }
+        ],
+        rules: [
+          { from: "LOBBY_R", to: "POOL", rating: "E", score: 3, reasonTH: "เปิดมุมมองทัศนียภาพแรกพบสู่สระว่ายน้ำ", reasonEN: "Scenic arrival vista" },
+          { from: "POOL", to: "DINING", rating: "A", score: 5, reasonTH: "ศูนย์กลางกิจกรรมพักผ่อนของผู้เข้าพัก", reasonEN: "Resort leisure hospitality core" },
+          { from: "DINING", to: "BOH_HUB", rating: "A", score: 5, reasonTH: "ลำเลียงอาหารจากครัวกลางสู่ห้องอาหาร", reasonEN: "Direct kitchen food service" },
+          { from: "SPA", to: "VILLAS", rating: "E", score: 3, reasonTH: "เชื่อมโยงโซนสงบและการพักผ่อน", reasonEN: "Tranquil sanctuary cluster" },
+          { from: "VILLAS", to: "BOH_HUB", rating: "XX", score: -10, reasonTH: "ละเมิดกฎ Invisibility: รถซักรีดและกลิ่นครัวรบกวนวิลล่า", reasonEN: "INVISIBILITY BREACH: Laundry carts & kitchen exhaust near villas" },
+          { from: "POOL", to: "BOH_HUB", rating: "X", score: -5, reasonTH: "เส้นทางงานบริการตัดผ่านลานพักผ่อนของผู้เข้าพัก", reasonEN: "Service circulation crossing guest sun deck" }
+        ]
+      },
+
+      P09: {
+        id: "P09", level: "STUDIO IV", typology: "Education", capacity: 120, circPct: 30,
+        titleTH: "09. โรงเรียนอนุบาลและศูนย์พัฒนาการเด็กปฐมวัย",
+        titleEN: "09. Inclusive Early Childhood & Kindergarten",
+        ruleTH: "Panoptic Supervision: ครูมองเห็นลานเล่นได้รอบทิศ • ห้ามรถส่งของตัดผ่านจุดรับ-ส่งเด็ก",
+        ruleEN: "Panoptic Supervision: 360° visual sightline to play yard • Zero delivery trucks at drop-off",
+        personas: [
+          { id: "U1", roleTH: "เด็กเล็กปฐมวัย (3–6 ปี)", roleEN: "Toddlers & Kids (3–6y)", activity: "Collaborative", start: 8, end: 16, restStart: 12, restEnd: 14, acoustic: "Loud", odor: "None", sterile: false, oneWay: false, privacy: 2, spaces: ["DROPOFF", "PLAY_CT", "CLASS"], constraintTH: "มุมมองปลอดภัยไร้จุดอับสายตา", constraintEN: "Panoptic Supervision & Soft Edges" },
+          { id: "U2", roleTH: "ครูและพยาบาลประจำศูนย์", roleEN: "Teachers & Nurses", activity: "Focused", start: 7, end: 17, restStart: null, restEnd: null, acoustic: "Ambient", odor: "None", sterile: true, oneWay: false, privacy: 3, spaces: ["INFIRM", "PLAY_CT", "CLASS"], constraintTH: "มองเห็นลานเล่นได้รอบทิศ 360 องศา", constraintEN: "360° Visual Sightline to Yard" },
+          { id: "U3", roleTH: "ผู้ปกครองรับ-ส่งเด็ก", roleEN: "Parents Drop-off", activity: "Social", start: 7, end: 17, restStart: null, restEnd: null, acoustic: "Ambient", odor: "None", sterile: false, oneWay: false, privacy: 1, spaces: ["DROPOFF"], constraintTH: "จุดคัดกรองปลอดภัยกันเด็กวิ่งออกถนน", constraintEN: "Controlled Security Gate Buffer" }
+        ],
+        spaces: [
+          { id: "DROPOFF", nameTH: "จุดรับ-ส่งปลอดภัยและคัดกรอง", nameEN: "Safe Drop-Off & Guard Gate", zone: "Public", area: 45, height: 3.6, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: false, wet: false },
+          { id: "PLAY_CT", nameTH: "คอร์ทสนามเด็กเล่นกลางแจ้ง", nameEN: "Central Sensory Courtyard", zone: "Semi-Public", area: 130, height: 5.0, flow: "FOH", privacy: 2, nuisance: "High", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: true, wet: false },
+          { id: "CLASS", nameTH: "ห้องเรียนและห้องนอนกลางวันเด็ก", nameEN: "Homeroom & Nap Studios", zone: "Private", area: 140, height: 3.4, flow: "FOH", privacy: 3, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: false, flex: true, wet: true },
+          { id: "INFIRM", nameTH: "ห้องพยาบาลและจุดสังเกตการณ์ครู", nameEN: "Nurse & Teacher Panoptic Hub", zone: "Semi-Public", area: 36, height: 3.2, flow: "FOH", privacy: 3, nuisance: "Low", hygiene: "Sterile", level: "Ground", daylight: "Daylight", longSpan: false, flex: false, wet: true },
+          { id: "NUTRI_K", nameTH: "ครัวโภชนาการและซักล้าง", nameEN: "Nutrition Kitchen & Laundry", zone: "Service", area: 40, height: 3.0, flow: "BOH", privacy: 4, nuisance: "High", hygiene: "Contaminated", level: "Ground", daylight: "DarkBox", longSpan: false, flex: false, wet: true }
+        ],
+        rules: [
+          { from: "DROPOFF", to: "INFIRM", rating: "A", score: 5, reasonTH: "จุดตรวจคัดกรองสุขภาพเด็กก่อนเข้าเรียน", reasonEN: "Morning health screening checkpoint" },
+          { from: "INFIRM", to: "PLAY_CT", rating: "A", score: 5, reasonTH: "ครูและพยาบาลมองเห็นลานเล่นได้ทั่วถึง", reasonEN: "Panoptic visual supervision (Neufert)" },
+          { from: "PLAY_CT", to: "CLASS", rating: "A", score: 5, reasonTH: "เชื่อมโยงการเรียนรู้ในห้องเรียนและลานกิจกรรม", reasonEN: "Direct indoor-outdoor learning flow" },
+          { from: "NUTRI_K", to: "DROPOFF", rating: "XX", score: -10, reasonTH: "รถส่งวัตถุดิบครัวห้ามตัดผ่านจุดรับ-ส่งเด็กเล็ก", reasonEN: "Delivery trucks must never cross child drop-off zone" },
+          { from: "NUTRI_K", to: "CLASS", rating: "X", score: -5, reasonTH: "ความร้อนและควันจากครัวใกล้ห้องเรียนเด็ก", reasonEN: "Hot kitchen hazards & cooking fumes" }
+        ]
+      },
+
+      P10: {
+        id: "P10", level: "STUDIO IV", typology: "Healthcare", capacity: 70, circPct: 32,
+        titleTH: "10. ศูนย์ดูแลผู้สูงอายุและกายภาพบำบัดระหว่างวัน",
+        titleEN: "10. Elderly Daycare & Rehabilitation Center",
+        ruleTH: "ระยะเดินสูงสุด ≤ 20 ม. • ทางลาด 1:12 ไร้ธรณีประตู • เชื่อมต่อรถพยาบาลฉุกเฉิน",
+        ruleEN: "Max walking distance ≤ 20m • 1:12 barrier-free ramps • Direct ambulance access",
+        personas: [
+          { id: "U1", roleTH: "ผู้สูงอายุ (วีลแชร์ / ไม้เท้า)", roleEN: "Seniors (Wheelchair / Cane)", activity: "Rest", start: 8, end: 17, restStart: 13, restEnd: 15, acoustic: "Silent", odor: "None", sterile: false, oneWay: false, privacy: 3, spaces: ["PORTE", "DAY_RM", "REHAB", "REST_SD"], constraintTH: "ระยะเดิน ≤ 20 ม. • พักผ่อนกลางวัน 13:00-15:00 น.", constraintEN: "Travel ≤ 20m • Nap 13:00-15:00" },
+          { id: "U2", roleTH: "นักกายภาพบำบัดและพยาบาล", roleEN: "Physiotherapists & Nurses", activity: "Service", start: 7, end: 18, restStart: null, restEnd: null, acoustic: "Ambient", odor: "None", sterile: true, oneWay: false, privacy: 3, spaces: ["REHAB", "MED_BOH"], constraintTH: "เข้าถึงห้องตรวจและรถพยาบาลได้ทันที", constraintEN: "Direct Ambulance & Exam Access" }
+        ],
+        spaces: [
+          { id: "PORTE", nameTH: "จุดจอดรับ-ส่งมีหลังคาและโถงต้อนรับ", nameEN: "Covered Drop-Off & Reception", zone: "Public", area: 50, height: 3.6, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: false, wet: false },
+          { id: "DAY_RM", nameTH: "โถงกิจกรรมนันทนาการและอาหาร", nameEN: "Social Dining & Craft Hall", zone: "Semi-Public", area: 110, height: 3.6, flow: "FOH", privacy: 2, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: true, wet: false },
+          { id: "REHAB", nameTH: "ห้องกายภาพบำบัดและธาราบำบัด", nameEN: "Hydro & Physical Therapy Gym", zone: "Semi-Public", area: 95, height: 3.8, flow: "FOH", privacy: 2, nuisance: "Low", hygiene: "Sterile", level: "Ground", daylight: "Daylight", longSpan: true, flex: false, wet: true },
+          { id: "REST_SD", nameTH: "ห้องพักผ่อนเอนกายเงียบสงบ", nameEN: "Quiet Recliner Nap Suites", zone: "Private", area: 75, height: 3.0, flow: "FOH", privacy: 4, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: false, flex: false, wet: true },
+          { id: "MED_BOH", nameTH: "สถานีพยาบาลและห้องผ้าเปื้อน/ขยะ", nameEN: "Nurse Station & Linen/Waste", zone: "Service", area: 42, height: 3.0, flow: "BOH", privacy: 3, nuisance: "High", hygiene: "Contaminated", level: "Ground", daylight: "DarkBox", longSpan: false, flex: false, wet: true }
+        ],
+        rules: [
+          { from: "PORTE", to: "DAY_RM", rating: "A", score: 5, reasonTH: "ทางเข้าพื้นเรียบไร้สิ่งกีดขวางสำหรับวีลแชร์", reasonEN: "Zero-step barrier-free arrival" },
+          { from: "DAY_RM", to: "REHAB", rating: "E", score: 3, reasonTH: "ระยะเดินสั้นเพื่อประหยัดพลังงานผู้สูงอายุ", reasonEN: "Short ergonomic travel distance" },
+          { from: "DAY_RM", to: "REST_SD", rating: "A", score: 5, reasonTH: "เข้าสู่ห้องนอนพักกลางวันได้ทันทีหลังรับประทานอาหาร", reasonEN: "Immediate access to afternoon nap pods" },
+          { from: "REHAB", to: "MED_BOH", rating: "E", score: 3, reasonTH: "อยู่ในการดูแลใกล้ชิดของพยาบาล", reasonEN: "Clinical supervision" },
+          { from: "REST_SD", to: "MED_BOH", rating: "X", score: -5, reasonTH: "กลิ่นผ้าเปื้อนและเสียงรถเข็นรบกวนการพักผ่อน", reasonEN: "Soiled linen/waste odor & cart noise" }
+        ]
+      },
+
+      P11: {
+        id: "P11", level: "STUDIO V", typology: "Cultural & Museum", capacity: 350, circPct: 35,
+        titleTH: "11. พิพิธภัณฑ์ศิลปะร่วมสมัย (ทางสัญจรเดินวนทางเดียว)",
+        titleEN: "11. Contemporary Art Museum (One-Way Loop)",
+        ruleTH: "One-Way Exhibition Loop • คลังศิลปวัตถุควบคุมความชื้นเชื่อมต่อท่าเทียบรถบรรทุกโดยตรง",
+        ruleEN: "One-Way Exhibition Loop • Climate-controlled Art Vault directly linked to Loading Dock",
+        personas: [
+          { id: "U1", roleTH: "ผู้เข้าชมนิทรรศการ (200+ คน)", roleEN: "Museum Visitors (200+ Crowd)", activity: "Social", start: 10, end: 18, restStart: null, restEnd: null, acoustic: "Ambient", odor: "None", sterile: false, oneWay: true, privacy: 1, spaces: ["ATRIUM", "GAL_1", "GAL_2", "SHOP"], constraintTH: "One-Way Loop: เดินต่อเนื่องห้ามเกิดทางตัน", constraintEN: "Continuous One-Way Loop • No Dead-Ends" },
+          { id: "U2", roleTH: "ภัณฑารักษ์และทีมขนย้ายศิลปะ", roleEN: "Curators & Art Handlers", activity: "Service", start: 7, end: 19, restStart: null, restEnd: null, acoustic: "Ambient", odor: "None", sterile: true, oneWay: false, privacy: 4, spaces: ["ART_DK", "VAULT", "GAL_1"], constraintTH: "จุดเทียบรถบรรทุกเชื่อมต่อคลังศิลปะโดยตรง", constraintEN: "Direct Loading Dock to Art Vault" }
+        ],
+        spaces: [
+          { id: "ATRIUM", nameTH: "โถงเอเทรียมจำหน่ายบัตรและปฐมนิเทศ", nameEN: "Ticket Atrium & Orientation", zone: "Public", area: 140, height: 6.5, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: true, wet: false },
+          { id: "GAL_1", nameTH: "ห้องนิทรรศการหมุนเวียน", nameEN: "Temporary Exhibition Hall", zone: "Semi-Public", area: 220, height: 5.0, flow: "FOH", privacy: 2, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "DarkBox", longSpan: true, flex: true, wet: false },
+          { id: "GAL_2", nameTH: "แกลเลอรีจัดแสดงถาวร", nameEN: "Permanent Collection Gallery", zone: "Private", area: 280, height: 5.5, flow: "FOH", privacy: 3, nuisance: "Low", hygiene: "Normal", level: "Upper", daylight: "DarkBox", longSpan: true, flex: false, wet: false },
+          { id: "SHOP", nameTH: "ร้านของที่ระลึกและคาเฟ่สวนประติมากรรม", nameEN: "Museum Store & Sculpture Cafe", zone: "Public", area: 90, height: 3.8, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: false, flex: false, wet: true },
+          { id: "VAULT", nameTH: "คลังเก็บรักษาศิลปวัตถุควบคุมความชื้น", nameEN: "Climate-Controlled Art Vault", zone: "Service", area: 110, height: 4.0, flow: "BOH", privacy: 4, nuisance: "Low", hygiene: "Sterile", level: "Ground", daylight: "DarkBox", longSpan: false, flex: false, wet: false },
+          { id: "ART_DK", nameTH: "ท่าเทียบรถบรรทุกขนส่งงานศิลปะ", nameEN: "Heavy Art Crate Loading Dock", zone: "Service", area: 65, height: 4.8, flow: "BOH", privacy: 4, nuisance: "High", hygiene: "Contaminated", level: "Ground", daylight: "DarkBox", longSpan: true, flex: false, wet: false }
+        ],
+        rules: [
+          { from: "ATRIUM", to: "GAL_1", rating: "A", score: 5, reasonTH: "จุดเริ่มต้นลำดับการเดินชมนิทรรศการ", reasonEN: "Start of sequential narrative flow" },
+          { from: "GAL_1", to: "GAL_2", rating: "A", score: 5, reasonTH: "เส้นทางเดินต่อเนื่องแบบทางเดียว (One-Way Loop)", reasonEN: "Continuous one-way gallery progression" },
+          { from: "GAL_2", to: "SHOP", rating: "A", score: 5, reasonTH: "ทางออกวนผ่านร้านค้าพิพิธภัณฑ์", reasonEN: "Exit loop through museum retail" },
+          { from: "ART_DK", to: "VAULT", rating: "A", score: 5, reasonTH: "ขนถ่ายลังงานศิลปะเข้าสู่ห้องปรับสภาพโดยตรง", reasonEN: "High-security crate acclimation & storage" },
+          { from: "VAULT", to: "GAL_1", rating: "E", score: 3, reasonTH: "ลิฟต์ขนส่งขนาดใหญ่เข้าสู่ห้องนิทรรศการ", reasonEN: "Freight lift access for exhibition install" },
+          { from: "ART_DK", to: "ATRIUM", rating: "XX", score: -10, reasonTH: "ข้อขัดแย้งวิกฤต: รถบรรทุกงานศิลปะตัดผ่านลานคนเดินหน้าพิพิธภัณฑ์", reasonEN: "CRITICAL: Heavy trucks intersecting public museum plaza" },
+          { from: "SHOP", to: "GAL_2", rating: "X", score: -5, reasonTH: "เสียงพูดคุยจากคาเฟ่รบกวนสมาธิการชมงานศิลปะ", reasonEN: "Cafe/retail noise intruding contemplative gallery" }
+        ]
+      },
+
+      P12: {
+        id: "P12", level: "STUDIO V", typology: "Performing Arts", capacity: 350, circPct: 35,
+        titleTH: "12. โรงละครขนาดกลางและศูนย์ศิลปะการแสดง",
+        titleEN: "12. Performing Arts & Black Box Theater",
+        ruleTH: "Acoustic Sound-Lock Vestibule กันเสียงเข้าหอประชุม • แยก Backstage ออกจากผู้ชม 100%",
+        ruleEN: "Acoustic Sound-Lock Vestibule • 100% separation of Backstage/Loading from Audience",
+        personas: [
+          { id: "U1", roleTH: "ผู้ชมการแสดง (350 ที่นั่ง)", roleEN: "Theater Audience (350 Pax)", activity: "Social", start: 17, end: 23, restStart: null, restEnd: null, acoustic: "Ambient", odor: "None", sterile: false, oneWay: false, privacy: 1, spaces: ["FOYER_T", "AC_LOCK", "AUDITOR"], constraintTH: "โถงกันเสียงและระยะหนีไฟ ≤ 30 ม.", constraintEN: "Acoustic Lock & 30m Fire Egress" },
+          { id: "U2", roleTH: "นักแสดงและทีมงานหลังเวที", roleEN: "Performers & Stage Crew", activity: "Service", start: 12, end: 23, restStart: null, restEnd: null, acoustic: "Loud", odor: "Low", sterile: false, oneWay: false, privacy: 4, spaces: ["BACKSTG", "SCENERY", "AUDITOR"], constraintTH: "แยกพื้นที่หลังเวทีขาดจากผู้ชม 100%", constraintEN: "Zero Audience Contact Backstage" }
+        ],
+        spaces: [
+          { id: "FOYER_T", nameTH: "โถงต้อนรับและจุดจำหน่ายบัตร", nameEN: "Grand Lobby & Box Office", zone: "Public", area: 150, height: 6.0, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: true, wet: false },
+          { id: "AC_LOCK", nameTH: "โถงดักเสียงก่อนเข้าโรงละคร", nameEN: "Acoustic Sound-Lock Vestibule", zone: "Semi-Public", area: 40, height: 3.6, flow: "FOH", privacy: 2, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "DarkBox", longSpan: false, flex: false, wet: false },
+          { id: "AUDITOR", nameTH: "หอประชุมการแสดงและ Black Box", nameEN: "Black Box & Main Auditorium", zone: "Private", area: 320, height: 8.5, flow: "FOH", privacy: 4, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "DarkBox", longSpan: true, flex: true, wet: false },
+          { id: "BACKSTG", nameTH: "ห้องแต่งตัวนักแสดงและกรีนรูม", nameEN: "Green Room & Dressing Suites", zone: "Private", area: 110, height: 3.2, flow: "BOH", privacy: 4, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "DarkBox", longSpan: false, flex: false, wet: true },
+          { id: "SCENERY", nameTH: "โรงสร้างฉากและจุดขนถ่ายเวที", nameEN: "Scene Shop & Stage Loading", zone: "Service", area: 95, height: 5.5, flow: "BOH", privacy: 4, nuisance: "High", hygiene: "Contaminated", level: "Ground", daylight: "DarkBox", longSpan: true, flex: false, wet: false }
+        ],
+        rules: [
+          { from: "FOYER_T", to: "AC_LOCK", rating: "A", score: 5, reasonTH: "พื้นที่พักคอยและดักเสียงก่อนเข้าชม", reasonEN: "Crowd holding & sound-lock buffer" },
+          { from: "AC_LOCK", to: "AUDITOR", rating: "A", score: 5, reasonTH: "ป้องกันแสงและเสียงรั่วเข้าสู่เวที", reasonEN: "Light & sound-tight performance entry" },
+          { from: "AUDITOR", to: "BACKSTG", rating: "A", score: 5, reasonTH: "ทางขึ้น-ลงข้างเวทีของนักแสดง", reasonEN: "Direct stage wing performer access" },
+          { from: "BACKSTG", to: "SCENERY", rating: "A", score: 5, reasonTH: "ลำเลียงฉากและอุปกรณ์การแสดง", reasonEN: "Prop & stage set movement" },
+          { from: "FOYER_T", to: "BACKSTG", rating: "XX", score: -10, reasonTH: "ผู้ชมต้องไม่เดินตัดผ่านพื้นที่ส่วนตัวของนักแสดง", reasonEN: "Audience must never cross performer backstage" },
+          { from: "SCENERY", to: "AUDITOR", rating: "X", score: -5, reasonTH: "เสียงเลื่อยไม้และประกอบฉากรบกวนรอบการแสดง", reasonEN: "Carpentry noise during live performance" }
+        ]
+      },
+
+      P13: {
+        id: "P13", level: "STUDIO V", typology: "Culinary", capacity: 140, circPct: 30,
+        titleTH: "13. สถาบันสอนทำอาหารและครัวสาธิต",
+        titleEN: "13. Culinary Institute & Demonstration Kitchen",
+        ruleTH: "HACCP Hygiene Flow: วัตถุดิบสด (Cold-Chain) → ครัวปฏิบัติการ → เสิร์ฟ • ห้ามตัดผ่านขยะเปียก",
+        ruleEN: "HACCP Flow: Cold Storage → Teaching Kitchen → Dining • Wet waste strictly isolated",
+        personas: [
+          { id: "U1", roleTH: "นักศึกษาเชฟ (80 คน)", roleEN: "Culinary Students (80 Pax)", activity: "Collaborative", start: 8, end: 17, restStart: null, restEnd: null, acoustic: "Loud", odor: "High", sterile: true, oneWay: false, privacy: 2, spaces: ["DEMO_TH", "LAB_KIT", "COLD_ST"], constraintTH: "ระบบระบายควันหนักและเส้นทางวัตถุดิบ", constraintEN: "Heavy Exhaust & Cold-Chain Flow" },
+          { id: "U2", roleTH: "ผู้ใช้บริการห้องอาหารฝึกปฏิบัติ", roleEN: "Public Dining Guests", activity: "Social", start: 11, end: 21, restStart: null, restEnd: null, acoustic: "Ambient", odor: "None", sterile: false, oneWay: false, privacy: 1, spaces: ["TR_REST"], constraintTH: "เข้าถึงห้องอาหารฝึกหัดทางฝั่ง FOH", constraintEN: "Training Restaurant FOH Access" }
+        ],
+        spaces: [
+          { id: "TR_REST", nameTH: "ห้องอาหารฝึกปฏิบัติสำหรับบุคคลทั่วไป", nameEN: "Training Fine-Dining Room", zone: "Public", area: 110, height: 3.8, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: false, wet: false },
+          { id: "DEMO_TH", nameTH: "ห้องอัฒจันทร์สาธิตการทำอาหาร", nameEN: "Tiered Culinary Demo Theater", zone: "Semi-Public", area: 120, height: 4.5, flow: "FOH", privacy: 2, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "DarkBox", longSpan: true, flex: true, wet: true },
+          { id: "LAB_KIT", nameTH: "ห้องปฏิบัติการครัวร้อนและเบเกอรี", nameEN: "Commercial Teaching Kitchens", zone: "Private", area: 180, height: 3.8, flow: "BOH", privacy: 3, nuisance: "High", hygiene: "Sterile", level: "Ground", daylight: "Daylight", longSpan: true, flex: false, wet: true },
+          { id: "COLD_ST", nameTH: "ห้องเย็นและคลังวัตถุดิบแห้ง", nameEN: "Cold Storage & Dry Larder", zone: "Service", area: 60, height: 3.2, flow: "BOH", privacy: 4, nuisance: "Low", hygiene: "Sterile", level: "Ground", daylight: "DarkBox", longSpan: false, flex: false, wet: true },
+          { id: "WASTE_C", nameTH: "บ่อดักไขมันและจุดพักขยะเปียก", nameEN: "Grease Trap & Wet Waste Dock", zone: "Service", area: 40, height: 3.2, flow: "BOH", privacy: 4, nuisance: "High", hygiene: "Contaminated", level: "Ground", daylight: "DarkBox", longSpan: false, flex: false, wet: true }
+        ],
+        rules: [
+          { from: "TR_REST", to: "LAB_KIT", rating: "A", score: 5, reasonTH: "ช่องส่งจานอาหารร้อนสู่ห้องอาหาร", reasonEN: "Pass-through plating & service line" },
+          { from: "DEMO_TH", to: "LAB_KIT", rating: "E", score: 3, reasonTH: "เชื่อมโยงการเรียนภาคทฤษฎีสู่ปฏิบัติ", reasonEN: "Academic curriculum transition" },
+          { from: "COLD_ST", to: "LAB_KIT", rating: "A", score: 5, reasonTH: "เบิกวัตถุดิบสดตามมาตรฐาน HACCP", reasonEN: "HACCP cold-chain ingredient flow" },
+          { from: "WASTE_C", to: "COLD_ST", rating: "XX", score: -10, reasonTH: "ละเมิดมาตรฐานอาหาร: ขยะเปียกห้ามอยู่ติดห้องเก็บวัตถุดิบ", reasonEN: "HACCP CRITICAL: Wet waste must never cross raw food storage" },
+          { from: "WASTE_C", to: "TR_REST", rating: "XX", score: -10, reasonTH: "กลิ่นขยะเปียกรบกวนห้องอาหารผู้ใช้บริการ", reasonEN: "Severe odor & hygiene breach in public dining" }
+        ]
+      },
+
+      P14: {
+        id: "P14", level: "STUDIO VI", typology: "Healthcare", capacity: 120, circPct: 38,
+        titleTH: "14. คลินิกศัลยกรรมเฉพาะทาง (แยกโซนปลอดเชื้อ Sterile)",
+        titleEN: "14. Specialized Day-Surgery Clinic (Sterile/Contaminated)",
+        ruleTH: "Aseptic Core Protocol: แยกโซนปลอดเชื้อ (OR/CSSD) ออกจากขยะติดเชื้อ 100% • ทางเดินเตียงกว้าง ≥ 2.40 ม.",
+        ruleEN: "Aseptic Protocol: 100% separation of Sterile OR/CSSD from Bio-Waste • 2.40m stretcher corridors",
+        personas: [
+          { id: "U1", roleTH: "ผู้ป่วยนอกและผู้ใช้วีลแชร์", roleEN: "Outpatients & Wheelchairs", activity: "Rest", start: 7, end: 18, restStart: null, restEnd: null, acoustic: "Silent", odor: "None", sterile: false, oneWay: false, privacy: 2, spaces: ["CLIN_RC", "CONSULT", "OT_SUIT"], constraintTH: "ทางเดินเตียงกว้าง ≥ 2.40 ม. • ห้ามผ่านขยะติดเชื้อ", constraintEN: "2.40m Bed Corridor • Zero Bio-Waste" },
+          { id: "U2", roleTH: "ศัลยแพทย์และพยาบาลห้องผ่าตัด", roleEN: "Surgeons & Scrub Nurses", activity: "Service", start: 6, end: 20, restStart: null, restEnd: null, acoustic: "Silent", odor: "None", sterile: true, oneWay: false, privacy: 4, spaces: ["OT_SUIT", "CSSD", "BIO_HAZ"], constraintTH: "แยกเส้นทางปลอดเชื้อ (Sterile) ออกจากของเสีย 100%", constraintEN: "Strict Aseptic Clean/Dirty Split" }
+        ],
+        spaces: [
+          { id: "CLIN_RC", nameTH: "โถงพักคอยผู้ป่วยและจุดคัดกรอง", nameEN: "Outpatient Lounge & Triage", zone: "Public", area: 85, height: 3.4, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: false, wet: false },
+          { id: "CONSULT", nameTH: "ห้องตรวจวินิจฉัยและให้คำปรึกษา", nameEN: "Diagnostic & Exam Suites", zone: "Semi-Public", area: 110, height: 3.0, flow: "FOH", privacy: 3, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: false, flex: false, wet: true },
+          { id: "OT_SUIT", nameTH: "ห้องผ่าตัดเล็กและห้องพักฟื้น (PACU)", nameEN: "Day-Surgery OR & PACU Recovery", zone: "Private", area: 150, height: 3.4, flow: "BOH", privacy: 4, nuisance: "Low", hygiene: "Sterile", level: "Upper", daylight: "DarkBox", longSpan: true, flex: false, wet: true },
+          { id: "CSSD", nameTH: "หน่วยจ่ายกลางเครื่องมือปลอดเชื้อ (CSSD)", nameEN: "Central Sterile Supply (CSSD)", zone: "Service", area: 55, height: 3.0, flow: "BOH", privacy: 4, nuisance: "Low", hygiene: "Sterile", level: "Upper", daylight: "DarkBox", longSpan: false, flex: false, wet: true },
+          { id: "BIO_HAZ", nameTH: "ห้องพักขยะติดเชื้อและผ้าเปื้อน", nameEN: "Infectious Bio-Waste & Soiled Utility", zone: "Service", area: 35, height: 2.8, flow: "BOH", privacy: 4, nuisance: "High", hygiene: "Contaminated", level: "Ground", daylight: "DarkBox", longSpan: false, flex: false, wet: true }
+        ],
+        rules: [
+          { from: "CLIN_RC", to: "CONSULT", rating: "A", score: 5, reasonTH: "ลำดับการคัดกรองสู่ห้องตรวจแพทย์", reasonEN: "Direct patient triage & consultation flow" },
+          { from: "CONSULT", to: "OT_SUIT", rating: "E", score: 3, reasonTH: "ส่งต่อผู้ป่วยเตรียมผ่าตัด", reasonEN: "Pre-op surgical transfer" },
+          { from: "CSSD", to: "OT_SUIT", rating: "A", score: 5, reasonTH: "ส่งชุดเครื่องมือผ่าตัดปลอดเชื้อโดยตรง", reasonEN: "Sterile instrument clean-core pass-through" },
+          { from: "OT_SUIT", to: "BIO_HAZ", rating: "XX", score: -10, reasonTH: "อันตรายร้ายแรง: ขยะติดเชื้อปนเปื้อนโซนห้องผ่าตัดปลอดเชื้อ", reasonEN: "ASEPTIC VIOLATION: Cross-contamination risk to operating theater" },
+          { from: "CSSD", to: "BIO_HAZ", rating: "XX", score: -10, reasonTH: "หน่วยปลอดเชื้อต้องแยกขาดจากขยะติดเชื้อ", reasonEN: "Sterile supply must be sealed from bio-waste" },
+          { from: "CLIN_RC", to: "BIO_HAZ", rating: "XX", score: -10, reasonTH: "ห้ามลำเลียงขยะติดเชื้อผ่านโถงพักคอยผู้ป่วย", reasonEN: "Patient exposure to infectious waste route" }
+        ]
+      },
+
+      P15: {
+        id: "P15", level: "STUDIO VI", typology: "Transit-Oriented Mixed-Use", capacity: 950, circPct: 35,
+        titleTH: "15. อาคารพาณิชย์และสำนักงานเชื่อมต่อระบบขนส่งมวลชน (Mixed-Use)",
+        titleEN: "15. Transit-Oriented Mixed-Use Complex",
+        ruleTH: "Vertical Core Security: แยกโถงลิฟต์สำนักงานออกจากกระแสมวลชนค้าปลีกและท่าขนถ่ายสินค้าใต้ดิน",
+        ruleEN: "Vertical Core Security: Segregate office elevator bank from retail concourse & basement dock",
+        personas: [
+          { id: "U1", roleTH: "พนักงานสำนักงาน (800 คน)", roleEN: "Office Tenants (800 Pax)", activity: "Focused", start: 7, end: 20, restStart: null, restEnd: null, acoustic: "Ambient", odor: "None", sterile: false, oneWay: false, privacy: 3, spaces: ["OFF_LOB", "VERT_CR", "OFF_FLR"], constraintTH: "แยกโถงลิฟต์สำนักงานผ่านประตูกั้นสิทธิ์", constraintEN: "Security Turnstile Core Segregation" },
+          { id: "U2", roleTH: "ผู้สัญจรและผู้ใช้บริการโซนค้าปลีก", roleEN: "Retail & Transit Crowd", activity: "Social", start: 7, end: 22, restStart: null, restEnd: null, acoustic: "Loud", odor: "None", sterile: false, oneWay: false, privacy: 1, spaces: ["CONCRS", "OFF_LOB"], constraintTH: "รองรับกระแสมวลชนเร่งด่วนเชื่อมต่อ Skywalk", constraintEN: "High-Capacity Concourse Flow" },
+          { id: "U3", roleTH: "ฝ่ายขนส่งสินค้าและงานระบบอาคาร", roleEN: "Building Logistics & M&E", activity: "Service", start: 5, end: 23, restStart: null, restEnd: null, acoustic: "Loud", odor: "High", sterile: false, oneWay: false, privacy: 4, spaces: ["B_DOCK", "VERT_CR"], constraintTH: "ลิฟต์ขนของและท่าเทียบรถชั้นใต้ดิน", constraintEN: "Dedicated Freight Lift & Dock" }
+        ],
+        spaces: [
+          { id: "CONCRS", nameTH: "โถงค้าปลีกเชื่อมต่อทางเดินลอยฟ้า", nameEN: "Skywalk Retail Concourse", zone: "Public", area: 260, height: 5.0, flow: "FOH", privacy: 1, nuisance: "High", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: true, wet: false },
+          { id: "OFF_LOB", nameTH: "โถงต้อนรับสำนักงาน (Sky-Lobby)", nameEN: "Secure Office Sky-Lobby", zone: "Semi-Public", area: 110, height: 4.5, flow: "FOH", privacy: 2, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: false, wet: false },
+          { id: "OFF_FLR", nameTH: "พื้นที่สำนักงานให้เช่า", nameEN: "Grade-A Office Floorplates", zone: "Private", area: 420, height: 3.6, flow: "FOH", privacy: 3, nuisance: "Low", hygiene: "Normal", level: "Upper", daylight: "Daylight", longSpan: true, flex: true, wet: false },
+          { id: "VERT_CR", nameTH: "แกนลิฟต์ความเร็วสูงและบันไดหนีไฟ", nameEN: "High-Speed Lift & Egress Core", zone: "Service", area: 95, height: 6.0, flow: "FOH", privacy: 3, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "DarkBox", longSpan: false, flex: false, wet: true },
+          { id: "B_DOCK", nameTH: "ท่าขนถ่ายสินค้าชั้นใต้ดินและห้องเครื่อง", nameEN: "Basement Loading & M&E Plant", zone: "Service", area: 140, height: 4.2, flow: "BOH", privacy: 4, nuisance: "High", hygiene: "Contaminated", level: "Ground", daylight: "DarkBox", longSpan: true, flex: false, wet: true }
+        ],
+        rules: [
+          { from: "CONCRS", to: "OFF_LOB", rating: "E", score: 3, reasonTH: "จุดเปลี่ยนผ่านจากทางเดินสาธารณะสู่โถงสำนักงาน", reasonEN: "Transit commuter transition to office core" },
+          { from: "OFF_LOB", to: "VERT_CR", rating: "A", score: 5, reasonTH: "ควบคุมความปลอดภัยก่อนเข้าแกนลิฟต์", reasonEN: "Controlled security turnstile access" },
+          { from: "VERT_CR", to: "OFF_FLR", rating: "A", score: 5, reasonTH: "กระจายคนสู่ชั้นสำนักงานอย่างรวดเร็ว", reasonEN: "Vertical core stacking efficiency" },
+          { from: "B_DOCK", to: "CONCRS", rating: "XX", score: -10, reasonTH: "รถขนส่งสินค้าห้ามตัดผ่านโถงทางเดินค้าปลีก", reasonEN: "Freight logistics must never cross public retail concourse" },
+          { from: "B_DOCK", to: "OFF_FLR", rating: "X", score: -5, reasonTH: "เสียงและแรงสั่นสะเทือนจากเครื่องกำเนิดไฟฟ้า/ชิลเลอร์", reasonEN: "Chiller/generator vibration & exhaust" }
+        ]
+      },
+
+      P16: {
+        id: "P16", level: "THESIS", typology: "Urban District", capacity: 1500, circPct: 35,
+        titleTH: "16. ศูนย์กลางวัฒนธรรมและนวัตกรรมระดับเมือง (Urban Master Plan)",
+        titleEN: "16. Urban Cultural & Innovation District",
+        ruleTH: "100% Pedestrian-Vehicle Segregation: แยกแกนทางเดินเท้าสาธารณะออกจากวงแหวนบริการใต้ดิน",
+        ruleEN: "100% Pedestrian-Vehicle Segregation: Isolate civic promenade from sub-surface service ring",
+        personas: [
+          { id: "U1", roleTH: "ประชาชนและนักท่องเที่ยวระดับเมือง", roleEN: "Citizens & Urban Pedestrians", activity: "Social", start: 6, end: 23, restStart: null, restEnd: null, acoustic: "Ambient", odor: "None", sterile: false, oneWay: false, privacy: 1, spaces: ["CIV_PK", "EXPO"], constraintTH: "แยกทางเดินเท้าออกจากรถยนต์ 100%", constraintEN: "100% Pedestrian-Vehicle Segregation" },
+          { id: "U2", roleTH: "นักวิจัยและสตาร์ทอัพนวัตกรรม", roleEN: "R&D Researchers & Startups", activity: "Focused", start: 8, end: 22, restStart: null, restEnd: null, acoustic: "Silent", odor: "None", sterile: false, oneWay: false, privacy: 4, spaces: ["INCUB", "RD_LAB"], constraintTH: "ห้องปฏิบัติการวิจัยรักษาความลับทางเทคโนโลยี", constraintEN: "Secure IP Prototyping Labs" },
+          { id: "U3", roleTH: "ระบบขนส่งพัสดุและสาธารณูปโภคเมือง", roleEN: "District Autonomous Logistics", activity: "Service", start: 5, end: 22, restStart: null, restEnd: null, acoustic: "Loud", odor: "High", sterile: false, oneWay: false, privacy: 4, spaces: ["URB_BOH", "RD_LAB"], constraintTH: "วงแหวนบริการใต้ดินและทางรถดับเพลิงรอบโครงการ", constraintEN: "Sub-Surface Service Ring & Fire Loop" }
+        ],
+        spaces: [
+          { id: "CIV_PK", nameTH: "ลานสาธารณะริมน้ำและแกนคนเดินหลัก", nameEN: "Civic Promenade & Water Plaza", zone: "Public", area: 350, height: 6.0, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: true, wet: false },
+          { id: "EXPO", nameTH: "พาวิลเลียนจัดแสดงนวัตกรรม", nameEN: "Innovation Showcase Pavilion", zone: "Public", area: 220, height: 5.5, flow: "FOH", privacy: 1, nuisance: "Low", hygiene: "Normal", level: "Ground", daylight: "Daylight", longSpan: true, flex: true, wet: false },
+          { id: "INCUB", nameTH: "ศูนย์บ่มเพาะธุรกิจและโคครีเอชัน", nameEN: "Co-Creation & Startup Hub", zone: "Semi-Public", area: 260, height: 4.0, flow: "FOH", privacy: 2, nuisance: "Low", hygiene: "Normal", level: "Upper", daylight: "Daylight", longSpan: true, flex: true, wet: false },
+          { id: "RD_LAB", nameTH: "ห้องปฏิบัติการวิจัยขั้นสูง (Clean Lab)", nameEN: "Deep-Tech R&D Clean Labs", zone: "Private", area: 240, height: 3.8, flow: "FOH", privacy: 4, nuisance: "Low", hygiene: "Sterile", level: "Upper", daylight: "DarkBox", longSpan: false, flex: false, wet: true },
+          { id: "URB_BOH", nameTH: "ศูนย์พลังงานรวมและวงแหวนบริการ", nameEN: "District Energy & Service Ring", zone: "Service", area: 150, height: 4.5, flow: "BOH", privacy: 4, nuisance: "High", hygiene: "Contaminated", level: "Ground", daylight: "DarkBox", longSpan: true, flex: false, wet: true }
+        ],
+        rules: [
+          { from: "CIV_PK", to: "EXPO", rating: "A", score: 5, reasonTH: "กระตุ้นการใช้งานพื้นที่สาธารณะริมแกนเมือง", reasonEN: "Public cultural spine activation" },
+          { from: "EXPO", to: "INCUB", rating: "E", score: 3, reasonTH: "เชื่อมโยงภาคประชาชนกับผู้ประกอบการ", reasonEN: "Industry-public knowledge exchange" },
+          { from: "INCUB", to: "RD_LAB", rating: "E", score: 3, reasonTH: "ต่อยอดงานวิจัยสู่เชิงพาณิชย์", reasonEN: "R&D commercialization pipeline" },
+          { from: "RD_LAB", to: "URB_BOH", rating: "E", score: 3, reasonTH: "ระบบจ่ายพลังงานและก๊าซเฉพาะทางเข้าห้องแล็บ", reasonEN: "Dedicated lab gas/power utility feed" },
+          { from: "URB_BOH", to: "CIV_PK", rating: "XX", score: -10, reasonTH: "กฎผังเมือง: ห้ามรถบรรทุกบริการตัดผ่านลานเดินเท้าสาธารณะ", reasonEN: "URBAN RULE: Heavy service trucks prohibited on pedestrian promenade" }
+        ]
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 3. GLOBAL APPLICATION STATE & VISUAL TOKENS
+     * ============================================================================
+     */
+    const ZONE_STYLES = {
+      "Public":      { hex: "#D97706", three: 0xd97706 },
+      "Semi-Public": { hex: "#0284C7", three: 0x0284c7 },
+      "Private":     { hex: "#059669", three: 0x059669 },
+      "Service":     { hex: "#475569", three: 0x475569 }
+    };
+
+    const ACTIVITY_META = {
+      "Collaborative": { icon: "🛠️", badgeTH: "สร้างสรรค์ / Collaborative", badgeEN: "Collaborative / Maker" },
+      "Focused":       { icon: "🤫", badgeTH: "สมาธิเงียบ / Focused", badgeEN: "Focused / Silent" },
+      "Social":        { icon: "☕", badgeTH: "สาธารณะ / Social", badgeEN: "Social / Public" },
+      "Service":       { icon: "🧹", badgeTH: "บริการ / Service BOH", badgeEN: "Service / BOH" },
+      "Rest":          { icon: "🛏️", badgeTH: "พักผ่อน / Rest & Care", badgeEN: "Rest / Recovery" }
+    };
+
+    const RATING_CYCLE = ["A", "E", "I", "O", "X", "XX"];
+    const RATING_META = {
+      "A":  { score: 5,   symbol: "●", label: "A (+5)",   cellClass: "bg-emerald-50 text-emerald-900 border-emerald-300 font-bold" },
+      "E":  { score: 3,   symbol: "◐", label: "E (+3)",   cellClass: "bg-sky-50 text-sky-900 border-sky-300 font-semibold" },
+      "I":  { score: 1,   symbol: "○", label: "I (+1)",   cellClass: "bg-slate-100 text-slate-800 border-slate-300" },
+      "O":  { score: 0,   symbol: "·", label: "O (0)",    cellClass: "bg-white text-slate-400 border-slate-200" },
+      "X":  { score: -5,  symbol: "✕", label: "X (-5)",   cellClass: "bg-amber-50 text-amber-900 border-amber-400 font-bold" },
+      "XX": { score: -10, symbol: "⚡", label: "XX (-10)", cellClass: "bg-red-50 text-red-900 border-red-400 font-bold" }
+    };
+
+    let currentPreset = null;
+    let nodes = [];
+    let rules = [];
+    let userClusters = [];
+    let activeTab = "bubble";
+    let activeTypology = "linear";
+    let draggedNode = null;
+    let flowParticles = [];
+    let renderedEdgeHitboxes = [];
+
+    // Three.js Globals
+    let scene, camera, renderer, massingGroup;
+    let isOrbitDragging = false;
+    let prevMouse = { x: 0, y: 0 };
+    let spherical = { radius: 22, theta: Math.PI / 4, phi: Math.PI / 3 };
+
+    /**
+     * ============================================================================
+     * 4. INTERACTIVE THEORY & REFERENCE POP-UP SYSTEM (MECHANISMS A & B)
+     * ============================================================================
+     */
+    function triggerTheoryReference(catalogKey, showToast = true) {
+      const item = THEORY_CATALOG[catalogKey] || THEORY_CATALOG.bubble;
+      activeTheoryCiteId = item.citeId;
+
+      // Mechanism A: Update Persistent Top Bar
+      const book = currentLang === "TH" ? item.bookTH : item.bookEN;
+      const reason = currentLang === "TH" ? item.reasonTH : item.reasonEN;
+      document.getElementById("persistentTheoryText").textContent = `${book} (${item.pages}) — ${reason}`;
+
+      // Mechanism B: Show Contextual Pop-up Card in bottom-right of canvas
+      if (showToast) {
+        const toast = document.getElementById("refToastCard");
+        document.getElementById("toastBadge").textContent = currentLang === "TH" ? item.badgeTH : item.badgeEN;
+        document.getElementById("toastBookTitle").textContent = book;
+        document.getElementById("toastReason").textContent = reason;
+        document.getElementById("toastPages").textContent = item.pages;
+        document.getElementById("btnToastOpenBook").textContent = I18N[currentLang].persistentInspect.replace(" ↗", "");
+
+        toast.classList.remove("hidden");
+        toast.classList.remove("animate-toast");
+        void toast.offsetWidth;
+        toast.classList.add("animate-toast");
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add("hidden");
+        }, 7500);
+      }
+    }
+
+    function openCitationsModal(highlightId = null) {
+      document.querySelectorAll("#citationsModal [id^='cite-']").forEach(el => {
+        el.classList.remove("border-sky-600", "bg-sky-50/70", "border-2");
+        el.classList.add("border-slate-200");
+      });
+      const modal = document.getElementById("citationsModal");
+      modal.classList.remove("hidden");
+
+      if (highlightId) {
+        const target = document.getElementById(highlightId);
+        if (target) {
+          target.classList.remove("border-slate-200");
+          target.classList.add("border-sky-600", "bg-sky-50/70", "border-2");
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 5. USER-ACTIVITY-TIME TEMPORAL CLUSTERING ENGINE (STEP 2)
+     * ============================================================================
+     */
+    function computeUserTemporalClusters() {
+      const personas = currentPreset.personas;
+      const clusters = [];
+
+      const getOverlapRange = (s1, e1, s2, e2) => {
+        const start = Math.max(s1, s2);
+        const end = Math.min(e1, e2);
+        return end > start ? `${String(start).padStart(2, "0")}:00–${String(end).padStart(2, "0")}:00` : null;
+      };
+
+      for (let i = 0; i < personas.length; i++) {
+        for (let j = i + 1; j < personas.length; j++) {
+          const uA = personas[i];
+          const uB = personas[j];
+          const sharedSpaces = (uA.spaces || []).filter(sp => (uB.spaces || []).includes(sp));
+
+          let clashRange = null;
+          if ((uA.acoustic === "Loud" || uA.odor === "High") && uB.restStart !== null && uB.restEnd !== null && uB.restEnd > uB.restStart) {
+            clashRange = getOverlapRange(uA.start, uA.end, uB.restStart, uB.restEnd);
+          } else if ((uB.acoustic === "Loud" || uB.odor === "High") && uA.restStart !== null && uA.restEnd !== null && uA.restEnd > uA.restStart) {
+            clashRange = getOverlapRange(uB.start, uB.end, uA.restStart, uA.restEnd);
+          } else if ((uA.acoustic === "Loud" && uB.acoustic === "Silent") || (uB.acoustic === "Loud" && uA.acoustic === "Silent")) {
+            clashRange = getOverlapRange(uA.start, uA.end, uB.start, uB.end);
+          }
+
+          if (clashRange) {
+            clusters.push({
+              type: "CLASH", symbol: "⚡", rating: "XX", uA, uB, timeWindow: clashRange, sharedSpaces,
+              labelTH: `เวลาและสภาวะแวดล้อมขัดแย้ง (${clashRange})`,
+              labelEN: `Temporal/Sensory Clash (${clashRange})`
+            });
+            continue;
+          }
+
+          const activeOverlap = getOverlapRange(uA.start, uA.end, uB.start, uB.end);
+          if ((uA.activity === "Service" || uB.activity === "Service") && activeOverlap) {
+            clusters.push({
+              type: "SEQUENTIAL", symbol: "🔄", rating: "E", uA, uB, timeWindow: activeOverlap, sharedSpaces,
+              labelTH: `การส่งต่อบริการต่อเนื่อง (${activeOverlap})`,
+              labelEN: `Sequential Hand-off (${activeOverlap})`
+            });
+            continue;
+          }
+
+          if (activeOverlap) {
+            clusters.push({
+              type: "COPRESENCE", symbol: "👥", rating: "A", uA, uB, timeWindow: activeOverlap, sharedSpaces,
+              labelTH: `การใช้พื้นที่ร่วมกัน (${activeOverlap})`,
+              labelEN: `Co-Presence (${activeOverlap})`
+            });
+          }
+        }
+      }
+      userClusters = clusters;
+    }
+
+    /**
+     * ============================================================================
+     * 6. BILINGUAL SWITCHER & PRESET DROPDOWN
+     * ============================================================================
+     */
+    function populatePresetDropdown(selectedKey = "P06") {
+      const sel = document.getElementById("presetSelect");
+      const groups = [
+        { labelTH: "STUDIO I : สเกลมนุษย์และพฤติกรรมพื้นฐาน", labelEN: "STUDIO I : Human Scale & Micro-Behavior", keys: ["P01"] },
+        { labelTH: "STUDIO II : ที่พักอาศัยและพื้นที่ทำงานขนาดเล็ก", labelEN: "STUDIO II : Domestic & Small Live-Work", keys: ["P02", "P03"] },
+        { labelTH: "STUDIO III : อาคารพาณิชย์และชุมชน (FOH/BOH)", labelEN: "STUDIO III : Dual-Flow Commercial & Community", keys: ["P04", "P05", "P07"] },
+        { labelTH: "STUDIO IV : เยาวชน สถาบัน และรีสอร์ท", labelEN: "STUDIO IV : Institutional, Youth & Hospitality", keys: ["P06", "P08", "P09", "P10"] },
+        { labelTH: "STUDIO V : อาคารสาธารณะขนาดใหญ่และสัญจรต่อเนื่อง", labelEN: "STUDIO V : Public Assembly & Sequential Flow", keys: ["P11", "P12", "P13"] },
+        { labelTH: "STUDIO VI : อาคารเฉพาะทางปลอดเชื้อและอาคารสูง", labelEN: "STUDIO VI : Strict Hygiene & High-Density Vertical", keys: ["P14", "P15"] },
+        { labelTH: "STUDIO VII / THESIS : ผังเมืองและโครงการขนาดใหญ่", labelEN: "STUDIO VII / THESIS : Urban Master Plan", keys: ["P16"] }
+      ];
+
+      sel.innerHTML = groups.map(g => {
+        const gLabel = currentLang === "TH" ? g.labelTH : g.labelEN;
+        const opts = g.keys.map(k => {
+          const p = STUDIO_PRESETS[k];
+          const pTitle = currentLang === "TH" ? p.titleTH : p.titleEN;
+          return `<option value="${k}" ${k === selectedKey ? "selected" : ""}>${pTitle}</option>`;
+        }).join("");
+        return `<optgroup label="${gLabel}">${opts}</optgroup>`;
+      }).join("");
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = I18N[lang];
+
+      document.getElementById("btnLangTH").className = lang === "TH"
+        ? "px-2 py-0.5 bg-slate-900 text-white transition-colors"
+        : "px-2 py-0.5 text-slate-700 hover:text-slate-900 transition-colors";
+      document.getElementById("btnLangEN").className = lang === "EN"
+        ? "px-2 py-0.5 bg-slate-900 text-white transition-colors"
+        : "px-2 py-0.5 text-slate-700 hover:text-slate-900 transition-colors";
+
+      document.getElementById("hdrSubtitle").textContent = t.subtitle;
+      document.getElementById("lblPresetTag").textContent = t.presetTag;
+      document.getElementById("lblCitationsBtn").textContent = t.citationsBtn;
+      document.getElementById("btnPersistentInspect").textContent = t.persistentInspect;
+      document.getElementById("lblStep0Title").textContent = t.step0Title;
+      document.getElementById("lblProjName").textContent = t.projName;
+      document.getElementById("lblTypology").textContent = t.typology;
+      document.getElementById("lblCapInput").textContent = t.capInput;
+      document.getElementById("lblCircInput").textContent = t.circInput;
+      document.getElementById("btnToggleCharterLock").textContent = isCharterLocked ? t.lockBtn : t.unlockBtn;
+      document.getElementById("lblStep1Title").textContent = t.step1Title;
+      document.getElementById("btnToggleAddPersona").textContent = t.addPersonaBtn;
+      document.getElementById("lblFormPersonaTitle").textContent = t.formPersonaTitle;
+      document.getElementById("lblActLegend").textContent = t.actLegend;
+      document.getElementById("lblRestLegend").textContent = t.restLegend;
+      document.getElementById("lblStep2Title").textContent = t.step2Title;
+      document.getElementById("lblStep3Title").textContent = t.step3Title;
+      document.getElementById("btnToggleAddSpace").textContent = t.addSpaceBtn;
+      document.getElementById("lblFormSpaceTitle").textContent = t.formSpaceTitle;
+      document.getElementById("tabUserNet").textContent = t.tabUserNet;
+      document.getElementById("tabBubble").textContent = t.tabBubble;
+      document.getElementById("tabMatrix").textContent = t.tabMatrix;
+      document.getElementById("tabThree").textContent = t.tabThree;
+      document.getElementById("lblShowBadges").textContent = t.showBadges;
+      document.getElementById("btnResetPhysics").textContent = t.resetPhysics;
+      document.getElementById("lblUserNetLegend").textContent = t.userNetLegend;
+      document.getElementById("lblCanvasLegendTitle").textContent = t.canvasLegendTitle;
+      document.getElementById("lblMatrixTitle").textContent = t.matrixTitle;
+      document.getElementById("lblMatrixSub").textContent = t.matrixSub;
+      document.getElementById("lblAuditorHeader").querySelector("span").textContent = t.auditorHeader;
+      document.getElementById("lblTypologiesHeader").textContent = t.typologiesHeader;
+      document.getElementById("lblTypo1Desc").textContent = t.typo1Desc;
+      document.getElementById("lblTypo2Desc").textContent = t.typo2Desc;
+      document.getElementById("lblTypo3Desc").textContent = t.typo3Desc;
+      document.getElementById("lblCitationsSub").textContent = t.citationsSub;
+      document.getElementById("typologyNarrative").textContent = t.typologyNarratives[activeTypology];
+
+      if (currentPreset) {
+        document.getElementById("inProjectTitle").value = lang === "TH" ? currentPreset.titleTH : currentPreset.titleEN;
+        document.getElementById("typologyRuleBox").textContent = (lang === "TH" ? "ข้อกำหนดหลัก: " : "Governing Rule: ") + (lang === "TH" ? currentPreset.ruleTH : currentPreset.ruleEN);
+      }
+
+      const currentKey = document.getElementById("presetSelect").value || "P06";
+      populatePresetDropdown(currentKey);
+      triggerTheoryReference(activeTab, false);
+      renderLeftPanel();
+      renderMatrix();
+      runAuditAndScore();
+    }
+
+    /**
+     * ============================================================================
+     * 7. LOAD PRESET & STEP 0 SCOPE CONFIRMATION
+     * ============================================================================
+     */
+    function loadPreset(presetKey) {
+      const src = STUDIO_PRESETS[presetKey];
+      currentPreset = JSON.parse(JSON.stringify(src));
+      rules = currentPreset.rules.map(r => ({ ...r }));
+
+      document.getElementById("inProjectTitle").value = currentLang === "TH" ? currentPreset.titleTH : currentPreset.titleEN;
+      document.getElementById("inBuildingTypology").value = currentPreset.typology;
+      document.getElementById("inCapacity").value = currentPreset.capacity;
+      document.getElementById("inCircPercent").value = currentPreset.circPct;
+      document.getElementById("typologyRuleBox").textContent = (currentLang === "TH" ? "ข้อกำหนดหลัก: " : "Governing Rule: ") + (currentLang === "TH" ? currentPreset.ruleTH : currentPreset.ruleEN);
+
+      const canvas = document.getElementById("bubbleCanvas");
+      const w = canvas.parentElement.clientWidth || 640;
+      const h = canvas.parentElement.clientHeight || 480;
+      const cx = w / 2;
+      const cy = h / 2;
+
+      nodes = currentPreset.spaces.map((sp, idx) => {
+        const angle = (idx / currentPreset.spaces.length) * Math.PI * 2;
+        const dist = Math.min(w, h) * 0.28;
+        const radius = Math.max(25, Math.min(48, Math.sqrt(sp.area) * 3.1));
+        return {
+          ...sp,
+          x: cx + Math.cos(angle) * dist,
+          y: cy + Math.sin(angle) * dist,
+          vx: 0,
+          vy: 0,
+          radius
+        };
+      });
+
+      computeUserTemporalClusters();
+      initFlowParticles();
+      renderLeftPanel();
+      renderMatrix();
+      runAuditAndScore();
+      rebuild3DMassing();
+      triggerTheoryReference("charter", true);
+    }
+
+    function toggleCharterLock() {
+      isCharterLocked = !isCharterLocked;
+      const btn = document.getElementById("btnToggleCharterLock");
+      const t = I18N[currentLang];
+      const inputs = ["inProjectTitle", "inBuildingTypology", "inCapacity", "inCircPercent"];
+      inputs.forEach(id => {
+        document.getElementById(id).disabled = isCharterLocked;
+      });
+
+      if (isCharterLocked) {
+        btn.textContent = t.lockBtn;
+        btn.className = "w-full py-1 px-2 border border-slate-900 bg-slate-900 text-white hover:bg-slate-800 text-[10px] font-semibold transition-colors";
+        currentPreset.titleTH = document.getElementById("inProjectTitle").value;
+        currentPreset.titleEN = document.getElementById("inProjectTitle").value;
+        currentPreset.typology = document.getElementById("inBuildingTypology").value;
+        currentPreset.capacity = parseInt(document.getElementById("inCapacity").value) || 100;
+        currentPreset.circPct = parseInt(document.getElementById("inCircPercent").value) || 25;
+        renderLeftPanel();
+        triggerTheoryReference("charter", true);
+      } else {
+        btn.textContent = t.unlockBtn;
+        btn.className = "w-full py-1 px-2 border border-sky-700 bg-sky-700 text-white hover:bg-sky-800 text-[10px] font-semibold transition-colors";
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 8. CUSTOM PERSONA & SPATIAL NODE BUILDERS
+     * ============================================================================
+     */
+    function populatePersonaSpaceCheckboxes() {
+      const box = document.getElementById("personaSpaceCheckboxes");
+      box.innerHTML = nodes.map(n => {
+        const label = currentLang === "TH" ? n.nameTH : n.nameEN;
+        return `
+          <label class="flex items-center gap-1 cursor-pointer truncate">
+            <input type="checkbox" value="${n.id}" class="chk-persona-space accent-sky-700">
+            <span class="truncate">${label}</span>
+          </label>
+        `;
+      }).join("");
+    }
+
+    function addCustomPersona(e) {
+      e.preventDefault();
+      const roleTH = document.getElementById("inPersonaTH").value.trim();
+      const roleEN = document.getElementById("inPersonaEN").value.trim();
+      if (!roleTH || !roleEN) return;
+
+      const activity = document.getElementById("inActivityType").value;
+      const start = Math.max(0, Math.min(23, parseInt(document.getElementById("inActStart").value) || 9));
+      const end = Math.max(start + 1, Math.min(24, parseInt(document.getElementById("inActEnd").value) || 18));
+      const rStartRaw = document.getElementById("inRestStart").value;
+      const rEndRaw = document.getElementById("inRestEnd").value;
+      const restStart = rStartRaw !== "" ? parseInt(rStartRaw) : null;
+      const restEnd = rEndRaw !== "" ? parseInt(rEndRaw) : null;
+
+      const selectedSpaces = Array.from(document.querySelectorAll(".chk-persona-space:checked")).map(el => el.value);
+      if (selectedSpaces.length === 0 && nodes.length > 0) selectedSpaces.push(nodes[0].id);
+
+      currentPreset.personas.push({
+        id: "U" + (currentPreset.personas.length + 1),
+        roleTH,
+        roleEN,
+        activity,
+        start,
+        end,
+        restStart,
+        restEnd,
+        acoustic: document.getElementById("inPersonaAcoustic").value,
+        odor: document.getElementById("inPersonaOdor").checked || activity === "Service" ? "High" : "None",
+        sterile: document.getElementById("inPersonaSterile").checked,
+        oneWay: document.getElementById("inPersonaOneWay").checked,
+        privacy: parseInt(document.getElementById("inPersonaPrivacy").value) || 2,
+        spaces: selectedSpaces,
+        constraintTH: document.getElementById("inConstraintTH").value.trim() || "ข้อกำหนดพฤติกรรมเฉพาะกลุ่มผู้ใช้อาคาร",
+        constraintEN: document.getElementById("inConstraintEN").value.trim() || "Custom Behavioral Requirement"
+      });
+
+      for (let i = 0; i < selectedSpaces.length; i++) {
+        for (let j = i + 1; j < selectedSpaces.length; j++) {
+          const existing = getRuleBetween(selectedSpaces[i], selectedSpaces[j]);
+          if (!existing) {
+            rules.push({
+              from: selectedSpaces[i],
+              to: selectedSpaces[j],
+              rating: "A",
+              score: 5,
+              reasonTH: `เชื่อมโยงจากกิจกรรมของ ${roleTH} (${String(start).padStart(2,"0")}:00–${String(end).padStart(2,"0")}:00 น.)`,
+              reasonEN: `Derived from ${roleEN} activity (${String(start).padStart(2,"0")}:00–${String(end).padStart(2,"0")}:00)`
+            });
+          }
+        }
+      }
+
+      document.getElementById("formAddPersona").reset();
+      document.getElementById("formAddPersona").classList.add("hidden");
+      computeUserTemporalClusters();
+      renderLeftPanel();
+      renderMatrix();
+      runAuditAndScore();
+      triggerTheoryReference("userNet", true);
+    }
+
+    function deletePersona(idx) {
+      if (currentPreset.personas.length <= 1) return;
+      currentPreset.personas.splice(idx, 1);
+      computeUserTemporalClusters();
+      renderLeftPanel();
+      runAuditAndScore();
+    }
+
+    function addCustomSpace(e) {
+      e.preventDefault();
+      const nameTH = document.getElementById("inSpaceTH").value.trim();
+      const nameEN = document.getElementById("inSpaceEN").value.trim();
+      if (!nameTH || !nameEN) return;
+
+      const zone = document.getElementById("inSpaceZone").value;
+      const area = Math.max(4, parseInt(document.getElementById("inSpaceArea").value) || 45);
+      const level = document.getElementById("inSpaceLevel").value;
+      const privacy = parseInt(document.getElementById("inSpacePrivacy").value) || 2;
+      const flow = document.getElementById("inSpaceFlow").value;
+      const daylight = document.getElementById("inSpaceDaylight").value;
+      const hygiene = document.getElementById("inSpaceHygiene").value;
+      const longSpan = document.getElementById("inSpaceSpan").checked;
+      const flex = document.getElementById("inSpaceFlex").checked;
+      const wet = document.getElementById("inSpaceWet").checked;
+
+      const canvas = document.getElementById("bubbleCanvas");
+      const w = canvas.width || 600;
+      const h = canvas.height || 450;
+      const newId = "SP_" + Date.now().toString().slice(-4);
+      const radius = Math.max(25, Math.min(48, Math.sqrt(area) * 3.1));
+
+      nodes.push({
+        id: newId,
+        nameTH,
+        nameEN,
+        zone,
+        area,
+        height: longSpan ? 4.5 : 3.2,
+        flow,
+        privacy,
+        nuisance: flow === "BOH" ? "High" : "Low",
+        hygiene,
+        level,
+        daylight,
+        longSpan,
+        flex,
+        wet,
+        x: w / 2 + (Math.random() - 0.5) * 80,
+        y: h / 2 + (Math.random() - 0.5) * 80,
+        vx: 0,
+        vy: 0,
+        radius
+      });
+
+      const peer = nodes.find(n => n.id !== newId && n.zone === zone);
+      if (peer) {
+        rules.push({
+          from: newId,
+          to: peer.id,
+          rating: "E",
+          score: 3,
+          reasonTH: "เชื่อมโยงภายในกลุ่มโซนเดียวกัน (Peña Rating E)",
+          reasonEN: "Intra-zone functional proximity (Peña Rating E)"
+        });
+      }
+
+      document.getElementById("formAddSpace").reset();
+      document.getElementById("formAddSpace").classList.add("hidden");
+      renderLeftPanel();
+      renderMatrix();
+      runAuditAndScore();
+      rebuild3DMassing();
+      triggerTheoryReference("spaceEnv", true);
+    }
+
+    function deleteSpace(id) {
+      if (nodes.length <= 2) return;
+      nodes = nodes.filter(n => n.id !== id);
+      rules = rules.filter(r => r.from !== id && r.to !== id);
+      currentPreset.personas.forEach(p => {
+        if (p.spaces) p.spaces = p.spaces.filter(sp => sp !== id);
+      });
+      computeUserTemporalClusters();
+      renderLeftPanel();
+      renderMatrix();
+      runAuditAndScore();
+      rebuild3DMassing();
+    }
+
+    function initFlowParticles() {
+      flowParticles = [];
+      for (let i = 0; i < 24; i++) {
+        flowParticles.push({
+          t: Math.random(),
+          speed: 0.004 + Math.random() * 0.004,
+          edgeIdx: i
+        });
+      }
+    }
+
+    function getRuleBetween(idA, idB) {
+      return rules.find(r => (r.from === idA && r.to === idB) || (r.from === idB && r.to === idA));
+    }
+
+    function getLinkProvenance(idA, idB) {
+      const usersA = currentPreset.personas.filter(p => (p.spaces || []).includes(idA));
+      const usersB = currentPreset.personas.filter(p => (p.spaces || []).includes(idB));
+
+      for (const cl of userClusters) {
+        const matchDirect = (usersA.includes(cl.uA) && usersB.includes(cl.uB)) || (usersA.includes(cl.uB) && usersB.includes(cl.uA));
+        if (matchDirect) {
+          const uAName = currentLang === "TH" ? cl.uA.roleTH : cl.uA.roleEN;
+          const uBName = currentLang === "TH" ? cl.uB.roleTH : cl.uB.roleEN;
+          return {
+            symbol: cl.symbol,
+            shortBadge: `${cl.symbol} ${cl.timeWindow.split("–")[0]}`,
+            detail: `${cl.symbol} ${currentLang === "TH" ? cl.labelTH : cl.labelEN}: ${uAName} ↔ ${uBName}`
+          };
+        }
+      }
+
+      const sharedUser = usersA.find(u => usersB.includes(u));
+      if (sharedUser) {
+        const uName = currentLang === "TH" ? sharedUser.roleTH : sharedUser.roleEN;
+        const tWin = `${String(sharedUser.start).padStart(2, "0")}-${String(sharedUser.end).padStart(2, "0")}h`;
+        return {
+          symbol: "👤",
+          shortBadge: `👤 ${tWin}`,
+          detail: currentLang === "TH"
+            ? `เส้นทางใช้งานต่อเนื่องของ ${uName} (${tWin})`
+            : `Continuous user route by ${uName} (${tWin})`
+        };
+      }
+      return null;
+    }
+
+    function cycleRule(idA, idB) {
+      let rule = getRuleBetween(idA, idB);
+      if (!rule) {
+        rule = {
+          from: idA,
+          to: idB,
+          rating: "A",
+          score: 5,
+          reasonTH: "การเชื่อมต่อโดยตรงตามความต้องการผัง (Peña Rating A)",
+          reasonEN: "Direct contiguous physical access (Peña Rating A)"
+        };
+        rules.push(rule);
+      } else {
+        const nextIdx = (RATING_CYCLE.indexOf(rule.rating) + 1) % RATING_CYCLE.length;
+        const nextRating = RATING_CYCLE[nextIdx];
+        rule.rating = nextRating;
+        rule.score = RATING_META[nextRating].score;
+        if (nextRating === "X") {
+          rule.reasonTH = "ข้อขัดแย้งระดับ X: ต้องมีผนังกันเสียงหรือระยะห่างคั่นกลาง";
+          rule.reasonEN = "Spatial Conflict X: Acoustic / Visual / Flow barrier required";
+        } else if (nextRating === "XX") {
+          rule.reasonTH = "ข้อขัดแย้งขั้นวิกฤต XX: ห้ามอยู่ติดกันหรือตัดกระแสสัญจรเด็ดขาด";
+          rule.reasonEN = "CRITICAL CONFLICT XX: Strict zoning & hygiene separation enforced";
+        } else if (nextRating === "A") {
+          rule.reasonTH = "การเชื่อมต่อแนบชิดโดยตรง (Peña Rating A)";
+          rule.reasonEN = "Direct contiguous physical access (Peña Rating A)";
+        } else if (nextRating === "E") {
+          rule.reasonTH = "ควรอยู่ใกล้กันในโซนเดียวกัน (Peña Rating E)";
+          rule.reasonEN = "Close proximity within same functional cluster (Peña Rating E)";
+        }
+      }
+      renderMatrix();
+      runAuditAndScore();
+      rebuild3DMassing();
+      triggerTheoryReference("matrix", true);
+    }
+
+    /**
+     * ============================================================================
+     * 9. ARCHITECTURAL LOGIC & CONFLICT AUDITOR
+     * ============================================================================
+     */
+    function runAuditAndScore() {
+      let score = 100;
+      const critiques = [];
+      const t = I18N[currentLang];
+
+      rules.forEach(r => {
+        const nA = nodes.find(n => n.id === r.from);
+        const nB = nodes.find(n => n.id === r.to);
+        if (!nA || !nB) return;
+
+        const nameA = currentLang === "TH" ? nA.nameTH : nA.nameEN;
+        const nameB = currentLang === "TH" ? nB.nameTH : nB.nameEN;
+        const reason = currentLang === "TH" ? r.reasonTH : r.reasonEN;
+
+        const dist = Math.hypot(nA.x - nB.x, nA.y - nB.y);
+        const minSafeDist = nA.radius + nB.radius + 95;
+
+        if (r.rating === "XX" || r.rating === "X") {
+          if (dist < minSafeDist) {
+            const penalty = r.rating === "XX" ? 18 : 10;
+            score -= penalty;
+            critiques.push({
+              severity: r.rating === "XX" ? "CRITICAL" : "WARNING",
+              pair: `${nameA} ↔ ${nameB}`,
+              msg: reason,
+              ref: r.rating === "XX" ? "Peña XX / NFPA 101" : "Hall Proxemics / Peña X"
+            });
+          }
+        }
+      });
+
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i];
+          const b = nodes[j];
+          const nameA = currentLang === "TH" ? a.nameTH : a.nameEN;
+          const nameB = currentLang === "TH" ? b.nameTH : b.nameEN;
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          const touchDist = a.radius + b.radius + 25;
+
+          if (dist < touchDist) {
+            if ((a.hygiene === "Sterile" && b.hygiene === "Contaminated") ||
+                (b.hygiene === "Sterile" && a.hygiene === "Contaminated")) {
+              const exists = critiques.some(c => c.pair.includes(nameA) && c.pair.includes(nameB));
+              if (!exists) {
+                score -= 20;
+                critiques.push({
+                  severity: "CRITICAL",
+                  pair: `${nameA} ↔ ${nameB}`,
+                  msg: currentLang === "TH"
+                    ? "ละเมิดมาตรฐานสุขอนามัย: พื้นที่ปลอดเชื้อ (Sterile) อยู่ประชิดพื้นที่ปนเปื้อนหรือจุดพักขยะ"
+                    : "Clean/Contaminated Breach: Sterile space placed adjacent to bio-waste/dirty zone",
+                  ref: "Neufert Hygiene / TBC 55"
+                });
+              }
+            }
+            if ((a.nuisance === "High" && b.privacy === 4) || (b.nuisance === "High" && a.privacy === 4)) {
+              const exists = critiques.some(c => c.pair.includes(nameA) && c.pair.includes(nameB));
+              if (!exists) {
+                score -= 12;
+                critiques.push({
+                  severity: "WARNING",
+                  pair: `${nameA} ↔ ${nameB}`,
+                  msg: currentLang === "TH"
+                    ? "มลภาวะทางเสียงหรือกลิ่นรบกวนโซนพักผ่อนส่วนตัวระดับสูง (L4)"
+                    : "Acoustic/Odor Intrusion: High nuisance disturbing L4 strict privacy zone",
+                  ref: "Hall (1966) / Peña (2012)"
+                });
+              }
+            }
+          }
+        }
+      }
+
+      score = Math.max(0, Math.min(100, score));
+
+      document.getElementById("hdrScore").textContent = score;
+      const badge = document.getElementById("auditScoreBadge");
+      const bar = document.getElementById("auditScoreBar");
+      badge.textContent = `${score} / 100`;
+      bar.style.width = `${score}%`;
+
+      if (score >= 85) {
+        badge.className = "font-mono-tech text-[11px] font-bold px-2 py-0.5 bg-emerald-600 text-white";
+        bar.className = "h-full bg-emerald-600 transition-all duration-300";
+      } else if (score >= 65) {
+        badge.className = "font-mono-tech text-[11px] font-bold px-2 py-0.5 bg-amber-500 text-slate-950";
+        bar.className = "h-full bg-amber-500 transition-all duration-300";
+      } else {
+        badge.className = "font-mono-tech text-[11px] font-bold px-2 py-0.5 bg-red-600 text-white";
+        bar.className = "h-full bg-red-600 transition-all duration-300";
+      }
+
+      const logContainer = document.getElementById("auditLogContainer");
+      if (critiques.length === 0) {
+        logContainer.innerHTML = `
+          <div class="border border-emerald-200 bg-emerald-50/70 p-2.5 text-[11px] text-emerald-950">
+            <div class="font-semibold">${t.cleanTitle}</div>
+            <div class="mt-0.5 text-[10px] text-emerald-800 leading-relaxed">${t.cleanDesc}</div>
+          </div>
+        `;
+      } else {
+        logContainer.innerHTML = critiques.map(c => `
+          <div class="border ${c.severity === 'CRITICAL' ? 'border-red-300 bg-red-50/80 text-red-950' : 'border-amber-300 bg-amber-50/80 text-amber-950'} p-2 text-[11px]">
+            <div class="flex items-center justify-between font-mono-tech font-bold text-[10px]">
+              <span>${c.severity === 'CRITICAL' ? '⚡ CRITICAL' : '✕ WARNING'}</span>
+              <span class="underline text-sky-900">${c.ref}</span>
+            </div>
+            <div class="font-semibold mt-0.5">${c.pair}</div>
+            <div class="text-[10px] mt-0.5 opacity-90 leading-snug">${c.msg}</div>
+          </div>
+        `).join("");
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 10. LEFT PANEL RENDERER
+     * ============================================================================
+     */
+    function renderLeftPanel() {
+      const pContainer = document.getElementById("personaContainer");
+      pContainer.innerHTML = currentPreset.personas.map((p, idx) => {
+        const roleLabel = currentLang === "TH" ? p.roleTH : p.roleEN;
+        const constraintLabel = currentLang === "TH" ? p.constraintTH : p.constraintEN;
+        const actMeta = ACTIVITY_META[p.activity] || ACTIVITY_META.Social;
+        const actLabel = currentLang === "TH" ? actMeta.badgeTH : actMeta.badgeEN;
+
+        const leftPct = (p.start / 24) * 100;
+        const widthPct = ((p.end - p.start) / 24) * 100;
+
+        let restBar = "";
+        if (p.restStart !== null && p.restEnd !== null) {
+          if (p.restEnd > p.restStart) {
+            const rLeft = (p.restStart / 24) * 100;
+            const rWidth = ((p.restEnd - p.restStart) / 24) * 100;
+            restBar = `<div class="absolute top-0 bottom-0 bg-sky-600" style="left:${rLeft}%; width:${rWidth}%"></div>`;
+          } else {
+            const r1Left = (p.restStart / 24) * 100;
+            const r1Width = ((24 - p.restStart) / 24) * 100;
+            const r2Width = (p.restEnd / 24) * 100;
+            restBar = `
+              <div class="absolute top-0 bottom-0 bg-sky-600" style="left:${r1Left}%; width:${r1Width}%"></div>
+              <div class="absolute top-0 bottom-0 bg-sky-600" style="left:0%; width:${r2Width}%"></div>
+            `;
+          }
+        }
+
+        const acousticIcon = p.acoustic === "Silent" ? "🔇" : p.acoustic === "Loud" ? "🔊" : "🔉";
+        const odorIcon = p.odor === "High" ? "💨" : "";
+        const sterileIcon = p.sterile ? "✚" : "";
+        const loopIcon = p.oneWay ? "↻" : "";
+
+        const spaceTags = (p.spaces || []).map(spId => {
+          const sp = nodes.find(n => n.id === spId);
+          if (!sp) return "";
+          const sName = currentLang === "TH" ? sp.nameTH : sp.nameEN;
+          return `<span class="px-1.5 py-0.5 bg-white border border-slate-200 text-[9px] text-slate-600 truncate max-w-[115px]">${sName}</span>`;
+        }).join("");
+
+        return `
+          <div class="border border-slate-200 bg-slate-50/70 p-2 studio-shadow">
+            <div class="flex items-center justify-between gap-1">
+              <div class="font-semibold text-[11px] text-slate-900 truncate">${roleLabel}</div>
+              <div class="flex items-center gap-1 font-mono-tech text-[10px] shrink-0">
+                <span>${acousticIcon}</span>
+                ${odorIcon ? `<span>${odorIcon}</span>` : ""}
+                ${sterileIcon ? `<span class="text-emerald-700 font-bold">${sterileIcon}</span>` : ""}
+                ${loopIcon ? `<span class="text-sky-700 font-bold">${loopIcon}</span>` : ""}
+                <span class="px-1 bg-slate-900 text-white text-[9px]">L${p.privacy}</span>
+                ${currentPreset.personas.length > 1 ? `<button onclick="deletePersona(${idx})" class="text-slate-400 hover:text-red-600 px-0.5">✕</button>` : ""}
+              </div>
+            </div>
+            <div class="mt-1 flex items-center justify-between text-[9px]">
+              <span class="px-1.5 py-0.5 bg-white border border-slate-200 text-slate-800 font-medium">${actMeta.icon} ${actLabel}</span>
+              <span class="font-mono-tech text-slate-500">${String(p.start).padStart(2,"0")}:00–${String(p.end).padStart(2,"0")}:00</span>
+            </div>
+            <div class="mt-1.5">
+              <div class="w-full h-1.5 bg-slate-200 relative overflow-hidden">
+                <div class="absolute top-0 bottom-0 bg-slate-900" style="left:${leftPct}%; width:${widthPct}%"></div>
+                ${restBar}
+              </div>
+            </div>
+            <div class="mt-1.5 flex flex-wrap gap-1">${spaceTags}</div>
+            <div class="mt-1 text-[9px] text-slate-500">• ${constraintLabel}</div>
+          </div>
+        `;
+      }).join("");
+
+      const clusterBox = document.getElementById("userClustersSummary");
+      if (userClusters.length === 0) {
+        clusterBox.innerHTML = `<div class="text-slate-400 italic text-[10px]">ไม่พบช่วงเวลาที่ซ้อนทับกันระหว่างกลุ่มผู้ใช้</div>`;
+      } else {
+        clusterBox.innerHTML = userClusters.map(cl => {
+          const uAName = currentLang === "TH" ? cl.uA.roleTH : cl.uA.roleEN;
+          const uBName = currentLang === "TH" ? cl.uB.roleTH : cl.uB.roleEN;
+          const label = currentLang === "TH" ? cl.labelTH : cl.labelEN;
+          const badgeStyle = cl.type === "CLASH"
+            ? "border-red-300 bg-red-50/80 text-red-950"
+            : cl.type === "SEQUENTIAL"
+              ? "border-sky-300 bg-sky-50/80 text-sky-950"
+              : "border-emerald-300 bg-emerald-50/80 text-emerald-950";
+
+          return `
+            <div class="border ${badgeStyle} px-2 py-1.5">
+              <div class="flex items-center justify-between font-semibold text-[9.5px]">
+                <span>${cl.symbol} ${label}</span>
+                <span class="font-mono-tech">→ ${cl.rating}</span>
+              </div>
+              <div class="truncate text-[10px] mt-0.5 opacity-90">${uAName} ↔ ${uBName}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const circFactor = (currentPreset.circPct || 25) / 100;
+      const netArea = nodes.reduce((sum, n) => sum + n.area, 0);
+      const gfaArea = Math.round(netArea * (1 + circFactor));
+
+      document.getElementById("hdrCap").textContent = currentPreset.capacity;
+      document.getElementById("hdrCircPct").textContent = `${currentPreset.circPct}%`;
+      document.getElementById("hdrNetArea").textContent = netArea;
+      document.getElementById("hdrGfaArea").textContent = gfaArea;
+
+      const nContainer = document.getElementById("spatialNodesContainer");
+      nContainer.innerHTML = nodes.map(n => {
+        const z = ZONE_STYLES[n.zone];
+        const sName = currentLang === "TH" ? n.nameTH : n.nameEN;
+        const levelTag = n.level === "Ground" ? "⬇ GND" : "⬆ UPR";
+        const lightTag = n.daylight === "Daylight" ? "☀ DAY" : "◼ DARK";
+        const spanTag = n.longSpan ? "⊞ SPAN" : "";
+        const flexTag = n.flex ? "↻ FLEX" : "";
+        const wetTag = n.wet ? "💧 WET" : "";
+
+        return `
+          <div class="border border-slate-200 bg-white p-2 hover:border-slate-400 transition-colors studio-shadow">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2.5 h-2.5 shrink-0" style="background-color:${z.hex}"></span>
+                <span class="font-semibold text-[11px] text-slate-900 truncate">${sName}</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="font-mono-tech text-[9px] px-1 border ${n.flow === 'BOH' ? 'border-red-300 text-red-700 bg-red-50' : 'border-sky-300 text-sky-800 bg-sky-50'}">
+                  ${n.flow}
+                </span>
+                ${nodes.length > 2 ? `<button onclick="deleteSpace('${n.id}')" class="font-mono-tech text-[10px] text-slate-400 hover:text-red-600 px-0.5">✕</button>` : ""}
+              </div>
+            </div>
+            <div class="mt-1 flex items-center justify-between font-mono-tech text-[10px] text-slate-500">
+              <span>${n.zone.toUpperCase()} • L${n.privacy}</span>
+              <span class="text-slate-900 font-semibold">${n.area} m² <span class="text-slate-400 font-normal">(H:${n.height}m)</span></span>
+            </div>
+            <div class="mt-1 flex flex-wrap gap-1 font-mono-tech text-[8.5px] text-slate-600">
+              <span class="px-1 bg-slate-50 border border-slate-200">${levelTag}</span>
+              <span class="px-1 bg-slate-50 border border-slate-200">${lightTag}</span>
+              ${spanTag ? `<span class="px-1 bg-slate-50 border border-slate-200">${spanTag}</span>` : ""}
+              ${flexTag ? `<span class="px-1 bg-slate-50 border border-slate-200">${flexTag}</span>` : ""}
+              ${wetTag ? `<span class="px-1 bg-slate-50 border border-slate-200">${wetTag}</span>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /**
+     * ============================================================================
+     * 11. PEÑA HALF-MATRIX RENDERER
+     * ============================================================================
+     */
+    function renderMatrix() {
+      const container = document.getElementById("matrixTableContainer");
+      let html = `<table class="border-collapse font-mono-tech text-[11px] w-full">`;
+
+      html += `<thead><tr><th class="border border-slate-200 bg-slate-50 p-2 text-left text-slate-700 font-semibold">SPATIAL NODE</th>`;
+      nodes.forEach((n, idx) => {
+        const z = ZONE_STYLES[n.zone];
+        const sName = currentLang === "TH" ? n.nameTH : n.nameEN;
+        html += `<th class="border border-slate-200 bg-slate-50 p-1.5 text-center min-w-[54px]" title="${sName}">
+          <span class="inline-block w-2 h-2 mr-0.5" style="background:${z.hex}"></span>${idx + 1}
+        </th>`;
+      });
+      html += `</tr></thead><tbody>`;
+
+      nodes.forEach((rowNode, rIdx) => {
+        const z = ZONE_STYLES[rowNode.zone];
+        const rName = currentLang === "TH" ? rowNode.nameTH : rowNode.nameEN;
+        html += `<tr>`;
+        html += `<td class="border border-slate-200 bg-white p-2 font-sans font-medium text-slate-900 whitespace-nowrap">
+          <span class="font-mono-tech text-slate-400 mr-1">${rIdx + 1}.</span>
+          <span class="inline-block w-2 h-2 mr-1" style="background:${z.hex}"></span>
+          ${rName}
+        </td>`;
+
+        nodes.forEach((colNode, cIdx) => {
+          const cName = currentLang === "TH" ? colNode.nameTH : colNode.nameEN;
+          if (rIdx === cIdx) {
+            html += `<td class="border border-slate-200 bg-slate-900 text-white text-center p-1.5">—</td>`;
+          } else if (cIdx < rIdx) {
+            html += `<td class="border border-slate-200 bg-slate-50/60 text-center p-1.5 text-slate-300">·</td>`;
+          } else {
+            const rule = getRuleBetween(rowNode.id, colNode.id);
+            const rating = rule ? rule.rating : "O";
+            const meta = RATING_META[rating];
+            html += `
+              <td onclick="cycleRule('${rowNode.id}', '${colNode.id}')"
+                  title="${rName} ↔ ${cName}: ${meta.label}"
+                  class="border p-1.5 text-center cursor-pointer select-none transition-transform hover:scale-105 ${meta.cellClass}">
+                ${meta.symbol} ${rating}
+              </td>
+            `;
+          }
+        });
+        html += `</tr>`;
+      });
+
+      html += `</tbody></table>`;
+      container.innerHTML = html;
+    }
+
+    /**
+     * ============================================================================
+     * 12. TAB 0 & TAB 1 INTERACTIVE 2D CANVASES
+     * ============================================================================
+     */
+    function drawUserNetworkCanvas() {
+      const canvas = document.getElementById("userNetCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const personas = currentPreset.personas;
+      if (!personas || personas.length === 0) return;
+
+      const cx = w / 2;
+      const cy = h / 2 - 15;
+      const radius = Math.min(w, h) * 0.3;
+
+      const uPositions = personas.map((p, idx) => {
+        const angle = (idx / personas.length) * Math.PI * 2 - Math.PI / 2;
+        return {
+          p,
+          x: cx + Math.cos(angle) * radius,
+          y: cy + Math.sin(angle) * radius
+        };
+      });
+
+      userClusters.forEach(cl => {
+        const posA = uPositions.find(item => item.p === cl.uA);
+        const posB = uPositions.find(item => item.p === cl.uB);
+        if (!posA || !posB) return;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(posA.x, posA.y);
+        ctx.lineTo(posB.x, posB.y);
+
+        if (cl.type === "CLASH") {
+          ctx.strokeStyle = "#DC2626";
+          ctx.lineWidth = 2.5;
+          ctx.setLineDash([6, 4]);
+        } else if (cl.type === "SEQUENTIAL") {
+          ctx.strokeStyle = "#0284C7";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([4, 3]);
+        } else {
+          ctx.strokeStyle = "#059669";
+          ctx.lineWidth = 2.2;
+        }
+        ctx.stroke();
+
+        const mx = (posA.x + posB.x) / 2;
+        const my = (posA.y + posB.y) / 2;
+        const badgeText = `${cl.symbol} ${cl.timeWindow} → ${cl.rating}`;
+        ctx.font = "600 9px 'JetBrains Mono', monospace";
+        const tw = ctx.measureText(badgeText).width + 12;
+
+        ctx.fillStyle = cl.type === "CLASH" ? "#DC2626" : "#FFFFFF";
+        ctx.strokeStyle = cl.type === "CLASH" ? "#DC2626" : "#CBD5E1";
+        ctx.lineWidth = 1;
+        ctx.fillRect(mx - tw / 2, my - 9, tw, 18);
+        ctx.strokeRect(mx - tw / 2, my - 9, tw, 18);
+
+        ctx.fillStyle = cl.type === "CLASH" ? "#FFFFFF" : "#0F172A";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(badgeText, mx, my);
+        ctx.restore();
+      });
+
+      uPositions.forEach(({ p, x, y }) => {
+        const label = currentLang === "TH" ? p.roleTH : p.roleEN;
+        const actMeta = ACTIVITY_META[p.activity] || ACTIVITY_META.Social;
+        const boxW = 160;
+        const boxH = 54;
+
+        ctx.save();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(x - boxW / 2, y - boxH / 2, boxW, boxH);
+        ctx.strokeRect(x - boxW / 2, y - boxH / 2, boxW, boxH);
+
+        ctx.fillStyle = "#0F172A";
+        ctx.fillRect(x - boxW / 2, y - boxH / 2, boxW, 16);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "600 9px 'JetBrains Mono', monospace";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`${actMeta.icon} ${p.activity.toUpperCase()} • L${p.privacy}`, x - boxW / 2 + 6, y - boxH / 2 + 8);
+
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "600 10px 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif";
+        const shortRole = label.length > 22 ? label.slice(0, 21) + "…" : label;
+        ctx.fillText(shortRole, x - boxW / 2 + 6, y + 3);
+
+        ctx.fillStyle = "#475569";
+        ctx.font = "500 9px 'JetBrains Mono', monospace";
+        const restStr = p.restStart !== null ? ` | Rest:${p.restStart}-${p.restEnd}h` : "";
+        ctx.fillText(`Act:${p.start}-${p.end}h${restStr}`, x - boxW / 2 + 6, y + 17);
+        ctx.restore();
+      });
+    }
+
+    function stepBubblePhysics() {
+      const canvas = document.getElementById("bubbleCanvas");
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        if (a === draggedNode) continue;
+
+        a.vx += (cx - a.x) * 0.0015;
+        a.vy += (cy - a.y) * 0.0015;
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist = Math.max(1, Math.hypot(dx, dy));
+          const minDist = a.radius + b.radius + 36;
+
+          if (dist < minDist) {
+            const force = (minDist - dist) * 0.04;
+            const fx = (dx / dist) * force;
+            const fy = (dy / dist) * force;
+            if (a !== draggedNode) { a.vx -= fx; a.vy -= fy; }
+            if (b !== draggedNode) { b.vx += fx; b.vy += fy; }
+          }
+
+          const rule = getRuleBetween(a.id, b.id);
+          if (rule && rule.rating !== "O") {
+            let targetDist = 145;
+            let k = 0.003;
+            if (rule.rating === "A") { targetDist = a.radius + b.radius + 34; k = 0.012; }
+            else if (rule.rating === "E") { targetDist = a.radius + b.radius + 70; k = 0.006; }
+            else if (rule.rating === "X") { targetDist = 265; k = 0.015; }
+            else if (rule.rating === "XX") { targetDist = 335; k = 0.025; }
+
+            if ((rule.rating === "X" || rule.rating === "XX") && dist > targetDist) continue;
+
+            const diff = dist - targetDist;
+            const fx = (dx / dist) * diff * k;
+            const fy = (dy / dist) * diff * k;
+            if (a !== draggedNode) { a.vx += fx; a.vy += fy; }
+            if (b !== draggedNode) { b.vx -= fx; b.vy -= fy; }
+          }
+        }
+      }
+
+      nodes.forEach(n => {
+        if (n === draggedNode) return;
+        n.vx *= 0.85;
+        n.vy *= 0.85;
+        n.x += n.vx;
+        n.y += n.vy;
+        const pad = n.radius + 16;
+        n.x = Math.max(pad, Math.min(w - pad, n.x));
+        n.y = Math.max(pad, Math.min(h - pad - 36, n.y));
+      });
+    }
+
+    function drawBubbleCanvas() {
+      const canvas = document.getElementById("bubbleCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const showFlow = document.getElementById("chkFlowArrows").checked;
+      const showBadges = document.getElementById("chkLinkBadges").checked;
+      const positiveEdges = [];
+      renderedEdgeHitboxes = [];
+
+      rules.forEach(r => {
+        if (r.rating === "O") return;
+        const a = nodes.find(n => n.id === r.from);
+        const b = nodes.find(n => n.id === r.to);
+        if (!a || !b) return;
+
+        const dist = Math.hypot(b.x - a.x, b.y - a.y);
+        const isConflict = (r.rating === "X" || r.rating === "XX") && dist < (a.radius + b.radius + 95);
+        const provenance = getLinkProvenance(a.id, b.id);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+
+        if (r.rating === "A") {
+          ctx.strokeStyle = "#0F172A";
+          ctx.lineWidth = 2.5;
+          positiveEdges.push({ a, b });
+        } else if (r.rating === "E") {
+          ctx.strokeStyle = "#64748B";
+          ctx.lineWidth = 1.6;
+          positiveEdges.push({ a, b });
+        } else if (r.rating === "I") {
+          ctx.strokeStyle = "#94A3B8";
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 4]);
+          positiveEdges.push({ a, b });
+        } else if (r.rating === "X" || r.rating === "XX") {
+          ctx.strokeStyle = isConflict ? "#DC2626" : "rgba(220, 38, 38, 0.22)";
+          ctx.lineWidth = isConflict ? 2.2 : 1;
+          ctx.setLineDash([5, 4]);
+        }
+        ctx.stroke();
+
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2;
+
+        if (showBadges && (r.rating === "A" || r.rating === "E" || isConflict)) {
+          const badgeStr = provenance ? `${r.rating} ${provenance.shortBadge}` : r.rating;
+          ctx.font = "600 8.5px 'JetBrains Mono', monospace";
+          const bw = ctx.measureText(badgeStr).width + 10;
+          const bh = 16;
+
+          ctx.fillStyle = isConflict ? "#DC2626" : "#FFFFFF";
+          ctx.strokeStyle = isConflict ? "#DC2626" : "#CBD5E1";
+          ctx.lineWidth = 1;
+          ctx.fillRect(mx - bw / 2, my - bh / 2, bw, bh);
+          ctx.strokeRect(mx - bw / 2, my - bh / 2, bw, bh);
+
+          ctx.fillStyle = isConflict ? "#FFFFFF" : "#0F172A";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(badgeStr, mx, my);
+
+          renderedEdgeHitboxes.push({
+            mx, my, bw, bh,
+            text: provenance
+              ? provenance.detail
+              : (currentLang === "TH" ? r.reasonTH : r.reasonEN)
+          });
+        }
+        ctx.restore();
+      });
+
+      if (showFlow && positiveEdges.length > 0) {
+        flowParticles.forEach(p => {
+          p.t += p.speed;
+          if (p.t > 1) p.t = 0;
+          const edge = positiveEdges[p.edgeIdx % positiveEdges.length];
+          const px = edge.a.x + (edge.b.x - edge.a.x) * p.t;
+          const py = edge.a.y + (edge.b.y - edge.a.y) * p.t;
+          const angle = Math.atan2(edge.b.y - edge.a.y, edge.b.x - edge.a.x);
+          const isBOH = edge.a.flow === "BOH" || edge.b.flow === "BOH";
+
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(angle);
+          ctx.fillStyle = isBOH ? "#DC2626" : "#0284C7";
+          ctx.beginPath();
+          ctx.moveTo(6, 0);
+          ctx.lineTo(-4, -3.5);
+          ctx.lineTo(-2, 0);
+          ctx.lineTo(-4, 3.5);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+
+      nodes.forEach(n => {
+        const z = ZONE_STYLES[n.zone];
+        const label = currentLang === "TH" ? n.nameTH : n.nameEN;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+        ctx.lineWidth = n === draggedNode ? 3 : 2;
+        ctx.strokeStyle = z.hex;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.radius - 3, 0, Math.PI * 2);
+        ctx.fillStyle = z.hex + "14";
+        ctx.fill();
+
+        const topBadge = `L${n.privacy}${n.level === "Ground" ? "⬇" : "⬆"}`;
+        ctx.fillStyle = "#0F172A";
+        ctx.fillRect(n.x - 14, n.y - n.radius - 6, 28, 12);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "600 8px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(topBadge, n.x, n.y - n.radius);
+
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "600 10px 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif";
+        const shortName = label.length > 16 ? label.slice(0, 15) + "…" : label;
+        ctx.fillText(shortName, n.x, n.y - 3);
+
+        const envMark = n.daylight === "Daylight" ? "☀" : "◼";
+        ctx.fillStyle = "#475569";
+        ctx.font = "500 8.5px 'JetBrains Mono', monospace";
+        ctx.fillText(`${n.area}m² ${envMark} ${n.flow}`, n.x, n.y + 9);
+        ctx.restore();
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 13. THREE.JS 3D CHING MASSING ENGINE
+     * ============================================================================
+     */
+    function initThreeJS() {
+      const container = document.getElementById("threeContainer");
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xf8fafc);
+
+      const w = container.clientWidth || 600;
+      const h = container.clientHeight || 450;
+      camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 200);
+      updateCameraPosition();
+
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.innerHTML = "";
+      container.appendChild(renderer.domElement);
+
+      const ambient = new THREE.AmbientLight(0xffffff, 0.75);
+      scene.add(ambient);
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.5);
+      dirLight.position.set(14, 24, 16);
+      scene.add(dirLight);
+
+      const gridHelper = new THREE.GridHelper(28, 28, 0x94a3b8, 0xe2e8f0);
+      scene.add(gridHelper);
+
+      massingGroup = new THREE.Group();
+      scene.add(massingGroup);
+
+      const dom = renderer.domElement;
+      dom.addEventListener("mousedown", e => {
+        isOrbitDragging = true;
+        prevMouse = { x: e.clientX, y: e.clientY };
+      });
+      window.addEventListener("mousemove", e => {
+        if (!isOrbitDragging) return;
+        const dx = e.clientX - prevMouse.x;
+        const dy = e.clientY - prevMouse.y;
+        spherical.theta -= dx * 0.008;
+        spherical.phi = Math.max(0.2, Math.min(Math.PI / 2.1, spherical.phi - dy * 0.008));
+        prevMouse = { x: e.clientX, y: e.clientY };
+        updateCameraPosition();
+      });
+      window.addEventListener("mouseup", () => { isOrbitDragging = false; });
+      dom.addEventListener("wheel", e => {
+        e.preventDefault();
+        spherical.radius = Math.max(10, Math.min(42, spherical.radius + e.deltaY * 0.015));
+        updateCameraPosition();
+      }, { passive: false });
+
+      rebuild3DMassing();
+    }
+
+    function updateCameraPosition() {
+      if (!camera) return;
+      camera.position.x = spherical.radius * Math.sin(spherical.phi) * Math.sin(spherical.theta);
+      camera.position.y = spherical.radius * Math.cos(spherical.phi);
+      camera.position.z = spherical.radius * Math.sin(spherical.phi) * Math.cos(spherical.theta);
+      camera.lookAt(0, 1.5, 0);
+    }
+
+    function rebuild3DMassing() {
+      if (!massingGroup) return;
+      while (massingGroup.children.length > 0) {
+        massingGroup.remove(massingGroup.children[0]);
+      }
+
+      const zoneOrder = { "Public": 0, "Semi-Public": 1, "Private": 2, "Service": 3 };
+      const sorted = [...nodes].sort((a, b) => zoneOrder[a.zone] - zoneOrder[b.zone]);
+
+      sorted.forEach((n, idx) => {
+        const side = Math.max(1.6, Math.sqrt(n.area) * 0.34);
+        const h = Math.max(1.4, n.height * 0.55);
+        const geo = new THREE.BoxGeometry(side, h, side);
+        const zStyle = ZONE_STYLES[n.zone];
+
+        const mat = new THREE.MeshLambertMaterial({
+          color: zStyle.three,
+          transparent: true,
+          opacity: 0.88
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+
+        const edges = new THREE.EdgesGeometry(geo);
+        const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x0f172a }));
+        mesh.add(line);
+
+        let px = 0, py = h / 2, pz = 0;
+
+        if (activeTypology === "linear") {
+          if (n.zone === "Service") {
+            px = -4 + (idx % 3) * 4;
+            pz = -4.2;
+          } else {
+            const zoneX = n.zone === "Public" ? -5.5 : n.zone === "Semi-Public" ? 0 : 5.5;
+            px = zoneX;
+            pz = ((idx % 2) - 0.5) * 3.4;
+          }
+        } else if (activeTypology === "central") {
+          if (idx === 0) {
+            px = 0; pz = 0; py = h / 2;
+          } else {
+            const angle = ((idx - 1) / Math.max(1, sorted.length - 1)) * Math.PI * 2;
+            const ringR = n.zone === "Service" ? 6.2 : 4.2;
+            px = Math.cos(angle) * ringR;
+            pz = Math.sin(angle) * ringR;
+            if (n.level === "Upper") py = h / 2 + 2.2;
+          }
+        } else {
+          const clusterMap = {
+            "Public":      { x: -4.8, z: 3.6, yOff: 0 },
+            "Semi-Public": { x: 0.5,  z: 2.2, yOff: 0.8 },
+            "Private":     { x: 4.8,  z: -2.8, yOff: 2.0 },
+            "Service":     { x: -4.5, z: -4.2, yOff: 0 }
+          };
+          const c = clusterMap[n.zone];
+          px = c.x + ((idx % 2) * 2.4 - 1.2);
+          pz = c.z + (Math.floor(idx / 3) * 1.8 - 0.9);
+          py = h / 2 + (n.level === "Upper" ? c.yOff : 0);
+        }
+
+        mesh.position.set(px, py, pz);
+        massingGroup.add(mesh);
+      });
+
+      if (activeTypology === "central") {
+        const coreGeo = new THREE.BoxGeometry(1.6, 5.2, 1.6);
+        const coreMat = new THREE.MeshLambertMaterial({ color: 0x0f172a });
+        const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+        coreMesh.position.set(0, 2.6, 0);
+        massingGroup.add(coreMesh);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 14. VIEWPORT SWITCHING, LOOP & EVENT WIRING
+     * ============================================================================
+     */
+    function switchViewportTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      const targetBtn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+      if (targetBtn) targetBtn.classList.add("active");
+      activeTab = tabName;
+
+      document.getElementById("viewUserNet").classList.toggle("hidden", activeTab !== "userNet");
+      document.getElementById("viewBubble").classList.toggle("hidden", activeTab !== "bubble");
+      document.getElementById("viewMatrix").classList.toggle("hidden", activeTab !== "matrix");
+      document.getElementById("viewThree").classList.toggle("hidden", activeTab !== "three");
+
+      document.getElementById("userNetControls").classList.toggle("hidden", activeTab !== "userNet");
+      document.getElementById("bubbleControls").classList.toggle("hidden", activeTab !== "bubble");
+      document.getElementById("matrixControls").classList.toggle("hidden", activeTab !== "matrix");
+      document.getElementById("threeControls").classList.toggle("hidden", activeTab !== "three");
+
+      triggerTheoryReference(activeTab, true);
+      resizeCanvases();
+      if (activeTab === "three") rebuild3DMassing();
+    }
+
+    function mainLoop() {
+      if (activeTab === "userNet") {
+        drawUserNetworkCanvas();
+      } else if (activeTab === "bubble") {
+        stepBubblePhysics();
+        drawBubbleCanvas();
+      } else if (activeTab === "three" && renderer && scene && camera) {
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(mainLoop);
+    }
+
+    function resizeCanvases() {
+      const uCanvas = document.getElementById("userNetCanvas");
+      if (uCanvas && uCanvas.parentElement && uCanvas.parentElement.clientWidth > 0) {
+        uCanvas.width = uCanvas.parentElement.clientWidth;
+        uCanvas.height = uCanvas.parentElement.clientHeight;
+      }
+      const bCanvas = document.getElementById("bubbleCanvas");
+      if (bCanvas && bCanvas.parentElement && bCanvas.parentElement.clientWidth > 0) {
+        bCanvas.width = bCanvas.parentElement.clientWidth;
+        bCanvas.height = bCanvas.parentElement.clientHeight;
+      }
+      const tContainer = document.getElementById("threeContainer");
+      if (renderer && camera && tContainer && tContainer.clientWidth > 0) {
+        camera.aspect = tContainer.clientWidth / tContainer.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(tContainer.clientWidth, tContainer.clientHeight);
+      }
+    }
+
+    window.onload = function () {
+      const bCanvas = document.getElementById("bubbleCanvas");
+      const tooltip = document.getElementById("linkTooltip");
+
+      const getPos = e => {
+        const rect = bCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      };
+
+      bCanvas.addEventListener("mousedown", e => {
+        const p = getPos(e);
+        draggedNode = [...nodes].reverse().find(n => Math.hypot(n.x - p.x, n.y - p.y) <= n.radius) || null;
+      });
+      bCanvas.addEventListener("mousemove", e => {
+        const p = getPos(e);
+        if (draggedNode) {
+          draggedNode.x = p.x;
+          draggedNode.y = p.y;
+          draggedNode.vx = 0;
+          draggedNode.vy = 0;
+          runAuditAndScore();
+          return;
+        }
+        const hit = renderedEdgeHitboxes.find(hb =>
+          Math.abs(p.x - hb.mx) <= hb.bw / 2 + 4 && Math.abs(p.y - hb.my) <= hb.bh / 2 + 4
+        );
+        if (hit) {
+          tooltip.textContent = hit.text;
+          tooltip.style.left = `${Math.min(bCanvas.width - 240, p.x + 12)}px`;
+          tooltip.style.top = `${Math.max(10, p.y - 26)}px`;
+          tooltip.classList.remove("hidden");
+        } else {
+          tooltip.classList.add("hidden");
+        }
+      });
+      window.addEventListener("mouseup", () => { draggedNode = null; });
+
+      bCanvas.addEventListener("touchstart", e => {
+        const p = getPos(e);
+        draggedNode = [...nodes].reverse().find(n => Math.hypot(n.x - p.x, n.y - p.y) <= n.radius) || null;
+      }, { passive: true });
+      window.addEventListener("touchmove", e => {
+        if (!draggedNode) return;
+        const p = getPos(e);
+        draggedNode.x = p.x;
+        draggedNode.y = p.y;
+        runAuditAndScore();
+      }, { passive: true });
+      window.addEventListener("touchend", () => { draggedNode = null; });
+
+      // Language Switch
+      document.getElementById("btnLangTH").addEventListener("click", () => applyLanguage("TH"));
+      document.getElementById("btnLangEN").addEventListener("click", () => applyLanguage("EN"));
+
+      // Step 0 Charter Scope Toggle
+      document.getElementById("btnToggleCharterLock").addEventListener("click", toggleCharterLock);
+
+      // Step 1 Add User Toggle & Submit
+      document.getElementById("btnToggleAddPersona").addEventListener("click", () => {
+        const form = document.getElementById("formAddPersona");
+        if (form.classList.contains("hidden")) populatePersonaSpaceCheckboxes();
+        form.classList.toggle("hidden");
+      });
+      document.getElementById("btnCancelPersona").addEventListener("click", () => {
+        document.getElementById("formAddPersona").classList.add("hidden");
+      });
+      document.getElementById("formAddPersona").addEventListener("submit", addCustomPersona);
+
+      // Step 2 Shortcut
+      document.getElementById("btnViewUserNetwork").addEventListener("click", () => switchViewportTab("userNet"));
+
+      // Step 3 Add Space Toggle & Submit
+      document.getElementById("btnToggleAddSpace").addEventListener("click", () => {
+        document.getElementById("formAddSpace").classList.toggle("hidden");
+      });
+      document.getElementById("btnCancelSpace").addEventListener("click", () => {
+        document.getElementById("formAddSpace").classList.add("hidden");
+      });
+      document.getElementById("formAddSpace").addEventListener("submit", addCustomSpace);
+
+      // Preset Selector & Reset Physics
+      document.getElementById("presetSelect").addEventListener("change", e => {
+        loadPreset(e.target.value);
+      });
+      document.getElementById("btnResetPhysics").addEventListener("click", () => {
+        loadPreset(document.getElementById("presetSelect").value);
+      });
+
+      // Viewport Tabs
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchViewportTab(btn.dataset.tab));
+      });
+
+      // 3 Ching Typologies Selector
+      const typologyMeta = {
+        linear: {
+          title: "TYPOLOGY 01: LINEAR / COURTYARD SPINE",
+          sub: "Francis D.K. Ching (2014) — Architecture: Form, Space, and Order, p. 358"
+        },
+        central: {
+          title: "TYPOLOGY 02: CENTRAL CORE / CONCENTRIC",
+          sub: "Francis D.K. Ching (2014) — Architecture: Form, Space, and Order, p. 352"
+        },
+        clustered: {
+          title: "TYPOLOGY 03: CLUSTERED & SPLIT-LEVEL PAVILIONS",
+          sub: "Francis D.K. Ching (2014) — Architecture: Form, Space, and Order, p. 370"
+        }
+      };
+
+      document.querySelectorAll(".typology-card").forEach(card => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".typology-card").forEach(c => c.classList.remove("active"));
+          card.classList.add("active");
+          activeTypology = card.dataset.typology;
+
+          const info = typologyMeta[activeTypology];
+          document.getElementById("threeOverlayTitle").textContent = info.title;
+          document.getElementById("threeOverlaySub").textContent = info.sub;
+          document.getElementById("typologyNarrative").textContent = I18N[currentLang].typologyNarratives[activeTypology];
+          rebuild3DMassing();
+          triggerTheoryReference("three", true);
+        });
+      });
+
+      // Citations & Reference Pop-up Controls
+      document.getElementById("btnCitations").addEventListener("click", () => openCitationsModal(null));
+      document.getElementById("btnPersistentInspect").addEventListener("click", () => openCitationsModal(activeTheoryCiteId));
+      document.getElementById("btnToastOpenBook").addEventListener("click", () => {
+        document.getElementById("refToastCard").classList.add("hidden");
+        openCitationsModal(activeTheoryCiteId);
+      });
+      document.getElementById("btnCloseToast").addEventListener("click", () => {
+        document.getElementById("refToastCard").classList.add("hidden");
+      });
+      document.getElementById("btnCloseCitations").addEventListener("click", () => {
+        document.getElementById("citationsModal").classList.add("hidden");
+      });
+
+      // Export JSON & CSV
+      document.getElementById("btnExportBrief").addEventListener("click", () => {
+        exportFormat = "JSON";
+        const circFactor = (currentPreset.circPct || 25) / 100;
+        const net = nodes.reduce((s, n) => s + n.area, 0);
+        const gfa = Math.round(net * (1 + circFactor));
+        const exportObj = {
+          system: "ABC // Architect Behavior Craft",
+          author: "Lecturer Natcha Lohapiriyakul (RMUTSB Nonthaburi)",
+          projectCharter: {
+            studioLevel: currentPreset.level,
+            projectTitle: currentLang === "TH" ? currentPreset.titleTH : currentPreset.titleEN,
+            buildingTypology: currentPreset.typology,
+            targetCapacity: currentPreset.capacity,
+            circulationAllowancePct: currentPreset.circPct,
+            netUsableAreaSqm: net,
+            estimatedGfaSqm: gfa,
+            auditScore: document.getElementById("hdrScore").textContent
+          },
+          userProfilesAndSchedules: currentPreset.personas,
+          derivedUserTemporalClusters: userClusters.map(c => ({
+            type: c.type, timeWindow: c.timeWindow, rating: c.rating, userA: c.uA.roleEN, userB: c.uB.roleEN
+          })),
+          spatialNodesWithEnvironmentalSpecs: nodes.map(n => ({
+            id: n.id, nameTH: n.nameTH, nameEN: n.nameEN, zone: n.zone, areaSqm: n.area,
+            clearHeightM: n.height, level: n.level, daylight: n.daylight, longSpan: n.longSpan,
+            multiUseFlex: n.flex, wetCore: n.wet, flow: n.flow, privacyLevel: `L${n.privacy}`
+          })),
+          selectedChingMassingArchetype: activeTypology.toUpperCase(),
+          adjacencyMatrix: rules
+        };
+        document.getElementById("lblExportModalTitle").textContent = "รายงานข้อมูลโปรแกรมมิ่งทางสถาปัตยกรรม (JSON)";
+        document.getElementById("exportTextOutput").value = JSON.stringify(exportObj, null, 2);
+        document.getElementById("copyFeedback").textContent = "";
+        document.getElementById("exportModal").classList.remove("hidden");
+      });
+
+      document.getElementById("btnExportCsv").addEventListener("click", () => {
+        exportFormat = "CSV";
+        const headers = ["Space_ID", "Name_TH", "Name_EN", "Zone_4Tier", "Net_Area_Sqm", "Clear_Height_M", "Level", "Lighting", "LongSpan", "MultiUse", "WetCore", "Flow_Class", "Privacy"];
+        const rows = nodes.map(n => [
+          n.id, `"${n.nameTH}"`, `"${n.nameEN}"`, n.zone, n.area, n.height, n.level, n.daylight, n.longSpan, n.flex, n.wet, n.flow, `L${n.privacy}`
+        ].join(","));
+        document.getElementById("lblExportModalTitle").textContent = "ตารางพื้นที่ใช้สอยทางสถาปัตยกรรม (CSV)";
+        document.getElementById("exportTextOutput").value = [headers.join(","), ...rows].join("\n");
+        document.getElementById("copyFeedback").textContent = "";
+        document.getElementById("exportModal").classList.remove("hidden");
+      });
+
+      document.getElementById("btnCloseExport").addEventListener("click", () => {
+        document.getElementById("exportModal").classList.add("hidden");
+      });
+
+      document.getElementById("btnCopyBrief").addEventListener("click", () => {
+        const ta = document.getElementById("exportTextOutput");
+        ta.select();
+        document.execCommand("copy");
+        document.getElementById("copyFeedback").textContent = "✓ คัดลอกข้อมูลเรียบร้อยแล้ว";
+      });
+
+      document.getElementById("btnDownloadFile").addEventListener("click", () => {
+        const content = document.getElementById("exportTextOutput").value;
+        const mime = exportFormat === "CSV" ? "text/csv;charset=utf-8;" : "application/json";
+        const ext = exportFormat === "CSV" ? "csv" : "json";
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `ABC_Program_${currentPreset.id}.${ext}`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      window.addEventListener("resize", resizeCanvases);
+
+      resizeCanvases();
+      initThreeJS();
+      populatePresetDropdown("P06");
+      loadPreset("P06");
+      applyLanguage("TH");
+      mainLoop();
+    };
+  </script>
+</body>
+</html>
