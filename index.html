@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ABC : Architect Behavior Craft — อาจารย์ณัชชา โลหะพิริยกุล (มทร.สุวรรณภูมิ)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>ABC : Architect Behavior Craft — อาจารย์ณัชชา โลหะพิริยกุล และ อาจารย์พรชัย โลหะพิริยกุล (มทร.สุวรรณภูมิ)</title>
   <style>
     :root {
       --bg-canvas: #F8FAFC;
@@ -29,7 +26,7 @@
 
     *, *::before, *::after {
       box-sizing: border-box;
-      border-radius: 0px;
+      border-radius: 6px;
     }
 
     html, body {
@@ -37,24 +34,24 @@
       padding: 0;
       background-color: var(--bg-canvas);
       color: var(--ink-primary);
-      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "IBM Plex Sans Thai", "Noto Sans Thai", "Segoe UI", Roboto, sans-serif;
       font-size: 12px;
-      line-height: 1.45;
+      line-height: 1.48;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
     .font-mono-tech {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
-    /* Scrollbars */
+    /* Custom Scrollbars */
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: #F8FAFC; }
-    ::-webkit-scrollbar-thumb { background: #CBD5E1; }
-    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748B; }
 
-    /* Swiss Architectural Grid Background */
+    /* Architectural Studio Grid Background */
     .studio-dot-grid {
       background-color: #FFFFFF;
       background-image:
@@ -64,22 +61,24 @@
       background-size: 24px 24px, 96px 96px, 96px 96px;
     }
 
-    /* Layout Utilities */
+    /* App Shell & Locked 100vh Desktop/Tablet Layout */
     .app-shell { display: flex; flex-direction: column; min-height: 100vh; }
     .top-header {
       position: sticky; top: 0; z-index: 30;
       background: #FFFFFF; border-bottom: 1px solid var(--border-strong);
-      padding: 10px 16px;
+      padding: 9px 16px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       flex-shrink: 0;
+      border-radius: 0;
     }
     .brand-group { display: flex; align-items: center; gap: 12px; }
     .brand-monogram {
-      width: 36px; height: 36px; background: #0F172A; color: #FFFFFF;
+      width: 38px; height: 38px; background: #0F172A; color: #FFFFFF;
       display: flex; align-items: center; justify-content: center;
       font-weight: 700; font-size: 12px; letter-spacing: 0.08em; flex-shrink: 0;
+      border-radius: 8px;
     }
-    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 
     .workspace-grid {
       display: grid;
@@ -99,7 +98,7 @@
         overflow: hidden;
       }
       .workspace-grid {
-        grid-template-columns: 320px minmax(0, 1fr) 310px;
+        grid-template-columns: 325px minmax(0, 1fr) 315px;
         flex: 1;
         min-height: 0;
         overflow: hidden;
@@ -109,6 +108,7 @@
         height: 100%;
         min-height: 0;
         overflow-y: auto;
+        border-radius: 0;
       }
       .pane-center {
         border-right: 1px solid var(--border-strong);
@@ -117,21 +117,23 @@
         display: flex;
         flex-direction: column;
         overflow: hidden;
+        border-radius: 0;
       }
       .pane-right {
         height: 100%;
         min-height: 0;
         overflow-y: auto;
+        border-radius: 0;
       }
     }
     @media (min-width: 1400px) {
       .workspace-grid {
-        grid-template-columns: 360px minmax(0, 1fr) 350px;
+        grid-template-columns: 365px minmax(0, 1fr) 355px;
       }
     }
 
     .pane-left, .pane-center, .pane-right { background: #FFFFFF; }
-    .section-block { padding: 14px; border-bottom: 1px solid var(--border-hairline); }
+    .section-block { padding: 14px; border-bottom: 1px solid var(--border-hairline); border-radius: 0; }
     .section-muted { background: #F8FAFC; }
 
     /* Form & Button Primitives */
@@ -139,7 +141,7 @@
       font-family: inherit;
       font-size: 11px;
     }
-    button { cursor: pointer; transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease; }
+    button { cursor: pointer; transition: all 0.14s ease; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 6px 10px; border: 1px solid var(--border-strong);
@@ -158,25 +160,25 @@
       width: 100%; border: 1px solid var(--border-strong); background: #FFFFFF;
       padding: 5px 8px; color: var(--ink-primary); font-size: 11px;
     }
-    .field-input:focus, .field-select:focus { outline: none; border-color: #0D9488; }
+    .field-input:focus, .field-select:focus { outline: none; border-color: #0D9488; box-shadow: 0 0 0 2px rgba(13,148,136,0.12); }
     .field-input:disabled, .field-select:disabled { background: #F8FAFC; color: #334155; cursor: not-allowed; }
 
     .step-badge {
-      display: inline-block; padding: 2px 6px; background: #0F172A; color: #FFFFFF;
-      font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em;
+      display: inline-block; padding: 2px 7px; background: #0F172A; color: #FFFFFF;
+      font-size: 9.5px; font-weight: 700; letter-spacing: 0.03em; border-radius: 4px;
     }
     .step-badge-outline {
-      display: inline-block; padding: 2px 6px; background: #F1F5F9; color: #0F172A;
-      border: 1px solid var(--border-strong); font-size: 9.5px; font-weight: 700;
+      display: inline-block; padding: 2px 7px; background: #F1F5F9; color: #0F172A;
+      border: 1px solid var(--border-strong); font-size: 9.5px; font-weight: 700; border-radius: 4px;
     }
 
     /* Tab & Card States */
     .tab-strip {
-      display: flex; flex-wrap: wrap; border: 1px solid var(--border-strong); background: #FFFFFF;
+      display: flex; flex-wrap: wrap; border: 1px solid var(--border-strong); background: #FFFFFF; overflow: hidden;
     }
     .tab-btn {
       padding: 6px 10px; border: none; border-right: 1px solid var(--border-hairline);
-      background: #FFFFFF; color: var(--ink-secondary); font-weight: 600; font-size: 11px;
+      background: #FFFFFF; color: var(--ink-secondary); font-weight: 600; font-size: 11px; border-radius: 0;
     }
     .tab-btn:last-child { border-right: none; }
     .tab-btn:hover { color: #0F172A; background: #F8FAFC; }
@@ -195,42 +197,47 @@
     .glass-citation-pill {
       position: absolute; bottom: 12px; left: 12px; z-index: 20;
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      background: rgba(255, 255, 255, 0.84);
-      border: 1px solid rgba(15, 23, 42, 0.25);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(15, 23, 42, 0.22);
       padding: 7px 12px; display: flex; align-items: center; gap: 10px;
       text-align: left;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
     .glass-citation-pill:hover {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.98);
       border-color: #0F172A;
     }
 
-    /* Canvas */
+    /* Canvas Viewport */
     .viewport-wrapper {
-      position: relative; flex: 1; min-height: 360px; overflow: hidden;
+      position: relative; flex: 1; min-height: 360px; overflow: hidden; border-radius: 0;
     }
-    .view-pane { position: absolute; inset: 0; width: 100%; height: 100%; }
-    canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .view-pane { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; border-radius: 0; }
 
     /* Modal Backdrop */
     .modal-overlay {
       position: fixed; inset: 0; z-index: 50;
       background: rgba(15, 23, 42, 0.55);
       display: flex; align-items: center; justify-content: center; padding: 16px;
+      border-radius: 0;
     }
     .modal-box {
       background: #FFFFFF; border: 1px solid #0F172A;
       width: 100%; max-width: 720px; max-height: 86vh;
       display: flex; flex-direction: column;
+      box-shadow: 0 20px 35px rgba(15, 23, 42, 0.18);
     }
     .modal-head {
       padding: 12px 16px; background: #F8FAFC; border-bottom: 1px solid var(--border-hairline);
       display: flex; align-items: center; justify-content: space-between;
+      border-bottom-left-radius: 0; border-bottom-right-radius: 0;
     }
     .modal-body { padding: 16px; overflow-y: auto; flex: 1; }
     .modal-foot {
       padding: 10px 16px; background: #F8FAFC; border-top: 1px solid var(--border-hairline);
       display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+      border-top-left-radius: 0; border-top-right-radius: 0;
     }
 
     /* Helper Grids & Visibility */
@@ -245,7 +252,7 @@
 
     /* Matrix Table */
     .matrix-table { border-collapse: collapse; width: 100%; font-size: 11px; }
-    .matrix-table th, .matrix-table td { border: 1px solid var(--border-strong); padding: 6px 8px; }
+    .matrix-table th, .matrix-table td { border: 1px solid var(--border-strong); padding: 6px 8px; border-radius: 0; }
     .matrix-table th { background: #F8FAFC; font-weight: 700; color: #0F172A; }
     .m-A  { background: #ECFDF5; color: #065F46; font-weight: 700; }
     .m-E  { background: #F0F9FF; color: #075985; font-weight: 600; }
@@ -273,22 +280,22 @@
             </span>
           </div>
           <div id="hdrSubtitle" style="font-size:11px; color:#475569; margin-top:2px;">
-            ระบบวิเคราะห์พฤติกรรมผู้ใช้อาคารและการวางผังโปรแกรมมิ่งทางสถาปัตยกรรม — พัฒนาโดย อาจารย์ณัชชา โลหะพิริยกุล (มทร.สุวรรณภูมิ)
+            ระบบวิเคราะห์พฤติกรรมผู้ใช้อาคารและการจัดทำรายละเอียดโครงการทางสถาปัตยกรรม — พัฒนาโดย อาจารย์ณัชชา โลหะพิริยกุล และ อาจารย์พรชัย โลหะพิริยกุล (มทร.สุวรรณภูมิ)
           </div>
         </div>
       </div>
 
       <div class="header-actions">
         <!-- Bilingual Toggle [ ไทย | EN ] -->
-        <div style="display:flex; border:1px solid #0F172A; background:#FFFFFF;" class="font-mono-tech">
-          <button id="btnLangTH" type="button" style="padding:5px 10px; border:none; background:#0F172A; color:#FFFFFF; font-weight:700;">ไทย</button>
-          <button id="btnLangEN" type="button" style="padding:5px 10px; border:none; background:#FFFFFF; color:#0F172A; font-weight:700;">EN</button>
+        <div style="display:flex; border:1px solid #0F172A; background:#FFFFFF; overflow:hidden;" class="font-mono-tech">
+          <button id="btnLangTH" type="button" style="padding:5px 10px; border:none; background:#0F172A; color:#FFFFFF; font-weight:700; border-radius:0;">ไทย</button>
+          <button id="btnLangEN" type="button" style="padding:5px 10px; border:none; background:#FFFFFF; color:#0F172A; font-weight:700; border-radius:0;">EN</button>
         </div>
 
         <!-- Neufert 6-Module Preset Selector -->
-        <div style="display:flex; align-items:center; border:1px solid #CBD5E1; background:#FFFFFF;">
-          <span id="lblPresetTag" class="font-mono-tech" style="padding:5px 8px; background:#F8FAFC; border-right:1px solid #CBD5E1; font-size:9.5px; font-weight:700; color:#334155;">หมวด NEUFERT</span>
-          <select id="presetSelect" style="border:none; padding:5px 8px; background:#FFFFFF; font-weight:600; max-width:270px; cursor:pointer;"></select>
+        <div style="display:flex; align-items:center; border:1px solid #CBD5E1; background:#FFFFFF; overflow:hidden;">
+          <span id="lblPresetTag" class="font-mono-tech" style="padding:5px 8px; background:#F8FAFC; border-right:1px solid #CBD5E1; font-size:9.5px; font-weight:700; color:#334155; border-radius:0;">หมวด NEUFERT</span>
+          <select id="presetSelect" style="border:none; padding:5px 8px; background:#FFFFFF; font-weight:600; max-width:265px; cursor:pointer; border-radius:0;"></select>
         </div>
 
         <!-- Customize Standards -->
@@ -297,12 +304,12 @@
         </button>
 
         <!-- Live Area & Audit Telemetry -->
-        <div class="font-mono-tech" style="display:flex; border:1px solid #CBD5E1; background:#F8FAFC; font-size:10px;">
-          <div style="padding:5px 8px; border-right:1px solid #E2E8F0;"><span style="color:#64748B;">ความจุ:</span> <strong id="hdrCap">250</strong></div>
-          <div style="padding:5px 8px; border-right:1px solid #E2E8F0;"><span style="color:#64748B;">สัญจร:</span> <strong id="hdrCircPct">28%</strong></div>
-          <div style="padding:5px 8px; border-right:1px solid #E2E8F0;"><span style="color:#64748B;">NET:</span> <strong id="hdrNetArea">0</strong>m²</div>
-          <div style="padding:5px 8px; border-right:1px solid #E2E8F0;"><span style="color:#64748B;">GFA:</span> <strong id="hdrGfaArea" style="color:#0D9488;">0</strong>m²</div>
-          <div style="padding:5px 8px; background:#0F172A; color:#FFFFFF;"><span style="color:#94A3B8;">เกณฑ์ผัง:</span> <strong id="hdrScore">100</strong></div>
+        <div class="font-mono-tech" style="display:flex; border:1px solid #CBD5E1; background:#F8FAFC; font-size:10px; overflow:hidden;">
+          <div style="padding:5px 8px; border-right:1px solid #E2E8F0; border-radius:0;"><span style="color:#64748B;">ความจุ:</span> <strong id="hdrCap">250</strong></div>
+          <div style="padding:5px 8px; border-right:1px solid #E2E8F0; border-radius:0;"><span style="color:#64748B;">สัญจร:</span> <strong id="hdrCircPct">28%</strong></div>
+          <div style="padding:5px 8px; border-right:1px solid #E2E8F0; border-radius:0;"><span style="color:#64748B;">NET:</span> <strong id="hdrNetArea">0</strong>m²</div>
+          <div style="padding:5px 8px; border-right:1px solid #E2E8F0; border-radius:0;"><span style="color:#64748B;">GFA:</span> <strong id="hdrGfaArea" style="color:#0D9488;">0</strong>m²</div>
+          <div style="padding:5px 8px; background:#0F172A; color:#FFFFFF; border-radius:0;"><span style="color:#94A3B8;">เกณฑ์ผัง:</span> <strong id="hdrScore">100</strong></div>
         </div>
 
         <!-- Step-by-Step PNG Report Snapshot -->
@@ -328,12 +335,12 @@
       <!-- ==================== LEFT PANEL: STEP 0, STEP 1, STEP 2, STEP 3 ==================== -->
       <aside class="pane-left">
 
-        <!-- STEP 0: PROJECT CHARTER & PROGRAMMING SCOPE LOCK -->
+        <!-- STEP 0: PROJECT CHARTER & ARCHITECTURAL BRIEF SCOPE -->
         <div class="section-block section-muted">
           <div class="flex-between" style="margin-bottom:8px;">
             <div style="display:flex; align-items:center; gap:6px; font-weight:700; font-size:11.5px;">
               <span class="step-badge font-mono-tech">ขั้นที่ 0</span>
-              <span id="lblStep0Title">กำหนดขอบเขตและกรอบโปรแกรมมิ่งโครงการ</span>
+              <span id="lblStep0Title">กำหนดขอบเขตและการจัดทำรายละเอียดโครงการ</span>
             </div>
           </div>
 
@@ -387,7 +394,7 @@
 
           <!-- Add Custom Occupant Form -->
           <form id="formAddPersona" class="hidden" style="margin-bottom:10px; padding:10px; border:1px solid #0F172A; background:#F8FAFC; display:flex; flex-direction:column; gap:8px;">
-            <div id="lblFormPersonaTitle" style="font-weight:700; font-size:11px; border-bottom:1px solid #CBD5E1; padding-bottom:4px;">
+            <div id="lblFormPersonaTitle" style="font-weight:700; font-size:11px; border-bottom:1px solid #CBD5E1; padding-bottom:4px; border-radius:0;">
               เพิ่มข้อมูลกลุ่มผู้ใช้อาคารและตารางเวลา
             </div>
             <div class="grid-2">
@@ -462,8 +469,8 @@
           <div class="flex-between" style="font-size:10px; color:#64748B; margin-bottom:6px;">
             <span class="font-mono-tech">แถบเวลา 24 ชั่วโมง</span>
             <div style="display:flex; align-items:center; gap:10px;">
-              <span style="display:flex; align-items:center; gap:4px;"><span style="width:10px; height:7px; background:#0F172A; display:inline-block;"></span><span id="lblActLegend">ช่วงทำกิจกรรม</span></span>
-              <span style="display:flex; align-items:center; gap:4px;"><span style="width:10px; height:7px; background:#0D9488; display:inline-block;"></span><span id="lblRestLegend">ช่วงพักผ่อน</span></span>
+              <span style="display:flex; align-items:center; gap:4px;"><span style="width:10px; height:7px; background:#0F172A; display:inline-block; border-radius:2px;"></span><span id="lblActLegend">ช่วงทำกิจกรรม</span></span>
+              <span style="display:flex; align-items:center; gap:4px;"><span style="width:10px; height:7px; background:#0D9488; display:inline-block; border-radius:2px;"></span><span id="lblRestLegend">ช่วงพักผ่อน</span></span>
             </div>
           </div>
 
@@ -505,7 +512,7 @@
 
           <!-- Add Custom Space Form -->
           <form id="formAddSpace" class="hidden" style="margin-bottom:10px; padding:10px; border:1px solid #0F172A; background:#F8FAFC; display:flex; flex-direction:column; gap:8px;">
-            <div id="lblFormSpaceTitle" style="font-weight:700; font-size:11px; border-bottom:1px solid #CBD5E1; padding-bottom:4px;">
+            <div id="lblFormSpaceTitle" style="font-weight:700; font-size:11px; border-bottom:1px solid #CBD5E1; padding-bottom:4px; border-radius:0;">
               เพิ่มรายการพื้นที่ใช้สอยใหม่
             </div>
             <div class="grid-2">
@@ -589,10 +596,10 @@
       <section class="pane-center">
 
         <!-- Viewport Mode Switcher Bar -->
-        <div style="border-bottom:1px solid #CBD5E1; padding:8px 12px; background:#F8FAFC; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+        <div style="border-bottom:1px solid #CBD5E1; padding:8px 12px; background:#F8FAFC; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border-radius:0;">
           <div class="tab-strip">
             <button data-tab="userNet" id="tabUserNet" type="button" class="tab-btn">0. ความสัมพันธ์ผู้ใช้ &amp; เวลา</button>
-            <button data-tab="bubble" id="tabBubble" type="button" class="tab-btn active">1. ผังฟองสบู่ &amp; Concept Diagram</button>
+            <button data-tab="bubble" id="tabBubble" type="button" class="tab-btn active">1. ผังฟองสบู่และผังแสดงแนวคิดเบื้องต้น</button>
             <button data-tab="matrix" id="tabMatrix" type="button" class="tab-btn">2. ตารางเมทริกซ์ Peña</button>
             <button data-tab="three" id="tabThree" type="button" class="tab-btn">3. ปริมาตรอาคาร 3 มิติ</button>
           </div>
@@ -605,7 +612,7 @@
           <!-- Tab 1 Controls -->
           <div id="bubbleControls" class="flex-wrap-gap">
             <button id="btnToggleConceptMode" type="button" class="btn btn-sm">
-              <span>✎</span> <span id="lblConceptModeBtn">โหมด Concept Diagram</span>
+              <span>✎</span> <span id="lblConceptModeBtn">โหมดแสดงแนวคิดเบื้องต้น</span>
             </button>
             <label style="display:flex; align-items:center; gap:4px; cursor:pointer; font-size:10.5px; font-weight:600;">
               <input type="checkbox" id="chkLinkBadges" checked>
@@ -621,50 +628,53 @@
             </button>
           </div>
 
-          <!-- Tab 3 Controls (3D Zoom, Rotate, Reset & Custom Typology Builder) -->
+          <!-- Tab 3 Controls (3D Zoom, Rotate, Room Label Toggle, Reset & Custom Typology Builder) -->
           <div id="threeControls" class="hidden flex-wrap-gap">
             <button id="btnSynthMatrix3D" type="button" class="btn btn-teal-soft btn-sm">
               <span>⚡</span> <span id="lblSynth3DBtn">จัดมวลตามเมทริกซ์</span>
             </button>
+            <button id="btnToggle3DLabels" type="button" class="btn btn-dark btn-sm" title="เปิดหรือปิดป้ายชื่อห้องบนก้อนอาคาร 3 มิติ">
+              <span>🏷</span> <span id="lblToggle3DLabelsBtn">ซ่อนชื่อห้อง</span>
+            </button>
             <button id="btnOpenCustomLayoutModal" type="button" class="btn btn-sm">
               <span>+</span> <span id="lblAddLayout3DBtn">เพิ่มผัง &amp; เอกสารอ้างอิง</span>
             </button>
-            <div class="font-mono-tech" style="display:flex; border:1px solid #CBD5E1; background:#FFFFFF;">
-              <button id="btnRotLeft" type="button" style="border:none; background:#FFFFFF; padding:4px 8px;" title="หมุนซ้าย">↺</button>
-              <button id="btnRotRight" type="button" style="border:none; border-left:1px solid #E2E8F0; background:#FFFFFF; padding:4px 8px;" title="หมุนขวา">↻</button>
-              <button id="btnZoomIn" type="button" style="border:none; border-left:1px solid #E2E8F0; background:#FFFFFF; padding:4px 8px; font-weight:700;" title="ซูมเข้า (+)">+</button>
-              <button id="btnZoomOut" type="button" style="border:none; border-left:1px solid #E2E8F0; background:#FFFFFF; padding:4px 8px; font-weight:700;" title="ซูมออก (−)">−</button>
-              <button id="btnReset3DView" type="button" style="border:none; border-left:1px solid #E2E8F0; background:#F8FAFC; padding:4px 8px; font-size:9.5px; font-weight:700;" title="รีเซ็ตมุมมองกล้อง">รีเซ็ต</button>
+            <div class="font-mono-tech" style="display:flex; border:1px solid #CBD5E1; background:#FFFFFF; overflow:hidden;">
+              <button id="btnRotLeft" type="button" style="border:none; background:#FFFFFF; padding:4px 8px; border-radius:0;" title="หมุนซ้าย">↺</button>
+              <button id="btnRotRight" type="button" style="border:none; border-left:1px solid #E2E8F0; background:#FFFFFF; padding:4px 8px; border-radius:0;" title="หมุนขวา">↻</button>
+              <button id="btnZoomIn" type="button" style="border:none; border-left:1px solid #E2E8F0; background:#FFFFFF; padding:4px 8px; font-weight:700; border-radius:0;" title="ซูมเข้า (+)">+</button>
+              <button id="btnZoomOut" type="button" style="border:none; border-left:1px solid #E2E8F0; background:#FFFFFF; padding:4px 8px; font-weight:700; border-radius:0;" title="ซูมออก (−)">−</button>
+              <button id="btnReset3DView" type="button" style="border:none; border-left:1px solid #E2E8F0; background:#F8FAFC; padding:4px 8px; font-size:9.5px; font-weight:700; border-radius:0;" title="รีเซ็ตมุมมองกล้อง">รีเซ็ต</button>
             </div>
           </div>
         </div>
 
         <!-- 3D Spatial Organization Preset Strip (Ching Textbook Layouts + Custom Layouts) -->
-        <div id="spatialOrg3DBar" class="hidden" style="border-bottom:1px solid #CBD5E1; background:#FFFFFF; padding:6px 12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+        <div id="spatialOrg3DBar" class="hidden" style="border-bottom:1px solid #CBD5E1; background:#FFFFFF; padding:6px 12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; border-radius:0;">
           <span id="lblSpatialOrgStrip" style="font-weight:700; font-size:10.5px; color:#0F172A;">รูปแบบการจัดผัง (Ching):</span>
           <div id="spatialOrgPillStrip" class="flex-wrap-gap"></div>
         </div>
 
         <!-- Multi-User Circulation Layer Toggles Strip -->
-        <div id="userCirculationBar" style="border-bottom:1px solid #E2E8F0; background:#FFFFFF; padding:6px 12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+        <div id="userCirculationBar" style="border-bottom:1px solid #E2E8F0; background:#FFFFFF; padding:6px 12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; border-radius:0;">
           <div style="display:flex; align-items:center; gap:6px; font-weight:700; font-size:10.5px; color:#334155;">
-            <span style="width:8px; height:8px; background:#0D9488; display:inline-block;"></span>
+            <span style="width:8px; height:8px; background:#0D9488; display:inline-block; border-radius:2px;"></span>
             <span id="lblUserFlowFilter">เส้นทางสัญจรรายกลุ่มผู้ใช้:</span>
           </div>
           <div id="userFlowCheckboxes" class="flex-wrap-gap"></div>
         </div>
 
-        <!-- Concept Diagram Overlay Toolbar -->
-        <div id="conceptDiagramToolbar" class="hidden" style="border-bottom:1px solid #99F6E4; background:#F0FDFA; padding:6px 12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+        <!-- Early Design Concept Diagram Overlay Toolbar (ผังแสดงแนวคิดเบื้องต้น) -->
+        <div id="conceptDiagramToolbar" class="hidden" style="border-bottom:1px solid #99F6E4; background:#F0FDFA; padding:6px 12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; border-radius:0;">
           <div class="flex-wrap-gap">
-            <span style="font-weight:700; color:#115E59; font-size:10.5px;">เครื่องมือสัญลักษณ์แนวคิด:</span>
+            <span id="lblConceptToolTitle" style="font-weight:700; color:#115E59; font-size:10.5px;">เครื่องมือผังแสดงแนวคิดเบื้องต้น:</span>
             <button data-concept="axis" type="button" class="btn-add-concept btn btn-sm">➔ แกนหลักและมุมมอง</button>
             <button data-concept="focal" type="button" class="btn-add-concept btn btn-sm">◎ จุดรวมศูนย์และคอร์ท</button>
             <button data-concept="buffer" type="button" class="btn-add-concept btn btn-sm">▐ แนวกันชนเสียง/แดด</button>
             <button data-concept="approach" type="button" class="btn-add-concept btn btn-sm">⇥ ลำดับการเข้าถึง</button>
           </div>
           <button id="btnClearConcepts" type="button" style="border:none; background:none; color:#DC2626; font-weight:700; font-size:10px;">
-            ล้างสัญลักษณ์แนวคิด
+            ล้างสัญลักษณ์แนวคิดเบื้องต้น
           </button>
         </div>
 
@@ -684,25 +694,25 @@
             </div>
           </div>
 
-          <!-- TAB 1: Direct Drag-and-Pin 2D Spatial Bubble & Concept Diagram -->
+          <!-- TAB 1: Direct Drag-and-Pin 2D Spatial Bubble & Early Concept Diagram -->
           <div id="viewBubble" class="view-pane">
             <canvas id="bubbleCanvas"></canvas>
             <div id="linkTooltip" class="hidden" style="position:absolute; z-index:25; background:#0F172A; color:#FFFFFF; padding:6px 10px; font-size:10.5px; pointer-events:none; max-width:260px;"></div>
             <div style="position:absolute; top:12px; left:12px; background:rgba(255,255,255,0.95); border:1px solid #CBD5E1; padding:8px 12px; pointer-events:none;">
-              <div id="lblCanvasLegendTitle" style="font-weight:700; font-size:10.5px; color:#0F172A; margin-bottom:4px;">ผังฟองสบู่เชิงพื้นที่ (ลากวางตำแหน่งอิสระและปักหมุดนิ่งทันที)</div>
+              <div id="lblCanvasLegendTitle" style="font-weight:700; font-size:10.5px; color:#0F172A; margin-bottom:4px;">ผังฟองสบู่และผังแสดงแนวคิดเบื้องต้น (ลากวางตำแหน่งอิสระและปักหมุดนิ่งทันที)</div>
               <div class="flex-wrap-gap" style="font-size:9.5px; color:#475569;">
-                <span style="display:flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; background:#EA580C; display:inline-block;"></span>ส่วนตัว</span>
-                <span style="display:flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; background:#0D9488; display:inline-block;"></span>สาธารณะ</span>
-                <span style="display:flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; background:#1D4ED8; display:inline-block;"></span>บริการอาคาร</span>
-                <span style="display:flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; background:#475569; display:inline-block;"></span>งานระบบ</span>
-                <span style="display:flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; background:#EAB308; display:inline-block;"></span>ห้องน้ำ/หนีไฟ</span>
+                <span style="display:flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; background:#EA580C; display:inline-block; border-radius:2px;"></span>ส่วนตัว</span>
+                <span style="display:flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; background:#0D9488; display:inline-block; border-radius:2px;"></span>สาธารณะ</span>
+                <span style="display:flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; background:#1D4ED8; display:inline-block; border-radius:2px;"></span>บริการอาคาร</span>
+                <span style="display:flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; background:#475569; display:inline-block; border-radius:2px;"></span>งานระบบ</span>
+                <span style="display:flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; background:#EAB308; display:inline-block; border-radius:2px;"></span>ห้องน้ำ/หนีไฟ</span>
               </div>
             </div>
           </div>
 
           <!-- TAB 2: Peña Half-Matrix (A, E, I, O, U, XX) -->
           <div id="viewMatrix" class="view-pane hidden" style="overflow:auto; background:#FFFFFF; padding:16px 16px 64px 16px;">
-            <div class="flex-between" style="flex-wrap:wrap; border-bottom:1px solid #CBD5E1; padding-bottom:10px; margin-bottom:12px;">
+            <div class="flex-between" style="flex-wrap:wrap; border-bottom:1px solid #CBD5E1; padding-bottom:10px; margin-bottom:12px; border-radius:0;">
               <div>
                 <div id="lblMatrixTitle" style="font-weight:700; font-size:12px; color:#0F172A;">ตารางเมทริกซ์แสดงระดับความสัมพันธ์เชิงพื้นที่ (Peña Closeness Matrix)</div>
                 <div id="lblMatrixSub" style="font-size:10.5px; color:#64748B;">คลิกที่ช่องตารางเพื่อปรับระดับความสัมพันธ์ จากนั้นกดปุ่ม "ประมวลผลจากเมทริกซ์สู่ปริมาตร 3 มิติ"</div>
@@ -733,7 +743,7 @@
 
           <!-- TRANSLUCENT GLASSMORPHIC CITATION PILL BADGE -->
           <button id="translucentCitationPill" type="button" class="glass-citation-pill" title="คลิกเพื่อเปิดอ่านตำราและกฎหมายอาคารอ้างอิง">
-            <span style="width:8px; height:8px; background:#0D9488; flex-shrink:0;"></span>
+            <span style="width:8px; height:8px; background:#0D9488; flex-shrink:0; border-radius:2px;"></span>
             <span style="font-size:14px;">📖</span>
             <div>
               <div id="pillRefTitle" class="font-mono-tech" style="font-weight:700; font-size:10px; color:#0F172A;">
@@ -784,7 +794,7 @@
         </div>
 
         <!-- Export Deliverables -->
-        <div style="padding:12px 14px; border-top:1px solid #CBD5E1; background:#F8FAFC;" class="grid-2">
+        <div style="padding:12px 14px; border-top:1px solid #CBD5E1; background:#F8FAFC; border-radius:0;" class="grid-2">
           <button id="btnExportBrief" type="button" class="btn btn-dark font-mono-tech">
             <span>↗</span> <span>ส่งออก JSON</span>
           </button>
@@ -827,7 +837,7 @@
           <div id="modernTemplatesGrid" class="grid-2"></div>
         </div>
 
-        <form id="formAddModernTemplate" style="border-top:1px solid #E2E8F0; padding-top:10px; display:flex; flex-direction:column; gap:8px;">
+        <form id="formAddModernTemplate" style="border-top:1px solid #E2E8F0; padding-top:10px; display:flex; flex-direction:column; gap:8px; border-radius:0;">
           <div style="font-weight:700; font-size:11px;">+ สร้างแม่แบบพื้นที่ใช้สอยใหม่เก็บไว้ในฐานข้อมูลส่วนตัว</div>
           <div class="grid-4">
             <input type="text" id="inTplTH" placeholder="ชื่อพื้นที่ (ไทย)" required class="field-input">
@@ -923,7 +933,7 @@
           <input type="text" id="inVaultSaveName" placeholder="ตั้งชื่อบันทึกโครงการ เช่น ศูนย์เยาวชนรัตนาธิเบศร์_ฉบับที่1" class="field-input">
           <button id="btnVaultSaveNew" type="button" class="btn btn-teal" style="white-space:nowrap;">บันทึกโครงการนี้</button>
         </div>
-        <div style="border-top:1px solid #E2E8F0; padding-top:8px;">
+        <div style="border-top:1px solid #E2E8F0; padding-top:8px; border-radius:0;">
           <div style="font-size:10.5px; font-weight:700; color:#475569; margin-bottom:6px;">รายการโครงการที่บันทึกไว้ในเครื่อง</div>
           <div id="vaultSavedList" style="display:flex; flex-direction:column; gap:6px; max-height:260px; overflow-y:auto;"></div>
         </div>
@@ -952,7 +962,7 @@
   <div id="exportModal" class="modal-overlay hidden">
     <div class="modal-box">
       <div class="modal-head">
-        <div id="lblExportModalTitle" style="font-weight:700; font-size:12px;">รายงานข้อมูลโปรแกรมมิ่งทางสถาปัตยกรรม</div>
+        <div id="lblExportModalTitle" style="font-weight:700; font-size:12px;">รายงานข้อมูลการจัดทำรายละเอียดโครงการทางสถาปัตยกรรม</div>
         <button id="btnCloseExport" type="button" class="btn btn-sm font-mono-tech">✕</button>
       </div>
       <div class="modal-body">
@@ -1596,6 +1606,7 @@
         activeUserCirculations: {},
         conceptSymbols: [],
         isConceptMode: false,
+        show3DRoomLabels: true,
         activeTab: "bubble",
         activeTypology: "linear",
         spatialLayouts: JSON.parse(JSON.stringify(DEFAULT_SPATIAL_LAYOUTS)),
@@ -1625,20 +1636,20 @@
         }
       };
 
-      const VAULT_STORAGE_KEY = "ABC_PERSONAL_PROJECT_VAULT_V5";
-      const AUTOSAVE_KEY = "ABC_AUTOSAVE_CURRENT_V5";
-      const NEUFERT_PREFS_KEY = "ABC_NEUFERT_STANDARDS_V5";
-      const CUSTOM_EXTRAS_KEY = "ABC_CUSTOM_LAYOUTS_REFS_V5";
+      const VAULT_STORAGE_KEY = "ABC_PERSONAL_PROJECT_VAULT_V6";
+      const AUTOSAVE_KEY = "ABC_AUTOSAVE_CURRENT_V6";
+      const NEUFERT_PREFS_KEY = "ABC_NEUFERT_STANDARDS_V6";
+      const CUSTOM_EXTRAS_KEY = "ABC_CUSTOM_LAYOUTS_REFS_V6";
 
       const I18N = {
         TH: {
-          subtitle: "ระบบวิเคราะห์พฤติกรรมผู้ใช้อาคารและการวางผังโปรแกรมมิ่งทางสถาปัตยกรรม — พัฒนาโดย อาจารย์ณัชชา โลหะพิริยกุล (มทร.สุวรรณภูมิ)",
+          subtitle: "ระบบวิเคราะห์พฤติกรรมผู้ใช้อาคารและการจัดทำรายละเอียดโครงการทางสถาปัตยกรรม — พัฒนาโดย อาจารย์ณัชชา โลหะพิริยกุล และ อาจารย์พรชัย โลหะพิริยกุล (มทร.สุวรรณภูมิ)",
           presetTag: "หมวด NEUFERT",
           neufertBtn: "เกณฑ์มาตรฐาน",
           pngBtn: "บันทึกภาพรายงาน (PNG)",
           vaultBtn: "คลังโครงการ (Vault)",
           citationsBtn: "เอกสารอ้างอิง",
-          step0Title: "กำหนดขอบเขตและกรอบโปรแกรมมิ่งโครงการ",
+          step0Title: "กำหนดขอบเขตและการจัดทำรายละเอียดโครงการ",
           projName: "ชื่อโครงการสถาปัตยกรรม",
           typology: "หมวดอาคาร (Neufert)",
           capInput: "ความจุ (คน)",
@@ -1655,19 +1666,22 @@
           addSpaceBtn: "+ เพิ่มพื้นที่ใช้สอย",
           formSpaceTitle: "เพิ่มรายการพื้นที่ใช้สอยใหม่",
           tabUserNet: "0. ความสัมพันธ์ผู้ใช้ & เวลา",
-          tabBubble: "1. ผังฟองสบู่ & Concept Diagram",
+          tabBubble: "1. ผังฟองสบู่และผังแสดงแนวคิดเบื้องต้น",
           tabMatrix: "2. ตารางเมทริกซ์ Peña",
           tabThree: "3. ปริมาตรอาคาร 3 มิติ",
-          conceptModeBtn: "โหมด Concept Diagram",
+          conceptModeBtn: "โหมดแสดงแนวคิดเบื้องต้น",
+          conceptToolTitle: "เครื่องมือผังแสดงแนวคิดเบื้องต้น:",
           showBadges: "ป้ายที่มาเส้น",
           autoArrange: "จัดเรียงอัตโนมัติ",
           matrixTo3DBtn: "ประมวลผลจากเมทริกซ์สู่ปริมาตร 3 มิติ",
           synth3DBtn: "จัดมวลตามเมทริกซ์",
+          showLabels3D: "แสดงชื่อห้อง",
+          hideLabels3D: "ซ่อนชื่อห้อง",
           addLayout3DBtn: "เพิ่มผัง & เอกสารอ้างอิง",
           spatialOrgStrip: "รูปแบบการจัดผัง (Ching):",
           userFlowFilter: "เส้นทางสัญจรรายกลุ่มผู้ใช้:",
           userNetLegend: "สัญลักษณ์การวิเคราะห์ความสัมพันธ์ของผู้ใช้อาคาร",
-          canvasLegendTitle: "ผังฟองสบู่เชิงพื้นที่ (ลากวางตำแหน่งอิสระและปักหมุดนิ่งทันที)",
+          canvasLegendTitle: "ผังฟองสบู่และผังแสดงแนวคิดเบื้องต้น (ลากวางตำแหน่งอิสระและปักหมุดนิ่งทันที)",
           matrixTitle: "ตารางเมทริกซ์แสดงระดับความสัมพันธ์เชิงพื้นที่ (Peña Closeness Matrix)",
           matrixSub: "คลิกที่ช่องตารางเพื่อปรับระดับความสัมพันธ์ จากนั้นกดปุ่ม \"ประมวลผลจากเมทริกซ์สู่ปริมาตร 3 มิติ\"",
           auditorHeader: "ตรวจสอบตรรกะผังและกฎหมายอาคารไทย",
@@ -1677,7 +1691,7 @@
           citationsSub: "รายการเอกสารอ้างอิงทางทฤษฎีสถาปัตยกรรมและข้อกำหนดกฎหมายไทยที่ใช้เป็นฐานการคำนวณ"
         },
         EN: {
-          subtitle: "Behavioral-First Architectural Programming Studio • Developed by Ajarn Natcha Lohapiriyakul (RMUTSB)",
+          subtitle: "Behavioral-First Architectural Programming Studio • Developed by Lecturer Natcha Lohapiriyakul & Lecturer Pornchai Lohapiriyakul (RMUTSB)",
           presetTag: "NEUFERT CAT.",
           neufertBtn: "Standards",
           pngBtn: "Save Report (PNG)",
@@ -1700,19 +1714,22 @@
           addSpaceBtn: "+ Add Space",
           formSpaceTitle: "ADD SPATIAL NODE (UNIFIED COLOR SYSTEM)",
           tabUserNet: "0. User-Temporal Network",
-          tabBubble: "1. Pinned Bubble & Concept",
+          tabBubble: "1. Bubble & Concept Diagram",
           tabMatrix: "2. Peña Half-Matrix",
           tabThree: "3. 3D Massing Synthesis",
           conceptModeBtn: "Concept Diagram Mode",
+          conceptToolTitle: "Concept Diagram Symbols:",
           showBadges: "Link Provenance",
           autoArrange: "Auto-Arrange",
           matrixTo3DBtn: "Synthesize Matrix to 3D Massing",
           synth3DBtn: "Synthesize Matrix",
+          showLabels3D: "Show Room Labels",
+          hideLabels3D: "Hide Room Labels",
           addLayout3DBtn: "Add Layout & Reference",
           spatialOrgStrip: "Spatial Organization (Ching):",
           userFlowFilter: "User Circulation Layers:",
           userNetLegend: "USER-ACTIVITY-TIME CLUSTERING LEGEND",
-          canvasLegendTitle: "DIRECT DRAG-AND-PIN BUBBLE DIAGRAM (STAYS WHERE PLACED)",
+          canvasLegendTitle: "DIRECT DRAG-AND-PIN BUBBLE & CONCEPT DIAGRAM (STAYS WHERE PLACED)",
           matrixTitle: "PEÑA CLOSENESS RATING MATRIX (INTERACTIVE)",
           matrixSub: "Click any cell to cycle A/E/I/O/U/XX ratings, then click 'Synthesize Matrix to 3D Massing'.",
           auditorHeader: "ARCHITECTURAL LOGIC & THAI CODE AUDITOR",
@@ -1744,7 +1761,7 @@
 
       /**
        * ============================================================================
-       * 5. SIMPLE 1:1 CANVAS SIZING (ZERO DPR/TRANSFORM BUGS), AUTO-ARRANGE & VAULT
+       * 5. SIMPLE 1:1 CANVAS SIZING, AUTO-ARRANGE & PERSONAL VAULT
        * ============================================================================
        */
       function getViewportSize() {
@@ -1814,6 +1831,15 @@
         document.getElementById("pillRefHint").textContent = AppState.lang === "TH"
           ? "คลิกเพื่อเปิดอ่านสาระสำคัญและเลขหน้าตำราอ้างอิง ↗"
           : "Click to inspect full textbooks & Thai building codes ↗";
+      }
+
+      function update3DLabelToggleButton() {
+        const t = I18N[AppState.lang];
+        const btn = document.getElementById("btnToggle3DLabels");
+        const lbl = document.getElementById("lblToggle3DLabelsBtn");
+        if (!btn || !lbl) return;
+        lbl.textContent = AppState.show3DRoomLabels ? t.hideLabels3D : t.showLabels3D;
+        btn.className = AppState.show3DRoomLabels ? "btn btn-dark btn-sm" : "btn btn-sm";
       }
 
       function triggerAutoSave() {
@@ -1925,11 +1951,14 @@
         ctx.fillStyle = "#0F172A";
         ctx.fillRect(0, 0, W, 68);
         ctx.fillStyle = "#FFFFFF";
-        ctx.font = "bold 18px 'JetBrains Mono', monospace";
-        ctx.fillText("ABC : ARCHITECT BEHAVIOR CRAFT — ARCHITECTURAL PROGRAMMING REPORT", 28, 28);
-        ctx.font = "13px 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif";
+        ctx.font = "bold 17px monospace";
+        ctx.fillText("ABC : ARCHITECT BEHAVIOR CRAFT — ARCHITECTURAL PROJECT BRIEF REPORT", 28, 27);
+        ctx.font = "12px sans-serif";
         const projTitle = AppState.lang === "TH" ? AppState.preset.titleTH : AppState.preset.titleEN;
-        ctx.fillText(`${projTitle}  |  Category: ${AppState.preset.category} (${AppState.preset.neufertSec})`, 28, 52);
+        const devCredit = AppState.lang === "TH"
+          ? "พัฒนาโดย อาจารย์ณัชชา โลหะพิริยกุล และ อาจารย์พรชัย โลหะพิริยกุล (มทร.สุวรรณภูมิ)"
+          : "Developed by Lecturer Natcha Lohapiriyakul & Lecturer Pornchai Lohapiriyakul (RMUTSB)";
+        ctx.fillText(`${projTitle}  |  ${devCredit}`, 28, 50);
 
         const circFactor = (AppState.preset.circPct || 25) / 100;
         const netArea = AppState.nodes.reduce((s, n) => s + n.area, 0);
@@ -1938,7 +1967,7 @@
         ctx.fillStyle = "#F1F5F9";
         ctx.fillRect(0, 68, W, 34);
         ctx.fillStyle = "#0F172A";
-        ctx.font = "600 12px 'JetBrains Mono', monospace";
+        ctx.font = "600 12px monospace";
         ctx.fillText(`CAPACITY: ${AppState.preset.capacity} Pax   |   NET AREA: ${netArea} m²   |   CIRCULATION: ${AppState.preset.circPct}%   |   EST. GFA: ${gfaArea} m²   |   AUDIT SCORE: ${score}/100`, 28, 90);
 
         const bodyY = 114;
@@ -1958,7 +1987,7 @@
           ctx.drawImage(document.getElementById("massing3DCanvas"), 28, bodyY, W - 56, bodyH);
         } else {
           ctx.fillStyle = "#0F172A";
-          ctx.font = "bold 14px 'JetBrains Mono', monospace";
+          ctx.font = "bold 14px monospace";
           ctx.fillText("PEÑA ADJACENCY MATRIX & SPATIAL SCHEDULE SUMMARY", 48, bodyY + 30);
           AppState.nodes.forEach((n, idx) => {
             const yRow = bodyY + 60 + idx * 32;
@@ -1966,7 +1995,7 @@
             ctx.fillStyle = ZONE_STYLES[n.zone].hex;
             ctx.fillRect(48, yRow - 10, 12, 12);
             ctx.fillStyle = "#0F172A";
-            ctx.font = "12px 'IBM Plex Sans Thai', sans-serif";
+            ctx.font = "12px sans-serif";
             ctx.fillText(`${idx + 1}. ${AppState.lang === "TH" ? n.nameTH : n.nameEN} (${n.area} m² • ${n.zone})`, 68, yRow);
           });
         }
@@ -1974,7 +2003,7 @@
         ctx.fillStyle = "#0F172A";
         ctx.fillRect(0, H - 56, W, 56);
         ctx.fillStyle = "#FFFFFF";
-        ctx.font = "11px 'JetBrains Mono', monospace";
+        ctx.font = "11px monospace";
         ctx.fillText("COLOR CODE: [■ Private: Warm]  [■ Public: Cool]  [■ Building Service: Blue]  [■ MEP: Grey]  [■ WC/Prayer/Egress: Yellow]", 28, H - 34);
         ctx.fillStyle = "#94A3B8";
         ctx.fillText("REFERENCES: Ernst Neufert Architects' Data (5th ed.) • Peña Problem Seeking • Ching Form, Space & Order • Thai Building Code (33/39/55)", 28, H - 14);
@@ -2170,10 +2199,12 @@
         document.getElementById("tabMatrix").textContent = t.tabMatrix;
         document.getElementById("tabThree").textContent = t.tabThree;
         document.getElementById("lblConceptModeBtn").textContent = t.conceptModeBtn;
+        document.getElementById("lblConceptToolTitle").textContent = t.conceptToolTitle;
         document.getElementById("lblShowBadges").textContent = t.showBadges;
         document.getElementById("btnAutoArrange").textContent = t.autoArrange;
         document.getElementById("lblMatrixTo3DBtn").textContent = t.matrixTo3DBtn;
         document.getElementById("lblSynth3DBtn").textContent = t.synth3DBtn;
+        update3DLabelToggleButton();
         document.getElementById("lblAddLayout3DBtn").textContent = t.addLayout3DBtn;
         document.getElementById("lblSpatialOrgStrip").textContent = t.spatialOrgStrip;
         document.getElementById("lblUserFlowFilter").textContent = t.userFlowFilter;
@@ -2284,7 +2315,7 @@
           return `
             <label style="display:flex; align-items:center; gap:5px; cursor:pointer; padding:2px 6px; border:1px solid #CBD5E1; background:#F8FAFC;">
               <input type="checkbox" data-uid="${p.id}" ${checked} class="chk-user-circ">
-              <span style="width:14px; border-bottom:2px ${dashStyle} ${st.color};"></span>
+              <span style="width:14px; border-bottom:2px ${dashStyle} ${st.color}; border-radius:0;"></span>
               <span style="font-size:10px; font-weight:600; color:#0F172A;">${shortLabel}</span>
             </label>
           `;
@@ -2479,7 +2510,7 @@
             <div style="border:1px solid #CBD5E1; padding:8px; display:flex; align-items:center; justify-content:space-between; gap:8px; background:#FFFFFF;">
               <div style="min-width:0;">
                 <div style="display:flex; align-items:center; gap:6px;">
-                  <span style="width:9px; height:9px; background:${z.hex}; flex-shrink:0;"></span>
+                  <span style="width:9px; height:9px; background:${z.hex}; flex-shrink:0; border-radius:2px;"></span>
                   <strong style="font-size:11px;" class="truncate">${AppState.lang === "TH" ? tpl.nameTH : tpl.nameEN}</strong>
                 </div>
                 <div class="font-mono-tech" style="font-size:9.5px; color:#64748B; margin-top:2px;">${tpl.zone.toUpperCase()} • ${tpl.area} ตร.ม.</div>
@@ -2670,12 +2701,12 @@
             if (p.restEnd > p.restStart) {
               const rLeft = (p.restStart / 24) * 100;
               const rWidth = ((p.restEnd - p.restStart) / 24) * 100;
-              restBar = `<div style="position:absolute; top:0; bottom:0; background:#0D9488; left:${rLeft}%; width:${rWidth}%"></div>`;
+              restBar = `<div style="position:absolute; top:0; bottom:0; background:#0D9488; left:${rLeft}%; width:${rWidth}%; border-radius:0;"></div>`;
             } else {
               const r1Left = (p.restStart / 24) * 100;
               const r1Width = ((24 - p.restStart) / 24) * 100;
               const r2Width = (p.restEnd / 24) * 100;
-              restBar = `<div style="position:absolute; top:0; bottom:0; background:#0D9488; left:${r1Left}%; width:${r1Width}%"></div><div style="position:absolute; top:0; bottom:0; background:#0D9488; left:0%; width:${r2Width}%"></div>`;
+              restBar = `<div style="position:absolute; top:0; bottom:0; background:#0D9488; left:${r1Left}%; width:${r1Width}%; border-radius:0;"></div><div style="position:absolute; top:0; bottom:0; background:#0D9488; left:0%; width:${r2Width}%; border-radius:0;"></div>`;
             }
           }
 
@@ -2684,19 +2715,19 @@
             const sp = AppState.nodes.find(n => n.id === spId);
             if (!sp) return "";
             const z = ZONE_STYLES[sp.zone] || ZONE_STYLES.Public;
-            return `<span style="padding:1px 5px; background:#FFFFFF; border:1px solid #CBD5E1; font-size:9.5px; color:#334155; display:inline-flex; align-items:center; gap:4px; max-width:125px;"><span style="width:6px; height:6px; background:${z.hex}; flex-shrink:0;"></span><span class="truncate">${AppState.lang === "TH" ? sp.nameTH : sp.nameEN}</span></span>`;
+            return `<span style="padding:1px 5px; background:#FFFFFF; border:1px solid #CBD5E1; font-size:9.5px; color:#334155; display:inline-flex; align-items:center; gap:4px; max-width:125px;"><span style="width:6px; height:6px; background:${z.hex}; flex-shrink:0; border-radius:2px;"></span><span class="truncate">${AppState.lang === "TH" ? sp.nameTH : sp.nameEN}</span></span>`;
           }).join("");
 
           return `
             <div style="border:1px solid #CBD5E1; background:#F8FAFC; padding:8px 10px;">
               <div class="flex-between">
                 <div style="display:flex; align-items:center; gap:6px; min-width:0;">
-                  <span style="width:12px; height:3px; background:${circStyle.color}; flex-shrink:0;"></span>
+                  <span style="width:12px; height:3px; background:${circStyle.color}; flex-shrink:0; border-radius:2px;"></span>
                   <strong style="font-size:11px; color:#0F172A;" class="truncate">${roleLabel}</strong>
                 </div>
                 <div class="font-mono-tech" style="display:flex; align-items:center; gap:4px; font-size:10px; flex-shrink:0;">
                   <span>${acousticIcon}</span>
-                  <span style="padding:1px 4px; background:#0F172A; color:#FFFFFF; font-size:9px;">L${p.privacy}</span>
+                  <span style="padding:1px 4px; background:#0F172A; color:#FFFFFF; font-size:9px; border-radius:3px;">L${p.privacy}</span>
                   ${AppState.preset.personas.length > 1 ? `<button type="button" data-del-persona="${idx}" style="border:none; background:none; color:#94A3B8; padding:0 2px;">✕</button>` : ""}
                 </div>
               </div>
@@ -2704,8 +2735,8 @@
                 <span style="padding:1px 5px; background:#FFFFFF; border:1px solid #E2E8F0; color:#1E293B; font-weight:600;">${actMeta.icon} ${actLabel}</span>
                 <span class="font-mono-tech" style="color:#64748B;">${String(p.start).padStart(2,"0")}:00–${String(p.end).padStart(2,"0")}:00</span>
               </div>
-              <div style="margin-top:6px; width:100%; height:6px; background:#E2E8F0; position:relative; overflow:hidden;">
-                <div style="position:absolute; top:0; bottom:0; background:#0F172A; left:${leftPct}%; width:${widthPct}%"></div>
+              <div style="margin-top:6px; width:100%; height:6px; background:#E2E8F0; position:relative; overflow:hidden; border-radius:3px;">
+                <div style="position:absolute; top:0; bottom:0; background:#0F172A; left:${leftPct}%; width:${widthPct}%; border-radius:0;"></div>
                 ${restBar}
               </div>
               <div class="flex-wrap-gap" style="margin-top:6px;">${spaceTags}</div>
@@ -2752,11 +2783,11 @@
           const lightTag = n.daylight === "Daylight" ? "☀ แสงธรรมชาติ" : "◼ คุมแสงทึบ";
 
           return `
-            <div style="border:1px solid #CBD5E1; border-left:3px solid ${z.hex}; background:#FFFFFF; padding:8px 10px;">
+            <div style="border:1px solid #CBD5E1; border-left:4px solid ${z.hex}; background:#FFFFFF; padding:8px 10px;">
               <div class="flex-between">
                 <strong style="font-size:11px; color:#0F172A;" class="truncate">${sName}</strong>
                 <div style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
-                  <span class="font-mono-tech" style="font-size:9px; padding:1px 5px; border:1px solid ${n.flow === 'BOH' ? '#FCA5A5' : '#99F6E4'}; color:${n.flow === 'BOH' ? '#B91C1C' : '#115E59'}; background:${n.flow === 'BOH' ? '#FEF2F2' : '#F0FDFA'};">
+                  <span class="font-mono-tech" style="font-size:9px; padding:1px 5px; border:1px solid ${n.flow === 'BOH' ? '#FCA5A5' : '#99F6E4'}; color:${n.flow === 'BOH' ? '#B91C1C' : '#115E59'}; background:${n.flow === 'BOH' ? '#FEF2F2' : '#F0FDFA'}; border-radius:3px;">
                     ${n.flow}
                   </span>
                   ${AppState.nodes.length > 2 ? `<button type="button" data-del-space="${n.id}" class="font-mono-tech" style="border:none; background:none; color:#94A3B8; font-size:10px;">✕</button>` : ""}
@@ -2787,7 +2818,7 @@
           const z = ZONE_STYLES[n.zone] || ZONE_STYLES.Public;
           const sName = AppState.lang === "TH" ? n.nameTH : n.nameEN;
           html += `<th style="text-align:center; min-width:54px;" title="${sName}">
-            <span style="display:inline-block; width:8px; height:8px; background:${z.hex}; margin-right:3px;"></span>${idx + 1}
+            <span style="display:inline-block; width:8px; height:8px; background:${z.hex}; margin-right:3px; border-radius:2px;"></span>${idx + 1}
           </th>`;
         });
         html += `</tr></thead><tbody>`;
@@ -2796,7 +2827,7 @@
           const z = ZONE_STYLES[rowNode.zone] || ZONE_STYLES.Public;
           const rName = AppState.lang === "TH" ? rowNode.nameTH : rowNode.nameEN;
           html += `<tr>`;
-          html += `<td style="background:#FFFFFF; font-family:'Plus Jakarta Sans','IBM Plex Sans Thai',sans-serif; font-weight:600; color:#0F172A; white-space:nowrap; border-left:3px solid ${z.hex};">
+          html += `<td style="background:#FFFFFF; font-family:inherit; font-weight:600; color:#0F172A; white-space:nowrap; border-left:4px solid ${z.hex};">
             <span class="font-mono-tech" style="color:#94A3B8; margin-right:4px;">${rIdx + 1}.</span>${rName}
           </td>`;
 
@@ -2872,7 +2903,7 @@
           const mx = (posA.x + posB.x) / 2;
           const my = (posA.y + posB.y) / 2;
           const badgeText = `${cl.symbol} ${cl.timeWindow} → ${cl.rating}`;
-          ctx.font = "600 9.5px 'JetBrains Mono', monospace";
+          ctx.font = "600 9.5px monospace";
           const tw = ctx.measureText(badgeText).width + 14;
 
           ctx.fillStyle = cl.type === "CLASH" ? "#DC2626" : "#FFFFFF";
@@ -2903,17 +2934,17 @@
           ctx.fillStyle = "#0F172A";
           ctx.fillRect(x - boxW / 2, y - boxH / 2, boxW, 17);
           ctx.fillStyle = "#FFFFFF";
-          ctx.font = "600 9px 'JetBrains Mono', monospace";
+          ctx.font = "600 9px monospace";
           ctx.textAlign = "left";
           ctx.textBaseline = "middle";
           ctx.fillText(`${actMeta.icon} ${p.activity.toUpperCase()} • L${p.privacy}`, x - boxW / 2 + 7, y - boxH / 2 + 8.5);
 
           ctx.fillStyle = "#0F172A";
-          ctx.font = "600 10.5px 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif";
+          ctx.font = "600 10.5px sans-serif";
           ctx.fillText(label.length > 22 ? label.slice(0, 21) + "…" : label, x - boxW / 2 + 7, y + 4);
 
           ctx.fillStyle = "#475569";
-          ctx.font = "500 9px 'JetBrains Mono', monospace";
+          ctx.font = "500 9px monospace";
           const restStr = p.restStart !== null ? ` | Rest:${p.restStart}-${p.restEnd}h` : "";
           ctx.fillText(`Act:${p.start}-${p.end}h${restStr}`, x - boxW / 2 + 7, y + 18);
           ctx.restore();
@@ -2964,7 +2995,7 @@
 
           if (showBadges && (r.rating === "A" || r.rating === "E" || isConflict)) {
             const badgeStr = provenance ? `${r.rating} ${provenance.shortBadge}` : r.rating;
-            ctx.font = "600 9px 'JetBrains Mono', monospace";
+            ctx.font = "600 9px monospace";
             const bw = ctx.measureText(badgeStr).width + 12;
             const bh = 17;
 
@@ -3065,24 +3096,24 @@
           ctx.fillStyle = z.hex;
           ctx.fillRect(n.x - 14, n.y - n.radius - 6, 28, 12);
           ctx.fillStyle = n.zone === "Core" ? "#0F172A" : "#FFFFFF";
-          ctx.font = "700 8px 'JetBrains Mono', monospace";
+          ctx.font = "700 8px monospace";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText(topBadge, n.x, n.y - n.radius);
 
           ctx.fillStyle = "#0F172A";
-          ctx.font = "600 10.5px 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif";
+          ctx.font = "600 10.5px sans-serif";
           const shortName = label.length > 17 ? label.slice(0, 16) + "…" : label;
           ctx.fillText(shortName, n.x, n.y - 3);
 
           const envMark = n.daylight === "Daylight" ? "☀" : "◼";
           ctx.fillStyle = "#334155";
-          ctx.font = "500 9px 'JetBrains Mono', monospace";
+          ctx.font = "500 9px monospace";
           ctx.fillText(`${n.area}m² ${envMark}`, n.x, n.y + 10);
           ctx.restore();
         });
 
-        // 4. Concept Diagram Overlay Symbols
+        // 4. Early Concept Diagram Overlay Symbols (ผังแสดงแนวคิดเบื้องต้น)
         AppState.conceptSymbols.forEach(sym => {
           ctx.save();
           ctx.translate(sym.x, sym.y);
@@ -3129,7 +3160,7 @@
           }
 
           ctx.fillStyle = "#0F172A";
-          ctx.font = "bold 9.5px 'IBM Plex Sans Thai', sans-serif";
+          ctx.font = "bold 9.5px sans-serif";
           ctx.textAlign = "center";
           ctx.fillText(sym.label, 0, -15);
           ctx.restore();
@@ -3138,7 +3169,7 @@
 
       /**
        * ============================================================================
-       * 14. SIMPLE 1:1 NATIVE 3D ENGINE (DEAD-CENTER LOCK + AUTO-FIT + ZOOM/ORBIT)
+       * 14. SIMPLE 1:1 NATIVE 3D ENGINE (DEAD-CENTER LOCK + ZOOM/ORBIT + LABEL TOGGLE)
        * ============================================================================
        */
       function project3DPoint(x, y, z, cx, cy, baseScale) {
@@ -3278,7 +3309,7 @@
         const maxSpan = Math.max(spanX, spanZ);
         const baseScale = Math.min(w, h) / (maxSpan * 1.6);
 
-        // 3. Draw Centered Architectural 3D Ground Grid & Crosshair Origin
+        // 3. Draw Centered Architectural 3D Ground Grid
         ctx.save();
         ctx.strokeStyle = "#E2E8F0";
         ctx.lineWidth = 1;
@@ -3311,7 +3342,7 @@
         const roofMap = {};
         blocks.forEach(b => { roofMap[b.node.id] = b.roofProj; });
 
-        // 4. Render 3D Extruded Prisms with Shaded Faces & Floor Plates
+        // 4. Render 3D Extruded Prisms with Shaded Faces
         blocks.forEach(b => {
           const { node, px, py, pz, side, bh3d } = b;
           const hs = side / 2;
@@ -3397,26 +3428,29 @@
           ctx.restore();
         });
 
-        // 6. Render Crisp Floating Labels on 3D Volumes
-        blocks.forEach(b => {
-          const { node, roofProj } = b;
-          const label = AppState.lang === "TH" ? node.nameTH : node.nameEN;
-          const shortName = label.length > 16 ? label.slice(0, 15) + "…" : label;
+        // 6. Render Toggleable Floating Room Labels on 3D Volumes
+        if (AppState.show3DRoomLabels) {
+          blocks.forEach(b => {
+            const { node, roofProj } = b;
+            const label = AppState.lang === "TH" ? node.nameTH : node.nameEN;
+            const shortName = label.length > 18 ? label.slice(0, 17) + "…" : label;
+            const fullTag = `${shortName} (${node.area}m²)`;
 
-          ctx.save();
-          ctx.font = "600 9.5px 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif";
-          const tw = ctx.measureText(shortName).width + 10;
-          ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
-          ctx.strokeStyle = "#CBD5E1";
-          ctx.fillRect(roofProj.sx - tw / 2, roofProj.sy - 18, tw, 15);
-          ctx.strokeRect(roofProj.sx - tw / 2, roofProj.sy - 18, tw, 15);
+            ctx.save();
+            ctx.font = "600 9.5px sans-serif";
+            const tw = ctx.measureText(fullTag).width + 12;
+            ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+            ctx.strokeStyle = "#94A3B8";
+            ctx.fillRect(roofProj.sx - tw / 2, roofProj.sy - 19, tw, 16);
+            ctx.strokeRect(roofProj.sx - tw / 2, roofProj.sy - 19, tw, 16);
 
-          ctx.fillStyle = "#0F172A";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(shortName, roofProj.sx, roofProj.sy - 10.5);
-          ctx.restore();
-        });
+            ctx.fillStyle = "#0F172A";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(fullTag, roofProj.sx, roofProj.sy - 11);
+            ctx.restore();
+          });
+        }
       }
 
       /**
@@ -3627,6 +3661,13 @@
           AppState.view3D.zoom = 1.0;
         });
 
+        // Toggle Room Labels Button in 3D View (เปิด/ปิดชื่อห้อง)
+        document.getElementById("btnToggle3DLabels").addEventListener("click", () => {
+          AppState.show3DRoomLabels = !AppState.show3DRoomLabels;
+          update3DLabelToggleButton();
+          drawNative3DMassingCanvas();
+        });
+
         // Global Delegated Click Listener for Dynamic Elements
         document.addEventListener("click", e => {
           const delPersonaBtn = e.target.closest("[data-del-persona]");
@@ -3690,7 +3731,7 @@
         });
         document.getElementById("formAddSpace").addEventListener("submit", addCustomSpace);
 
-        // Concept Diagram Mode
+        // Early Design Concept Diagram Mode (โหมดแสดงแนวคิดเบื้องต้น)
         document.getElementById("btnToggleConceptMode").addEventListener("click", () => {
           AppState.isConceptMode = !AppState.isConceptMode;
           const btn = document.getElementById("btnToggleConceptMode");
@@ -3862,7 +3903,8 @@
           const net = AppState.nodes.reduce((s, n) => s + n.area, 0);
           const gfa = Math.round(net * (1 + circFactor));
           const exportObj = {
-            system: "ABC : Architect Behavior Craft (Ajarn Natcha Lohapiriyakul, RMUTSB)",
+            system: "ABC : Architect Behavior Craft",
+            developers: "อาจารย์ณัชชา โลหะพิริยกุล และ อาจารย์พรชัย โลหะพิริยกุล (มทร.สุวรรณภูมิ)",
             classificationStandard: "Ernst Neufert Architects' Data (5th ed.)",
             projectCharter: {
               neufertModule: AppState.preset.category,
@@ -3878,12 +3920,12 @@
               type: c.type, timeWindow: c.timeWindow, rating: c.rating, userA: c.uA.roleEN, userB: c.uB.roleEN
             })),
             spatialNodesUnifiedColor: AppState.nodes,
-            conceptDiagramSymbols: AppState.conceptSymbols,
+            earlyConceptSymbols: AppState.conceptSymbols,
             selected3DSpatialOrganization: AppState.activeTypology.toUpperCase(),
             adjacencyMatrix: AppState.rules,
             academicReferences: AppState.academicRefs
           };
-          document.getElementById("lblExportModalTitle").textContent = "รายงานข้อมูลโปรแกรมมิ่งทางสถาปัตยกรรม (JSON)";
+          document.getElementById("lblExportModalTitle").textContent = "รายงานข้อมูลการจัดทำรายละเอียดโครงการทางสถาปัตยกรรม (JSON)";
           document.getElementById("exportTextOutput").value = JSON.stringify(exportObj, null, 2);
           document.getElementById("copyFeedback").textContent = "";
           document.getElementById("exportModal").classList.remove("hidden");
@@ -3895,7 +3937,7 @@
           const rows = AppState.nodes.map(n => [
             n.id, `"${n.nameTH}"`, `"${n.nameEN}"`, n.zone, n.area, n.height, n.level, n.daylight, n.longSpan, n.flex, n.wet, n.flow, `L${n.privacy}`
           ].join(","));
-          document.getElementById("lblExportModalTitle").textContent = "ตารางพื้นที่ใช้สอยทางสถาปัตยกรรม (CSV)";
+          document.getElementById("lblExportModalTitle").textContent = "ตารางพื้นที่ใช้สอยและรายละเอียดโครงการทางสถาปัตยกรรม (CSV)";
           document.getElementById("exportTextOutput").value = [headers.join(","), ...rows].join("\n");
           document.getElementById("copyFeedback").textContent = "";
           document.getElementById("exportModal").classList.remove("hidden");
@@ -3918,7 +3960,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
           a.href = url;
-          a.download = `ABC_Program_${AppState.preset.id}.${ext}`;
+          a.download = `ABC_ProjectBrief_${AppState.preset.id}.${ext}`;
           a.click();
           URL.revokeObjectURL(url);
         });
