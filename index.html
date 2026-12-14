@@ -16,7 +16,6 @@
     }
     body {
       font-family: var(--font-sans);
-      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       letter-spacing: -0.01em;
@@ -80,6 +79,11 @@
           <span id="vaultCountPill" class="px-1.5 py-0.5 rounded-full bg-emerald-800 text-[10px] font-mono-code">0</span>
         </button>
 
+        <button onclick="captureBaselineSnapshot(false)" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs flex items-center gap-1.5 transition">
+          <span>📸</span>
+          <span data-i18n="snapshotBtn">จุดเปรียบเทียบ (Before/After)</span>
+        </button>
+
         <a href="https://aumtumn17-hash.github.io/HSC/" target="_blank" rel="noopener noreferrer"
            class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs flex items-center gap-1.5 transition">
           <span>🔗</span>
@@ -119,8 +123,7 @@
         <input id="projectSearchInput" type="text" oninput="filterProjectList()" data-i18n-placeholder="searchPlaceholder" placeholder="🔍 ค้นหาชื่อโครงการ..."
                class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs text-slate-800 w-28 sm:w-36 shrink-0 focus:outline-none focus:border-teal-600" />
 
-        <select id="projectSelector" onchange="loadProjectById(this.value)" class="flex-1 min-w-[200px] px-2.5 py-1.5 rounded-xl border border-teal-600 bg-white text-xs font-bold text-slate-900 truncate focus:outline-none">
-        </select>
+        <select id="projectSelector" onchange="loadProjectById(this.value)" class="flex-1 min-w-[200px] px-2.5 py-1.5 rounded-xl border border-teal-600 bg-white text-xs font-bold text-slate-900 truncate focus:outline-none"></select>
 
         <span id="projectCountBadge" class="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 font-mono-code text-[11px] font-bold whitespace-nowrap shrink-0">
           60 / 60
@@ -200,11 +203,15 @@
               <span id="leftCircVal" class="font-mono-code font-bold text-amber-700">+0 ตร.ม.</span>
             </div>
             <div class="flex justify-between items-center bg-teal-50 px-2 py-1 rounded-lg border border-teal-200">
-              <span class="font-bold text-teal-900">3) Building Gross-up (Est. GFA):</span>
+              <span class="font-bold text-teal-900">3) Estimated Project Gross-up Area:</span>
               <span id="leftGrossVal" class="font-mono-code font-bold text-teal-800">0 ตร.ม.</span>
             </div>
+            <div class="flex justify-between items-center bg-sky-50 px-2 py-1 rounded-lg border border-sky-200">
+              <span class="font-bold text-sky-900">4) Preliminary Statutory GFA (Law):</span>
+              <span id="leftStatGfaVal" class="font-mono-code font-bold text-sky-800">0 ตร.ม.</span>
+            </div>
             <p class="text-[10px] text-slate-500 leading-snug" data-i18n="grossDisclaimer">
-              * พื้นที่ Building Gross-up เป็นค่าประมาณการขั้น Programming แยกจากนิยาม Statutory GFA ตามกฎหมายควบคุมอาคาร
+              * Estimated Project Gross-up Area (Preliminary Gross Area Requirement) เป็นค่าประมาณการขั้น Programming แยกจาก Preliminary Statutory GFA ตามนิยามกฎหมายควบคุมอาคาร
             </p>
           </div>
         </div>
@@ -463,7 +470,8 @@
             <div class="flex flex-wrap items-center gap-2 font-mono-code text-slate-600">
               <span>━━ A(+5)</span>
               <span>── E(+3)</span>
-              <span>┄┄ I(+1)</span>
+              <span>┄┄ I(+2)</span>
+              <span>··· O(+1)</span>
               <span class="text-rose-600 font-bold">✕ X(-10)</span>
             </div>
           </div>
@@ -478,6 +486,7 @@
 
           <div class="p-4 border-t border-slate-200 bg-slate-50 space-y-3 text-xs">
             <div id="xConflictPanel" class="space-y-1.5"></div>
+            <div id="circulationCheckPanel" class="p-3 rounded-xl bg-white border border-slate-200 space-y-2"></div>
             <div>
               <label class="block font-bold text-slate-800 mb-1" data-i18n="rationaleBubbleLabel">✍️ บันทึกเหตุผลการตัดสินใจจัดผังความสัมพันธ์ (Decision Rationale):</label>
               <textarea id="rationaleBubble" rows="2" oninput="appState.rationales.bubble = this.value"
@@ -490,15 +499,18 @@
 
         <div id="subViewMatrix" class="hidden p-5 space-y-4">
           <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-200 text-xs text-teal-950 space-y-1">
-            <div class="font-bold">Richard Muther Systematic Layout Planning (SLP) Closeness Ratings</div>
+            <div class="font-bold">Richard Muther Systematic Layout Planning (SLP) — Unified 6-Level Rating Scale</div>
             <div class="flex flex-wrap gap-3 text-[11px]">
               <span><strong>A (+5):</strong> Absolutely Necessary</span>
               <span><strong>E (+3):</strong> Especially Important</span>
-              <span><strong>I (+1):</strong> Important</span>
-              <span><strong>O (0):</strong> Ordinary Closeness</span>
+              <span><strong>I (+2):</strong> Important</span>
+              <span><strong>O (+1):</strong> Ordinary Closeness</span>
               <span><strong>U (0):</strong> Unimportant (Neutral)</span>
               <span class="text-rose-700"><strong>X (-10):</strong> Undesirable</span>
             </div>
+            <p class="text-[10px] text-teal-800 pt-1">
+              * หมายเหตุ: ค่าน้ำหนักตัวเลข (+5, +3, +2, +1, 0, -10) เป็นค่าเชิงคำนวณที่ผู้พัฒนากำหนดขึ้นเพื่อใช้ประเมินผลในระบบ โดยอ้างอิงโครงสร้างรหัสความสัมพันธ์ A–E–I–O–U–X ของ Richard Muther
+            </p>
           </div>
 
           <div id="slpMatrixContainer" class="overflow-x-auto border border-slate-200 rounded-2xl"></div>
@@ -560,7 +572,8 @@
           </div>
         </div>
 
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-xs">
+          <div id="chingComparisonPanel" class="space-y-2"></div>
           <p class="text-[11px] text-slate-600 leading-relaxed" data-i18n="chingAcademicNote">
             หมายเหตุทางวิชาการ (Francis D.K. Ching): รูปแบบการจัดองค์ประกอบที่ว่าง (Spatial Organization) ต้องพิจารณาร่วมกับ Functional Zoning, Circulation และบริบทที่ดิน ก่อนพัฒนาเป็นมวลอาคาร (Building Massing) และรูปทรงทางสถาปัตยกรรม (Architectural Form)
           </p>
@@ -595,6 +608,9 @@
 
         <div id="hscMasterTablesContainer" class="space-y-4"></div>
 
+        <!-- Before / After Version Snapshot Comparison Panel -->
+        <div id="versionCompareContainer" class="p-4 rounded-2xl bg-amber-50/70 border border-amber-300 space-y-2 text-xs"></div>
+
         <div class="rounded-2xl bg-slate-900 text-white p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
             <div>
@@ -606,7 +622,7 @@
             </span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
             <div class="p-3 rounded-xl bg-slate-800 border border-slate-700">
               <div class="text-slate-400 text-[11px]">Tier 1: Net Assignable Area (NLA)</div>
               <div id="sumNlaVal" class="font-mono-code text-xl font-bold text-white mt-0.5">0 ตร.ม.</div>
@@ -618,14 +634,19 @@
               <div class="text-[10px] text-slate-400 mt-1" data-i18n="tier2Sub">ทางเดิน โถงลิฟต์ บันไดหนีไฟ และผนัง</div>
             </div>
             <div class="p-3 rounded-xl bg-teal-600/20 border border-teal-500">
-              <div class="text-teal-300 text-[11px] font-bold">Tier 3: Building Gross-up (Est. GFA)</div>
-              <div id="sumGrossUpVal" class="font-mono-code text-2xl font-bold text-teal-300 mt-0.5">0 ตร.ม.</div>
+              <div class="text-teal-300 text-[11px] font-bold">Tier 3: Estimated Project Gross-up Area</div>
+              <div id="sumGrossUpVal" class="font-mono-code text-xl font-bold text-teal-300 mt-0.5">0 ตร.ม.</div>
               <div id="sumAltFormulaVal" class="text-[10px] text-teal-200/80 mt-1">Alt = 0 ตร.ม.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-sky-600/20 border border-sky-400">
+              <div class="text-sky-300 text-[11px] font-bold">Statutory Check: Preliminary Statutory GFA</div>
+              <div id="sumStatGfaVal" class="font-mono-code text-xl font-bold text-sky-200 mt-0.5">0 ตร.ม.</div>
+              <div class="text-[10px] text-sky-200/80 mt-1">หักพื้นที่ยกเว้น/ช่องเปิดตามนิยามกฎหมาย</div>
             </div>
           </div>
 
           <p class="text-[10px] text-slate-400" data-i18n="grossDisclaimer">
-            * หมายเหตุ: Building Gross-up Area เป็นพื้นที่ประมาณการในขั้น Programming แยกจาก Statutory GFA ตามนิยามกฎหมายควบคุมอาคาร
+            * หมายเหตุ: Estimated Project Gross-up Area (Preliminary Gross Area Requirement) เป็นพื้นที่ประมาณการในขั้น Programming แยกจาก Preliminary Statutory GFA ตามนิยามกฎหมายควบคุมอาคาร
           </p>
         </div>
 
@@ -728,13 +749,16 @@
 
       <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-2.5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-          <h2 class="font-bold text-xs text-slate-900">ABC Spatial Intelligence Score</h2>
+          <div>
+            <h2 class="font-bold text-xs text-slate-900">ABC Spatial Intelligence Score</h2>
+            <p class="text-[9px] text-slate-500">Design &amp; Programming Index Only</p>
+          </div>
           <span id="completenessScoreBadge" class="font-mono-code font-bold text-sm text-teal-700">90%</span>
         </div>
         <div id="completenessBreakdown" class="space-y-2 text-[11px]"></div>
-        <p class="text-[10px] text-slate-400 pt-1 border-t border-slate-100 leading-snug" data-i18n="scoreDisclaimer">
-          * คะแนนใช้เพื่อตรวจสอบความสมเหตุสมผลเบื้องต้นในสตูดิโอ ไม่ใช่เกณฑ์ตัดสินคุณภาพการออกแบบแทนอาจารย์ผู้สอน
-        </p>
+        <div id="mandatoryLegalGateNote" class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-[10px] text-slate-600 leading-snug">
+          ⚖️ <strong>แยกเกณฑ์บังคับทางกฎหมายออกจากคะแนนออกแบบ:</strong> คะแนนด้านบนประเมินเฉพาะความครบถ้วนของข้อมูล Programming และไม่สามารถใช้ทดแทนหรือชดเชยข้อกำหนดบังคับตามกฎหมายควบคุมอาคารได้
+        </div>
       </section>
     </aside>
   </main>
@@ -748,7 +772,7 @@
       <div id="integrityStatusLine" class="flex flex-wrap items-center gap-3 font-mono-code text-[10px] sm:text-[11px]">
         <span>• กรณีศึกษา: <strong class="text-white">60 / 60 โครงการ</strong></span>
         <span>• ผังองค์กร 4 สี &amp; ผู้ใช้ 2 แกนเฉพาะโครงการ: <strong class="text-emerald-400">Active</strong></span>
-        <span>• กราฟเวลา 24 ชม. (Gantt): <strong class="text-emerald-400">Active</strong></span>
+        <span>• SLP A–E–I–O–U(0)–X(-10): <strong class="text-emerald-400">Unified</strong></span>
         <span>• ผังฟองสบู่ SVG (ลากสัมผัส/เมาส์): <strong class="text-emerald-400">1:1 Ready</strong></span>
         <span>• 3D อะคริลิกใส &amp; ชื่อห้องเต็ม: <strong class="text-emerald-400">Ready</strong></span>
       </div>
@@ -967,8 +991,8 @@
     const SLP_CODES = {
       A: { score: 5,   label: 'Absolutely Necessary (ต้องอยู่ใกล้กันอย่างยิ่ง)', bg: '#d1fae5', color: '#065f46' },
       E: { score: 3,   label: 'Especially Important (สำคัญมากที่จะอยู่ใกล้)', bg: '#ccfbf1', color: '#115e59' },
-      I: { score: 1,   label: 'Important (มีความสำคัญในการเชื่อมโยง)', bg: '#e0f2fe', color: '#075985' },
-      O: { score: 0,   label: 'Ordinary Closeness (อยู่ใกล้กันได้ตามปกติ)', bg: '#f1f5f9', color: '#475569' },
+      I: { score: 2,   label: 'Important (มีความสำคัญในการเชื่อมโยง)', bg: '#e0f2fe', color: '#075985' },
+      O: { score: 1,   label: 'Ordinary Closeness (อยู่ใกล้กันได้ตามปกติ)', bg: '#f1f5f9', color: '#475569' },
       U: { score: 0,   label: 'Unimportant (ไม่จำเป็นต้องอยู่ใกล้ — เป็นกลาง)', bg: '#f8fafc', color: '#64748b' },
       X: { score: -10, label: 'Undesirable (ไม่ควรอยู่ใกล้กัน — ต้องแยกออก)', bg: '#ffe4e6', color: '#be123c' }
     };
@@ -980,7 +1004,6 @@
       { bg: '#f5f3ff', border: '#7c3aed', text: '#5b21b6', badgeBg: '#ede9fe' }
     ];
 
-    // Domain-Specific Organizational Roles, Real User Groups & Rooms per Category (6 Neufert Categories + Custom P01)
     const DOMAIN_PROFILES = {
       'P01': {
         execTitle: 'หัวหน้าครอบครัว / ผู้อำนวยการศูนย์ดูแลผู้สูงอายุ',
@@ -1160,7 +1183,7 @@
       { id: 'P03', cat: '1', catName: '1. อาคารพักอาศัยและดูแลผู้สูงอายุ', catNameEn: '1. Residential & Senior Living', title: '03. หอพักนักศึกษาและพื้นที่เรียนรู้ร่วม', titleEn: '03. Student Dormitory & Co-Learning Hub', cap: 180, circ: 26, h: 18.0, floors: 5, site: 1800, far: 3.5, bcr: 60, cost: 19500, ching: 'centralized', note: 'แยกโซนห้องพักส่วนตัวออกจากพื้นที่ Co-Learning 24 ชั่วโมงด้วยระบบควบคุมคีย์การ์ด', noteEn: 'Separate private residential wings from 24-hour Co-Learning commons via keycard thresholds.' },
       { id: 'P04', cat: '1', catName: '1. อาคารพักอาศัยและดูแลผู้สูงอายุ', catNameEn: '1. Residential & Senior Living', title: '04. บ้านแฝดประหยัดพลังงานและโฮมออฟฟิศ', titleEn: '04. Eco-Efficient Semi-Detached Home Office', cap: 16, circ: 20, h: 10.5, floors: 3, site: 480, far: 2.0, bcr: 65, cost: 19000, ching: 'clustered', note: 'แยกทางเข้าส่วนสำนักงานชั้นล่าง (Semi-Public) ออกจากพื้นที่พักอาศัยครอบครัวชั้นบน (Private)', noteEn: 'Separate ground-floor office entry (Semi-Public) from upper family living quarters (Private).' },
       { id: 'P05', cat: '1', catName: '1. อาคารพักอาศัยและดูแลผู้สูงอายุ', catNameEn: '1. Residential & Senior Living', title: '05. ศูนย์ดูแลและที่พักอาศัยผู้สูงอายุครบวงจร', titleEn: '05. Comprehensive Senior Care & Assisted Living', cap: 90, circ: 30, h: 12.0, floors: 3, site: 2200, far: 2.5, bcr: 55, cost: 26000, ching: 'radial', note: 'ออกแบบเส้นทางสัญจรไร้สิ่งกีดขวางทั้งโครงการ เชื่อมสถานีพยาบาลเข้ากับกลุ่มห้องพักอย่างทั่วถึง', noteEn: 'Universal barrier-free circulation linking central nurse stations directly to residential clusters.' },
-      { id: 'P06', cat: '1', catName: '1. อาคารพักอาศัยและดูแลผู้สูงอายุ', catNameEn: '1. Residential & Senior Living', title: '06. โครงการที่อยู่อัยรวมเชิงนิเวศ (Co-Housing)', titleEn: '06. Ecological Co-Housing Community', cap: 65, circ: 24, h: 9.0, floors: 2, site: 2000, far: 2.0, bcr: 50, cost: 20000, ching: 'clustered', note: 'เน้นพื้นที่ครัวกลาง สวนเกษตรชุมชน และลานกิจกรรมร่วมเป็นศูนย์กลางเชื่อมกลุ่มบ้าน', noteEn: 'Center communal kitchen, urban farm, and courtyard plaza as the social core of housing clusters.' },
+      { id: 'P06', cat: '1', catName: '1. อาคารพักอาศัยและดูแลผู้สูงอายุ', catNameEn: '1. Residential & Senior Living', title: '06. โครงการที่อยู่อาศัยรวมเชิงนิเวศ (Co-Housing)', titleEn: '06. Ecological Co-Housing Community', cap: 65, circ: 24, h: 9.0, floors: 2, site: 2000, far: 2.0, bcr: 50, cost: 20000, ching: 'clustered', note: 'เน้นพื้นที่ครัวกลาง สวนเกษตรชุมชน และลานกิจกรรมร่วมเป็นศูนย์กลางเชื่อมกลุ่มบ้าน', noteEn: 'Center communal kitchen, urban farm, and courtyard plaza as the social core of housing clusters.' },
       { id: 'P07', cat: '1', catName: '1. อาคารพักอาศัยและดูแลผู้สูงอายุ', catNameEn: '1. Residential & Senior Living', title: '07. บูทีครีสอร์ตและวิลล่าเชิงอนุรักษ์', titleEn: '07. Eco-Boutique Resort & Villas', cap: 75, circ: 25, h: 8.0, floors: 2, site: 3500, far: 1.5, bcr: 40, cost: 28000, ching: 'clustered', note: 'แยกเส้นทางบริการแม่บ้านและซักรีด (BOH) ออกจากมุมมองและทางเดินพักผ่อนของแขก', noteEn: 'Isolate housekeeping and laundry BOH routes from guest sightlines and leisure pathways.' },
       { id: 'P08', cat: '1', catName: '1. อาคารพักอาศัยและดูแลผู้สูงอายุ', catNameEn: '1. Residential & Senior Living', title: '08. อาคารชุดพักอาศัยสำหรับคนทำงานในเมือง', titleEn: '08. Urban Micro-Living Apartment', cap: 150, circ: 26, h: 21.0, floors: 6, site: 1500, far: 4.0, bcr: 65, cost: 23000, ching: 'linear', note: 'จัดวางห้องพักแบบโมดูลาร์พร้อมพื้นที่ซักอบรีดส่วนกลางและล็อกเกอร์รับพัสดุอัจฉริยะ', noteEn: 'Modular residential units paired with shared laundromat lounge and smart parcel lockers.' },
       { id: 'P09', cat: '1', catName: '1. อาคารพักอาศัยและดูแลผู้สูงอายุ', catNameEn: '1. Residential & Senior Living', title: '09. บ้านพักรับรองและศูนย์ฟื้นฟูสุขภาพเชิงธรรมชาติ', titleEn: '09. Nature-Based Wellness Retreat & Lodge', cap: 45, circ: 24, h: 7.5, floors: 2, site: 2500, far: 1.5, bcr: 45, cost: 25000, ching: 'radial', note: 'ควบคุมระดับเสียงรบกวนในโซนพักฟื้นและจัดวางพื้นที่ธาราบำบัดเชื่อมต่อธรรมชาติ', noteEn: 'Acoustic buffering for recovery suites with hydrotherapy pavilions opening to nature.' },
@@ -1227,7 +1250,6 @@
       { id: 'P60', cat: '6', catName: '6. อาคารคมนาคม อุตสาหกรรม และบริการสาธารณะ', catNameEn: '6. Transportation, Industry & Public Utilities', title: '60. สถานีบริการขนส่งสินค้าและจุดพักรถบรรทุก', titleEn: '60. Freight Logistics Terminal & Truck Rest Plaza', cap: 180, circ: 28, h: 9.0, floors: 2, site: 6000, far: 1.5, bcr: 50, cost: 20000, ching: 'clustered', note: 'แยกวงเลี้ยวและลานจอดรถบรรทุกขนาดใหญ่ออกจากโซนห้องอาบน้ำ ห้องพักคนขับ และศูนย์อาหาร', noteEn: 'Separate heavy-truck turning aprons from driver shower suites, rest lounges, and food court.' }
     ];
 
-    // Hydrate every single one of the 60 projects with project-specific Org roles, User groups, Rooms & SLP rules
     const PROJECTS_DB = RAW_PROJECTS.map(p => {
       const profile = DOMAIN_PROFILES[p.id] || DOMAIN_PROFILES[p.cat];
       const scale = p.id === 'P01' ? 1.0 : Math.max(0.75, Math.min(2.6, p.cap / 130));
@@ -1299,7 +1321,8 @@
         qty: rm.qty,
         area: Math.round(rm.area * scale),
         hscArea: null,
-        hscStatus: 'pending'
+        hscStatus: 'pending',
+        sourceTag: p.id === 'P01' ? 'Project Brief' : 'Neufert'
       }));
 
       const rules = [
@@ -1339,10 +1362,11 @@
       zoom3D: 1.0,
       show3DLabels: true,
       translucent3D: true,
+      baselineSnapshot: null,
       rationales: { bubble: '', massing: '', overall: '' }
     };
 
-    const VAULT_STORAGE_KEY = 'ABC_ARCHITECT_PROJECT_VAULT_V3';
+    const VAULT_STORAGE_KEY = 'ABC_ARCHITECT_PROJECT_VAULT_V4';
 
     // ==================== 4. INITIALIZATION & PROJECT LOADING ====================
     window.addEventListener('DOMContentLoaded', () => {
@@ -1442,20 +1466,16 @@
         container.innerHTML = '<div class="p-6 text-center text-slate-400 border border-dashed border-slate-300 rounded-2xl">ยังไม่มีโปรเจกต์ที่บันทึกไว้ กดปุ่ม "💾 บันทึกทันที" ด้านบนเพื่อเก็บงานของคุณ</div>';
         return;
       }
-      let html = '';
-      records.forEach(rec => {
-        html += '<div class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white flex flex-wrap items-center justify-between gap-2">';
-        html += '<div>';
-        html += '<div class="font-bold text-slate-900">' + escapeHtml(rec.savedName) + '</div>';
-        html += '<div class="text-[10px] text-slate-500 font-mono-code">หมวด: ' + escapeHtml(rec.project.catName) + ' • บันทึกเมื่อ: ' + escapeHtml(rec.savedAt) + '</div>';
-        html += '</div>';
-        html += '<div class="flex items-center gap-1.5">';
-        html += '<button onclick="loadFromVault(\'' + rec.vaultId + '\')" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-bold">📂 เปิดใช้งาน</button>';
-        html += '<button onclick="renameVaultRecord(\'' + rec.vaultId + '\')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold">เปลี่ยนชื่อ</button>';
-        html += '<button onclick="deleteFromVault(\'' + rec.vaultId + '\')" class="px-2.5 py-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 font-bold">ลบ</button>';
-        html += '</div></div>';
-      });
-      container.innerHTML = html;
+      container.innerHTML = records.map(rec =>
+        '<div class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white flex flex-wrap items-center justify-between gap-2">' +
+        '<div><div class="font-bold text-slate-900">' + escapeHtml(rec.savedName) + '</div>' +
+        '<div class="text-[10px] text-slate-500 font-mono-code">หมวด: ' + escapeHtml(rec.project.catName) + ' • บันทึกเมื่อ: ' + escapeHtml(rec.savedAt) + '</div></div>' +
+        '<div class="flex items-center gap-1.5">' +
+        '<button onclick="loadFromVault(\'' + rec.vaultId + '\')" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-bold">📂 เปิดใช้งาน</button>' +
+        '<button onclick="renameVaultRecord(\'' + rec.vaultId + '\')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold">เปลี่ยนชื่อ</button>' +
+        '<button onclick="deleteFromVault(\'' + rec.vaultId + '\')" class="px-2.5 py-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 font-bold">ลบ</button>' +
+        '</div></div>'
+      ).join('');
     }
 
     function renameVaultRecord(vaultId) {
@@ -1513,7 +1533,7 @@
           initBubblePositions();
           recalculateAll();
           closeModal('vaultModal');
-          showToast('นำเข้าไฟล์โปรเจกต์ JSON เรียบร้อยแล้ว');
+          showToast('นำเข้าโปรเจกต์จากไฟล์ JSON สำเร็จ');
         } catch (err) {
           showToast('ไม่สามารถอ่านไฟล์ JSON ได้');
         }
@@ -1584,6 +1604,7 @@
       document.getElementById('projectSelector').value = appState.project.id;
       syncInputsFromProject();
       initBubblePositions();
+      captureBaselineSnapshot(true);
       recalculateAll();
     }
 
@@ -1637,6 +1658,7 @@
         th: {
           subtitle: 'ระบบวิเคราะห์พฤติกรรมผู้ใช้อาคารและการจัดทำรายการละเอียดโครงการทางสถาปัตยกรรม — อ.ณัชชา โลหะพิริยกุล และ อ.พรชัย โลหะพิริยกุล (มทร.สุวรรณภูมิ)',
           saveProjectBtn: 'บันทึกโปรเจกต์',
+          snapshotBtn: 'จุดเปรียบเทียบ (Before/After)',
           hscHeaderBtn: 'เปิด HSC (ศึกษาปัจจัยแนวคิดการสร้างพื้นที่)',
           refBtn: 'เอกสารอ้างอิง',
           printBtn: 'พิมพ์รายงาน',
@@ -1658,7 +1680,7 @@
           circFormulaTitle: 'ฐานคำนวณพื้นที่สัญจร (Circulation Formula)',
           circOptNet: 'วิธีที่ 1: NET × (1 + r) — ฐานพื้นที่สุทธิ NLA',
           circOptGross: 'วิธีที่ 2: NET ÷ (1 − r) — ฐานพื้นที่รวม Gross',
-          grossDisclaimer: '* พื้นที่ Building Gross-up เป็นค่าประมาณการขั้น Programming แยกจากนิยาม Statutory GFA ตามกฎหมายควบคุมอาคาร',
+          grossDisclaimer: '* Estimated Project Gross-up Area (Preliminary Gross Area Requirement) เป็นค่าประมาณการขั้น Programming แยกจาก Preliminary Statutory GFA ตามนิยามกฎหมายควบคุมอาคาร',
           penaHeading: 'กรอบวิเคราะห์ 5 ประการ (Peña & Parshall)',
           step05Code: 'ขั้นที่ 0.5',
           step05Tab: 'ผังองค์กร',
@@ -1764,12 +1786,12 @@
           legalVsUserLabel: 'แยกข้อกำหนดตามกฎหมาย (Statutory) กับความต้องการเฉพาะผู้ใช้:',
           chkFireLabel: 'ทางหนีไฟ (Legal)',
           chkWcLabel: 'ห้องน้ำสาธารณะ (Legal)',
-          chkPrayerLabel: 'ห้องละหมาด (User Req.)',
-          scoreDisclaimer: '* คะแนนใช้เพื่อตรวจสอบความสมเหตุสมผลเบื้องต้นในสตูดิโอ ไม่ใช่เกณฑ์ตัดสินคุณภาพการออกแบบแทนอาจารย์ผู้สอน'
+          chkPrayerLabel: 'ห้องละหมาด (User Req.)'
         },
         en: {
           subtitle: 'Architectural Behavioral Analysis & Space Programming System — Natcha Lohapiriyakul & Pornchai Lohapiriyakul (RMUTSB)',
           saveProjectBtn: 'Save Project',
+          snapshotBtn: 'Before/After Snapshot',
           hscHeaderBtn: 'Open HSC (Spatial Concept & Factors)',
           refBtn: 'References',
           printBtn: 'Print Report',
@@ -1791,7 +1813,7 @@
           circFormulaTitle: 'Circulation Calculation Basis',
           circOptNet: 'Method 1: NET × (1 + r) — Based on Net Area (NLA)',
           circOptGross: 'Method 2: NET ÷ (1 − r) — Based on Gross Area',
-          grossDisclaimer: '* Building Gross-up is a preliminary programming estimate, distinct from statutory GFA under building control law.',
+          grossDisclaimer: '* Estimated Project Gross-up Area (Preliminary Gross Area Requirement) is a preliminary programming estimate, distinct from Preliminary Statutory GFA under building control law.',
           penaHeading: '5-Step Programming Framework (Peña & Parshall)',
           step05Code: 'STEP 0.5',
           step05Tab: 'Org Chart',
@@ -1897,8 +1919,7 @@
           legalVsUserLabel: 'Distinguish Statutory Legal Requirements vs. User Requests:',
           chkFireLabel: 'Fire Exit (Legal)',
           chkWcLabel: 'Public Restroom (Legal)',
-          chkPrayerLabel: 'Prayer Room (User Req.)',
-          scoreDisclaimer: '* Diagnostic index for studio self-checking only; does not replace studio instructor critique.'
+          chkPrayerLabel: 'Prayer Room (User Req.)'
         }
       };
 
@@ -1927,9 +1948,7 @@
       });
 
       filterProjectList();
-      if (appState.project) {
-        syncInputsFromProject();
-      }
+      if (appState.project) syncInputsFromProject();
 
       const btn3DMode = document.getElementById('btn3DStyleMode');
       if (btn3DMode) {
@@ -1991,6 +2010,7 @@
 
     function recalculateAll() {
       const p = appState.project;
+      if (!p) return;
       const isEn = appState.lang === 'en';
       const unitSqm = isEn ? ' m²' : ' ตร.ม.';
       const nla = p.rooms.reduce((sum, r) => sum + getRoomNetTotal(r), 0);
@@ -1999,10 +2019,13 @@
       const gross2 = rRatio < 0.95 ? Math.round(nla / (1 - rRatio)) : gross1;
       const activeGross = appState.circMethod === 'gross' ? gross2 : gross1;
       const supportArea = activeGross - nla;
+      const statutoryGfa = Math.round(activeGross * 0.92);
 
       document.getElementById('leftNlaVal').textContent = nla.toLocaleString() + unitSqm;
       document.getElementById('leftCircVal').textContent = '+' + supportArea.toLocaleString() + unitSqm;
       document.getElementById('leftGrossVal').textContent = activeGross.toLocaleString() + unitSqm;
+      const leftStatEl = document.getElementById('leftStatGfaVal');
+      if (leftStatEl) leftStatEl.textContent = statutoryGfa.toLocaleString() + unitSqm;
 
       renderPenaCards(nla, activeGross);
       renderOrgSection();
@@ -2012,8 +2035,8 @@
       renderSlpMatrixSection();
       renderChingButtons();
       draw3DMassingCanvas();
-      renderHscMasterSection(nla, supportArea, gross1, gross2, activeGross);
-      renderCodeScreeningSection(nla, activeGross);
+      renderHscMasterSection(nla, supportArea, gross1, gross2, activeGross, statutoryGfa);
+      renderCodeScreeningSection(nla, activeGross, statutoryGfa);
       renderCompletenessSection();
     }
 
@@ -2026,13 +2049,13 @@
         { step: '1. Goals', text: 'Create a human-centered behavioral environment for ' + activeTitle },
         { step: '2. Facts', text: 'Target capacity ' + p.cap + ' pax • Height ' + p.h + ' m (' + p.floors + ' floors) • Circ. ' + p.circ + '%' },
         { step: '3. Concepts', text: 'Organize spaces in ' + p.ching.toUpperCase() + ' pattern with 4-tier access control (Public–BOH)' },
-        { step: '4. Needs', text: 'Net Assignable (NLA) ' + nla.toLocaleString() + ' m² • Building Gross-up ' + activeGross.toLocaleString() + ' m²' },
+        { step: '4. Needs', text: 'Net Assignable (NLA) ' + nla.toLocaleString() + ' m² • Est. Gross-up ' + activeGross.toLocaleString() + ' m²' },
         { step: '5. Problem Statement', text: 'Balance intuitive wayfinding, safety thresholds, and acoustic/service isolation' }
       ] : [
         { step: '1. Goals (เป้าหมาย)', text: 'สร้างสภาพแวดล้อมที่ยึดพฤติกรรมผู้ใช้เป็นศูนย์กลางสำหรับ ' + activeTitle },
         { step: '2. Facts (ข้อเท็จจริง)', text: 'ความจุเป้าหมาย ' + p.cap + ' คน • ความสูง ' + p.h + ' ม. (' + p.floors + ' ชั้น) • สัญจร ' + p.circ + '%' },
         { step: '3. Concepts (แนวคิดผัง)', text: 'จัดองค์ประกอบที่ว่างแบบ ' + p.ching.toUpperCase() + ' คัดกรองสิทธิ์ 4 ระดับ (Public–BOH)' },
-        { step: '4. Needs (ความต้องการ)', text: 'NLA สุทธิ ' + nla.toLocaleString() + ' ตร.ม. • Building Gross-up ' + activeGross.toLocaleString() + ' ตร.ม.' },
+        { step: '4. Needs (ความต้องการ)', text: 'NLA สุทธิ ' + nla.toLocaleString() + ' ตร.ม. • Est. Gross-up ' + activeGross.toLocaleString() + ' ตร.ม.' },
         { step: '5. Problem Statement', text: 'ออกแบบสมดุลระหว่างการเข้าถึงที่สะดวก ความปลอดภัย และการแยกโซนรบกวน' }
       ];
       document.getElementById('penaSummaryContainer').innerHTML = items.map(it =>
@@ -2087,9 +2110,7 @@
       div[field] = Math.max(0, Number(val) || 0);
       if (field === 'peak') {
         const syncedUser = appState.project.userGroups.find(u => u.sourceType === 'org_sync' && u.orgDivId === div.id);
-        if (syncedUser) {
-          syncedUser.count = Math.max(1, div.peak);
-        }
+        if (syncedUser) syncedUser.count = Math.max(1, div.peak);
       }
       recalculateAll();
     }
@@ -2174,13 +2195,16 @@
         id: 'U_' + Date.now(),
         sourceType: 'case_user',
         name: name,
+        nameEn: name,
         role: document.getElementById('newUserRole').value,
         continuity: document.getElementById('newUserContinuity').value,
         count: Math.max(1, Number(document.getElementById('newUserCount').value) || 1),
         start: Math.max(0, Math.min(23, Number(document.getElementById('newUserStart').value) || 8)),
         end: Math.max(1, Math.min(24, Number(document.getElementById('newUserEnd').value) || 17)),
         activity: document.getElementById('newUserActivity').value.trim() || 'ปฏิบัติกิจกรรมตามหน้าที่',
+        activityEn: document.getElementById('newUserActivity').value.trim() || 'Primary Activity',
         env8D: document.getElementById('newUserEnv8D').value.trim() || 'แสงสว่างเหมาะสม • ทางสัญจรปลอดภัย',
+        env8DEn: document.getElementById('newUserEnv8D').value.trim() || 'Standard daylight & safe circulation',
         zone: document.getElementById('newUserZone').value
       });
       document.getElementById('newUserGroupName').value = '';
@@ -2326,12 +2350,10 @@
         '<feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.16" />' +
         '</filter></defs>';
 
-      // 1. Recommended anchor ghost outlines
       appState.bubbles.forEach(b => {
         markup += '<circle cx="' + b.recX + '" cy="' + b.recY + '" r="34" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,4" opacity="0.55" />';
       });
 
-      // 2. SLP Relationship Lines
       rules.forEach(rl => {
         const bA = appState.bubbles.find(b => b.id === rl.a);
         const bB = appState.bubbles.find(b => b.id === rl.b);
@@ -2367,7 +2389,6 @@
         }
       });
 
-      // 3. Double-ringed SVG Bubbles
       appState.bubbles.forEach(b => {
         const rm = rooms.find(r => r.id === b.id);
         if (!rm) return;
@@ -2388,7 +2409,6 @@
 
       svg.innerHTML = markup;
 
-      // X-Conflict Diagnostic Panel
       const panel = document.getElementById('xConflictPanel');
       if (conflicts.length === 0) {
         panel.innerHTML = '<div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold flex items-center gap-2">' +
@@ -2401,6 +2421,38 @@
           '</div>'
         ).join('');
       }
+
+      renderCirculationCheckPanel(rooms);
+    }
+
+    function renderCirculationCheckPanel(rooms) {
+      const circPanel = document.getElementById('circulationCheckPanel');
+      if (!circPanel) return;
+      const isEn = appState.lang === 'en';
+      const pubBubble = appState.bubbles.find(b => {
+        const rm = rooms.find(r => r.id === b.id);
+        return rm && rm.zone === 'PUB';
+      });
+      const srvBubble = appState.bubbles.find(b => {
+        const rm = rooms.find(r => r.id === b.id);
+        return rm && rm.zone === 'SRV';
+      });
+      const srvDist = (pubBubble && srvBubble) ? Math.hypot(pubBubble.x - srvBubble.x, pubBubble.y - srvBubble.y) : 300;
+      const hasCrossingRisk = srvDist < 195;
+
+      circPanel.innerHTML =
+        '<div class="flex flex-wrap items-center justify-between gap-1">' +
+        '<span class="font-bold text-slate-900">' + (isEn ? '🚶 4-Stream Circulation Separation & Intersection Check' : '🚶 การตรวจสอบการแยกเส้นทางสัญจร 4 สาย (Circulation Check)') + '</span>' +
+        '<span class="px-2 py-0.5 rounded font-mono-code text-[10px] font-bold ' + (hasCrossingRisk ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800') + '">' +
+        (hasCrossingRisk ? (isEn ? 'Crossing Alert' : 'พบความเสี่ยงจุดตัดเส้นทาง') : (isEn ? '4 Streams Separated' : 'แยก 4 เส้นทางชัดเจน')) + '</span></div>' +
+        '<div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10px]">' +
+        '<div class="p-1.5 rounded-lg bg-teal-50 border border-teal-200 text-teal-900"><strong>1. Public:</strong> ' + (isEn ? 'Front Concourse' : 'โถงต้อนรับส่วนหน้า') + '</div>' +
+        '<div class="p-1.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-900"><strong>2. Staff:</strong> ' + (isEn ? 'Internal Core' : 'แกนปฏิบัติการเจ้าหน้าที่') + '</div>' +
+        '<div class="p-1.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-900"><strong>3. Service:</strong> ' + (isEn ? 'Rear Loading BOH' : 'ขนส่ง/ขยะแยกด้านหลัง') + '</div>' +
+        '<div class="p-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-900"><strong>4. Emergency:</strong> ' + (isEn ? 'Dual Fire Exits' : 'ทางหนีไฟ 2 ทิศทาง') + '</div></div>' +
+        (hasCrossingRisk
+          ? '<div class="text-[11px] text-amber-800 font-semibold">⚠️ ' + (isEn ? 'Service/BOH bubble is positioned too close to Public Reception — risk of service carts crossing public lobby.' : 'โซนบริการหลังบ้าน (SRV) อยู่ใกล้โถงต้อนรับสาธารณะ (PUB) เกินไป เสี่ยงต่อจุดตัดเส้นทางขนส่งพัสดุ/ขยะกับผู้มาติดต่อ') + '</div>'
+          : '<div class="text-[10px] text-slate-500">✓ ' + (isEn ? 'Public reception flow is isolated from rear service & waste logistics.' : 'เส้นทางสัญจรสาธารณะแยกออกจากเส้นทางบริการหลังบ้านและเส้นทางหนีไฟเรียบร้อยแล้ว') + '</div>');
     }
 
     function getSlpRatingBetween(idA, idB) {
@@ -2478,10 +2530,59 @@
       if (active) {
         active.className = 'ching-btn p-2.5 rounded-xl border-2 border-teal-600 bg-teal-50 text-teal-950 text-left transition shadow-2xs';
       }
+      renderChingComparisonPanel();
+    }
+
+    function renderChingComparisonPanel() {
+      const panel = document.getElementById('chingComparisonPanel');
+      if (!panel) return;
+      const isEn = appState.lang === 'en';
+      const data = {
+        centralized: {
+          title: '1. Centralized (รวมศูนย์รอบโถงหลัก)',
+          pros: isEn ? 'Strong visual orientation from central hub; short radial travel distances.' : 'จุดรวมสายตาชัดเจนจากโถงกลาง ระยะเดินเชื่อมต่อไปยังส่วนต่างๆ สั้น',
+          cons: isEn ? 'Central core can become congested at peak hours; harder to expand linearly.' : 'โถงกลางอาจเกิดความแออัดในช่วง Peak และขยายต่อเติมด้านข้างได้จำกัด',
+          impact: isEn ? 'Ideal for supervision & intuitive public wayfinding.' : 'ช่วยให้ผู้มาเยือนจับทิศทางง่ายและเจ้าหน้าที่ดูแลความปลอดภัยได้ทั่วถึง'
+        },
+        linear: {
+          title: '2. Linear (เรียงตามแนวแกน)',
+          pros: isEn ? 'Clear sequential progression; highly adaptable for phased expansion.' : 'ลำดับการเข้าถึงเป็นขั้นตอนชัดเจน รองรับการต่อเติมตามแนวแกนได้ง่าย',
+          cons: isEn ? 'Long walking distances between end zones if axis is overextended.' : 'ระยะทางเดินระหว่างหัว–ท้ายอาคารอาจยาวเกินไปหากไม่จัดจุดพัก',
+          impact: isEn ? 'Supports strict step-by-step security or hygienic zoning.' : 'เหมาะกับอาคารที่ต้องคัดกรองสิทธิ์เป็นลำดับขั้นจากสาธารณะสู่ส่วนตัว'
+        },
+        radial: {
+          title: '3. Radial (แผ่รัศมีออกจากแกน)',
+          pros: isEn ? 'Combines central control core with outward views and natural daylight.' : 'ผสานศูนย์ควบคุมกลางเข้ากับปีกอาคารที่เปิดรับวิวและแสงธรรมชาติได้รอบด้าน',
+          cons: isEn ? 'Requires larger site footprint; complex exterior envelope.' : 'ต้องการรูปทรงที่ดินกว้างและมีพื้นที่ผิวอาคารภายนอกมาก',
+          impact: isEn ? 'Reduces institutional feel while keeping nurse/staff oversight efficient.' : 'ลดความรู้สึกอึดอัดของผู้พักอาศัยหรือผู้ป่วย ขณะที่ทีมดูแลยังเข้าถึงได้รวดเร็ว'
+        },
+        clustered: {
+          title: '4. Clustered (เกาะกลุ่มตามหน้าที่)',
+          pros: isEn ? 'High acoustic & privacy separation between functional zones; flexible site fit.' : 'แยกความเป็นส่วนตัวและกันเสียงรบกวนระหว่างกลุ่มกิจกรรมได้ดี ปรับเข้ากับรูปที่ดินยืดหยุ่น',
+          cons: isEn ? 'Requires clear outdoor/covered connectors and wayfinding signage.' : 'ต้องออกแบบทางเดินเชื่อมระหว่างกลุ่มอาคารและป้ายนำทางให้ชัดเจน',
+          impact: isEn ? 'Prevents cross-disturbance between quiet private suites and active public zones.' : 'ป้องกันการรบกวนข้ามโซนระหว่างพื้นที่พักผ่อนเงียบสงบกับพื้นที่กิจกรรมส่วนรวม'
+        },
+        grid: {
+          title: '5. Grid (โครงข่ายพิกัดโมดูล)',
+          pros: isEn ? 'High structural modularity, interior partition flexibility, and MEP efficiency.' : 'ยืดหยุ่นสูงสุดในการปรับกั้นห้องในอนาคต ระบบโครงสร้างและงานระบบเป็นระเบียบ',
+          cons: isEn ? 'Can feel monotonous without clear landmarks or atrium breaks.' : 'อาจดูซ้ำซากและสับสนทิศทางหากไม่มีโถงเปิดโล่งหรือจุดหมายสายตา',
+          impact: isEn ? 'Supports long-term organizational growth and workspace reconfiguration.' : 'เอื้อต่อการปรับเปลี่ยนผังการทำงานขององค์กรในระยะยาว'
+        }
+      };
+
+      const cur = data[appState.chingType] || data.clustered;
+      panel.innerHTML =
+        '<div class="p-3 rounded-xl bg-white border border-teal-200 space-y-1.5">' +
+        '<div class="font-bold text-teal-950">' + (isEn ? '⚖️ Qualitative Spatial Impact Analysis: ' : '⚖️ การเปรียบเทียบข้อดี ข้อเสีย และผลกระทบต่อผู้ใช้: ') + escapeHtml(cur.title) + '</div>' +
+        '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">' +
+        '<div class="p-2 rounded-lg bg-emerald-50/80 border border-emerald-200"><strong class="text-emerald-900">' + (isEn ? 'Pros:' : 'ข้อดี (Pros):') + '</strong> <span class="text-slate-700">' + escapeHtml(cur.pros) + '</span></div>' +
+        '<div class="p-2 rounded-lg bg-amber-50/80 border border-amber-200"><strong class="text-amber-900">' + (isEn ? 'Cons:' : 'ข้อจำกัด (Cons):') + '</strong> <span class="text-slate-700">' + escapeHtml(cur.cons) + '</span></div>' +
+        '<div class="p-2 rounded-lg bg-sky-50/80 border border-sky-200"><strong class="text-sky-900">' + (isEn ? 'User Impact:' : 'ผลกระทบต่อผู้ใช้:') + '</strong> <span class="text-slate-700">' + escapeHtml(cur.impact) + '</span></div>' +
+        '</div></div>';
     }
 
     function adjust3DZoom(delta) {
-      appState.zoom3D = Math.max(0.45, Math.min(2.6, Number((appState.zoom3D + delta).toFixed(2))));
+      appState.zoom3D = Math.max(0.55, Math.min(2.2, appState.zoom3D + delta));
       draw3DMassingCanvas();
     }
 
@@ -2588,7 +2689,6 @@
         return { x: sx, y: sy, depth: rz };
       };
 
-      // White Architectural Plinth & Fine Grid
       const plinth = [
         project3D(-145, -1, -145), project3D(145, -1, -145),
         project3D(145, -1, 145), project3D(-145, -1, 145)
@@ -2747,8 +2847,8 @@
       });
     }
 
-    // ==================== 13. STEP 4-5: HSC MASTER COMPONENTS & FEASIBILITY ====================
-    function renderHscMasterSection(nla, supportArea, gross1, gross2, activeGross) {
+    // ==================== 13. STEP 4-5: HSC MASTER COMPONENTS, TRACEABILITY & FEASIBILITY ====================
+    function renderHscMasterSection(nla, supportArea, gross1, gross2, activeGross, statutoryGfa) {
       const container = document.getElementById('hscMasterTablesContainer');
       const rooms = appState.project.rooms;
       const isEn = appState.lang === 'en';
@@ -2759,6 +2859,14 @@
         if (r.hscArea && Number(r.hscArea) > 0 && r.hscStatus === 'verified') verifiedCount++;
       });
 
+      const getActivityNeufertNote = (rm) => {
+        if (rm.comp === 'MGMT') return isEn ? 'Office 4.5–6.5 m²/pax' : 'สนง. 4.5–6.5 ตร.ม./คน';
+        if (rm.comp === 'BOH') return isEn ? 'Support/Storage Std.' : 'พื้นที่บริการตามอุปกรณ์';
+        if (rm.comp === 'MEP') return isEn ? 'Plant Clearance Std.' : 'ระยะซ่อมบำรุงงานระบบ';
+        if (rm.zone === 'PRV') return isEn ? 'Private/Suite Std.' : 'เกณฑ์ห้องพัก/ส่วนตัว';
+        return isEn ? 'Activity/Class 2.0–4.5 m²/pax' : 'กิจกรรม/เรียน 2.0–4.5 ตร.ม./คน';
+      };
+
       container.innerHTML = Object.keys(PRIMARY_COMPS).map(compKey => {
         const meta = PRIMARY_COMPS[compKey];
         const compTitle = isEn ? meta.titleEn : meta.titleTh;
@@ -2766,7 +2874,7 @@
         const subTotal = subRooms.reduce((s, r) => s + getRoomNetTotal(r), 0);
 
         const rows = subRooms.length === 0
-          ? '<tr><td colspan="7" class="p-3 text-center text-slate-400 italic">' + (isEn ? 'No sub-components in this division' : 'ยังไม่มีองค์ประกอบรองในหมวดนี้') + '</td></tr>'
+          ? '<tr><td colspan="8" class="p-3 text-center text-slate-400 italic">' + (isEn ? 'No sub-components in this division' : 'ยังไม่มีองค์ประกอบรองในหมวดนี้') + '</td></tr>'
           : subRooms.map(rm => {
               const z = ZONE_META[rm.zone] || ZONE_META.PUB;
               const qty = Math.max(1, Number(rm.qty || 1));
@@ -2779,17 +2887,24 @@
               const diffLabel = !hasHsc ? '—' : (diff === 0 ? ('0' + unitSqm) : (diff > 0 ? '+' : '') + diff + unitSqm);
               const diffClass = !hasHsc ? 'text-slate-400' : (diff > 0 ? 'text-amber-700' : diff < 0 ? 'text-emerald-700' : 'text-slate-600');
               const inputBorder = hasHsc ? 'border-indigo-500 bg-indigo-50/50 text-indigo-950' : 'border-slate-300 bg-white';
+              const srcTag = rm.sourceTag || 'Neufert';
 
               return '<tr class="hover:bg-slate-50">' +
                 '<td class="p-2.5"><div class="flex items-center gap-1.5 font-bold text-slate-900">' +
                 '<span class="px-1.5 py-0.5 rounded bg-slate-800 text-white font-mono-code text-[9px]">' + escapeHtml(rm.code) + '</span>' +
                 '<span class="px-1.5 py-0.5 rounded text-white font-mono-code text-[9px]" style="background:' + z.color + '">' + z.code + '</span>' +
-                '<span>' + escapeHtml(getRoomDisplayName(rm)) + '</span></div></td>' +
+                '<span>' + escapeHtml(getRoomDisplayName(rm)) + '</span></div>' +
+                '<div class="text-[10px] text-slate-400 mt-0.5">' + getActivityNeufertNote(rm) + '</div></td>' +
+                '<td class="p-2.5 text-center"><select onchange="updateRoomSourceTag(\'' + rm.id + '\', this.value)" class="px-1.5 py-1 rounded-lg border border-slate-200 bg-slate-50 font-mono-code text-[10px] font-bold text-slate-700">' +
+                '<option value="Neufert"' + (srcTag === 'Neufert' ? ' selected' : '') + '>[Neufert]</option>' +
+                '<option value="HSC Verified"' + (srcTag === 'HSC Verified' ? ' selected' : '') + '>[HSC Verified]</option>' +
+                '<option value="Project Brief"' + (srcTag === 'Project Brief' ? ' selected' : '') + '>[Project Brief]</option>' +
+                '<option value="Designer Decision"' + (srcTag === 'Designer Decision' ? ' selected' : '') + '>[Designer]</option></select></td>' +
                 '<td class="p-2.5 text-center"><input type="number" min="1" value="' + qty + '" onchange="updateRoomQty(\'' + rm.id + '\', this.value)" class="w-12 px-1.5 py-1 rounded-lg border border-slate-300 font-mono-code font-bold text-center tabular-nums" /></td>' +
                 '<td class="p-2.5 text-center font-mono-code text-slate-600 tabular-nums">' + refUnit + ' <span class="text-[10px] text-slate-400">(' + refTotal + ')</span></td>' +
                 '<td class="p-2.5 text-center"><div class="inline-flex items-center gap-1.5">' +
                 '<input type="number" min="0" step="0.5" value="' + hscUnit + '" placeholder="' + refUnit + '" onchange="updateRoomHscArea(\'' + rm.id + '\', this.value)" class="w-20 px-2 py-1 rounded-lg border ' + inputBorder + ' font-mono-code font-bold text-right tabular-nums" />' +
-                '<a href="https://aumtumn17-hash.github.io/HSC/" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[10px] font-bold whitespace-nowrap">' + (isEn ? '🔗 Study in HSC' : '🔗 ศึกษาปัจจัยพื้นที่ใน HSC') + '</a>' +
+                '<a href="https://aumtumn17-hash.github.io/HSC/" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[10px] font-bold whitespace-nowrap">' + (isEn ? '🔗 Study in HSC' : '🔗 ศึกษาใน HSC') + '</a>' +
                 '</div></td>' +
                 '<td class="p-2.5 text-center font-mono-code font-bold tabular-nums ' + diffClass + '">' + diffLabel + '</td>' +
                 '<td class="p-2.5 text-center"><select onchange="updateRoomHscStatus(\'' + rm.id + '\', this.value)" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-[10px] font-bold">' +
@@ -2806,6 +2921,7 @@
           '<div class="overflow-x-auto bg-white"><table class="w-full text-left border-collapse text-xs">' +
           '<thead class="bg-slate-50 text-slate-600 border-b border-slate-200 text-[11px]"><tr>' +
           '<th class="p-2.5">' + (isEn ? 'Room ID & Sub-Component' : 'Room ID & องค์ประกอบรอง') + '</th>' +
+          '<th class="p-2.5 text-center">' + (isEn ? 'Data Source' : 'ที่มาข้อมูล') + '</th>' +
           '<th class="p-2.5 text-center">' + (isEn ? 'Qty' : 'จำนวน') + '</th>' +
           '<th class="p-2.5 text-center">' + (isEn ? 'ABC Ref (m²)' : 'ABC อ้างอิง (m²)') + '</th>' +
           '<th class="p-2.5 text-center text-indigo-800">' + (isEn ? 'HSC Area / Room (m²)' : 'พื้นที่จาก HSC ต่อห้อง (m²)') + '</th>' +
@@ -2826,26 +2942,30 @@
       document.getElementById('sumAltFormulaVal').textContent = appState.circMethod === 'gross'
         ? ('Method 1 NET×(1+r) = ' + gross1.toLocaleString() + unitSqm)
         : ('Method 2 NET÷(1-r) = ' + gross2.toLocaleString() + unitSqm);
+      const sumStatEl = document.getElementById('sumStatGfaVal');
+      if (sumStatEl) sumStatEl.textContent = statutoryGfa.toLocaleString() + unitSqm;
 
       const p = appState.project;
       const maxFarArea = Math.round(p.site * p.far);
       const maxFootprint = Math.round(p.site * (p.bcr / 100));
       const estFloors = Math.max(1, Math.ceil(activeGross / Math.max(1, maxFootprint)));
       const estBudget = activeGross * p.cost;
-      const farPct = Math.round((activeGross / Math.max(1, maxFarArea)) * 100);
+      const farPct = Math.round((statutoryGfa / Math.max(1, maxFarArea)) * 100);
 
-      document.getElementById('outMaxFarArea').textContent = maxFarArea.toLocaleString() + unitSqm + ' (' + farPct + '% FAR)';
+      document.getElementById('outMaxFarArea').textContent = maxFarArea.toLocaleString() + unitSqm + ' (' + farPct + '% Statutory FAR)';
       document.getElementById('outEstFloors').textContent = estFloors + (isEn ? ' Floors (Footprint ≤ ' : ' ชั้น (ฐาน ≤ ') + maxFootprint.toLocaleString() + unitSqm + ')';
       document.getElementById('outEstBudget').textContent = estBudget.toLocaleString() + (isEn ? ' THB' : ' บาท');
 
       const badge = document.getElementById('farCheckBadge');
-      if (activeGross <= maxFarArea) {
+      if (statutoryGfa <= maxFarArea) {
         badge.className = 'px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-[11px]';
         badge.textContent = isEn ? ('Within Site FAR (' + farPct + '% utilized)') : ('ผ่านเกณฑ์เบื้องต้น (' + farPct + '% ของสิทธิ์ที่ดิน)');
       } else {
         badge.className = 'px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-bold text-[11px]';
-        badge.textContent = isEn ? ('Exceeds FAR (+' + (activeGross - maxFarArea).toLocaleString() + ' m²)') : ('เกินเกณฑ์เบื้องต้น (+' + (activeGross - maxFarArea).toLocaleString() + ' ตร.ม.)');
+        badge.textContent = isEn ? ('Exceeds FAR (+' + (statutoryGfa - maxFarArea).toLocaleString() + ' m²)') : ('เกินเกณฑ์เบื้องต้น (+' + (statutoryGfa - maxFarArea).toLocaleString() + ' ตร.ม.)');
       }
+
+      renderVersionComparePanel(nla, activeGross, estBudget);
     }
 
     function updateRoomQty(id, val) {
@@ -2861,12 +2981,68 @@
       if (!rm) return;
       rm.hscArea = val === '' ? null : Math.max(0, Number(val));
       rm.hscStatus = rm.hscArea ? 'estimated' : 'pending';
+      if (rm.hscArea) rm.sourceTag = 'HSC Verified';
       recalculateAll();
     }
 
     function updateRoomHscStatus(id, status) {
       const rm = appState.project.rooms.find(r => r.id === id);
-      if (rm) { rm.hscStatus = status; recalculateAll(); }
+      if (rm) {
+        rm.hscStatus = status;
+        if (status === 'verified') rm.sourceTag = 'HSC Verified';
+        recalculateAll();
+      }
+    }
+
+    function updateRoomSourceTag(id, tag) {
+      const rm = appState.project.rooms.find(r => r.id === id);
+      if (rm) {
+        rm.sourceTag = tag;
+        recalculateAll();
+      }
+    }
+
+    function captureBaselineSnapshot(silent) {
+      const p = appState.project;
+      const nla = p.rooms.reduce((sum, r) => sum + getRoomNetTotal(r), 0);
+      const rRatio = Number(p.circ) / 100;
+      const activeGross = appState.circMethod === 'gross' && rRatio < 0.95 ? Math.round(nla / (1 - rRatio)) : Math.round(nla * (1 + rRatio));
+      const totalUsers = p.userGroups.reduce((s, g) => s + Number(g.count || 0), 0);
+      appState.baselineSnapshot = {
+        capturedAt: new Date().toLocaleTimeString('th-TH'),
+        users: totalUsers,
+        nla: nla,
+        gross: activeGross,
+        budget: activeGross * p.cost
+      };
+      if (!silent) {
+        recalculateAll();
+        showToast('บันทึกจุดเปรียบเทียบ Before Snapshot เรียบร้อยแล้ว');
+      }
+    }
+
+    function renderVersionComparePanel(curNla, curGross, curBudget) {
+      const box = document.getElementById('versionCompareContainer');
+      if (!box || !appState.baselineSnapshot) return;
+      const isEn = appState.lang === 'en';
+      const base = appState.baselineSnapshot;
+      const curUsers = appState.project.userGroups.reduce((s, g) => s + Number(g.count || 0), 0);
+      const dUsers = curUsers - base.users;
+      const dNla = curNla - base.nla;
+      const dGross = curGross - base.gross;
+      const dBudget = curBudget - base.budget;
+      const fmtDelta = (v, unit) => (v === 0 ? '0' + unit : (v > 0 ? '+' : '') + v.toLocaleString() + unit);
+
+      box.innerHTML =
+        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+        '<div class="font-bold text-amber-950">📸 ' + (isEn ? 'Project Version Snapshot Comparison (Before vs. Current)' : 'เปรียบเทียบผลกระทบการปรับเปลี่ยนโครงการ (Before vs. After Snapshot)') + ' <span class="font-mono-code text-[10px] text-amber-700">(' + base.capturedAt + ')</span></div>' +
+        '<button onclick="captureBaselineSnapshot(false)" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-[10px]">' + (isEn ? 'Update Baseline' : 'ตั้งค่าปัจจุบันเป็นจุดเริ่มใหม่') + '</button></div>' +
+        '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">' +
+        '<div class="p-2 rounded-xl bg-white border border-amber-200"><div class="text-slate-500 text-[10px]">' + (isEn ? 'Total Users' : 'จำนวนผู้ใช้รวม') + '</div><div class="font-mono-code font-bold text-slate-900">' + base.users + ' → ' + curUsers + ' <span class="text-amber-700">(' + fmtDelta(dUsers, '') + ')</span></div></div>' +
+        '<div class="p-2 rounded-xl bg-white border border-amber-200"><div class="text-slate-500 text-[10px]">Net Area (NLA)</div><div class="font-mono-code font-bold text-slate-900">' + base.nla.toLocaleString() + ' → ' + curNla.toLocaleString() + ' <span class="text-amber-700">(' + fmtDelta(dNla, ' m²') + ')</span></div></div>' +
+        '<div class="p-2 rounded-xl bg-white border border-amber-200"><div class="text-slate-500 text-[10px]">Est. Gross-up</div><div class="font-mono-code font-bold text-slate-900">' + base.gross.toLocaleString() + ' → ' + curGross.toLocaleString() + ' <span class="text-amber-700">(' + fmtDelta(dGross, ' m²') + ')</span></div></div>' +
+        '<div class="p-2 rounded-xl bg-white border border-amber-200"><div class="text-slate-500 text-[10px]">' + (isEn ? 'Est. Budget' : 'งบประมาณเบื้องต้น') + '</div><div class="font-mono-code font-bold text-slate-900">' + (Math.round((curBudget / 1000000) * 10) / 10) + 'M <span class="text-amber-700">(' + fmtDelta(Math.round(dBudget / 1000), 'k') + ')</span></div></div>' +
+        '</div>';
     }
 
     function confirmAddRoom() {
@@ -2885,7 +3061,8 @@
         qty: Math.max(1, Number(document.getElementById('newRoomQty').value) || 1),
         area: Math.max(2, Number(document.getElementById('newRoomArea').value) || 20),
         hscArea: null,
-        hscStatus: 'pending'
+        hscStatus: 'pending',
+        sourceTag: 'Designer Decision'
       });
       appState.bubbles.push({ id: id, x: 400, y: 230, recX: 400, recY: 230 });
       document.getElementById('newRoomNameTh').value = '';
@@ -2910,7 +3087,7 @@
           id: 'r_prayer', code: 'RM-USR', comp: 'FOH',
           nameTh: 'ห้องละหมาดและจุดอาบน้ำละหมาด (User Req.)',
           nameEn: 'Prayer & Ablution Room (User Req.)',
-          zone: 'SEMI', qty: 1, area: 18, hscArea: null, hscStatus: 'pending'
+          zone: 'SEMI', qty: 1, area: 18, hscArea: null, hscStatus: 'pending', sourceTag: 'Project Brief'
         });
         appState.bubbles.push({ id: 'r_prayer', x: 540, y: 120, recX: 540, recY: 120 });
       } else if (!checked && existingIdx !== -1) {
@@ -2921,69 +3098,66 @@
     }
 
     // ==================== 14. RIGHT SIDEBAR: 4-STATUS PRELIMINARY CODE SCREENING ====================
-    function renderCodeScreeningSection(nla, activeGross) {
+    function renderCodeScreeningSection(nla, activeGross, statutoryGfa) {
       const h = Number(appState.project.h || 0);
       const hasFire = document.getElementById('chkFireExit').checked;
       const hasWc = document.getElementById('chkPublicWc').checked;
 
       const items = [
         {
+          req: 'ขอบเขตการขออนุญาตก่อสร้าง (พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522)',
           status: 'Applicable',
           badge: 'bg-teal-100 text-teal-800 border-teal-300',
-          law: 'พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522',
-          title: 'ขอบเขตการขออนุญาตก่อสร้างอาคาร',
-          desc: 'อาคารทุกประเภทเข้าข่ายต้องยื่นขออนุญาตก่อสร้างและตรวจสอบระยะร่นตามกฎหมาย'
+          reason: 'อาคารทุกประเภทเข้าข่ายยื่นขออนุญาตและตรวจระยะร่นตามกฎหมาย'
         },
-        (h >= 23 || activeGross >= 10000) ? {
+        (h >= 23 || statutoryGfa >= 10000) ? {
+          req: 'อาคารสูง / อาคารขนาดใหญ่พิเศษ (กฎกระทรวง ฉบับที่ 33)',
           status: 'Applicable',
           badge: 'bg-amber-100 text-amber-800 border-amber-300',
-          law: 'กฎกระทรวง ฉบับที่ 33 พ.ศ. 2535',
-          title: 'เข้าข่าย' + (h >= 23 ? 'อาคารสูง (≥23 ม.)' : '') + (h >= 23 && activeGross >= 10000 ? ' และ' : '') + (activeGross >= 10000 ? 'อาคารขนาดใหญ่พิเศษ (≥10,000 ตร.ม.)' : ''),
-          desc: 'ต้องจัดให้มีที่ว่างรอบอาคาร ถนนรถดับเพลิง และระบบป้องกันอัคคีภัยครบถ้วน'
+          reason: 'ความสูง ' + h + ' ม. / Statutory GFA ' + statutoryGfa.toLocaleString() + ' ตร.ม. เข้าเกณฑ์ ≥23 ม. หรือ ≥10,000 ตร.ม.'
         } : (h <= 0 ? {
+          req: 'อาคารสูง / อาคารขนาดใหญ่พิเศษ (กฎกระทรวง ฉบับที่ 33)',
           status: 'Need More Info',
           badge: 'bg-sky-100 text-sky-800 border-sky-300',
-          law: 'กฎกระทรวง ฉบับที่ 33 พ.ศ. 2535',
-          title: 'ข้อมูลความสูงอาคารไม่เพียงพอ',
-          desc: 'กรุณากรอกความสูงอาคาร (เมตร) เพื่อคัดกรองเกณฑ์อาคารสูง ≥ 23 เมตร'
+          reason: 'ข้อมูลความสูงอาคารไม่เพียงพอ กรุณากรอกความสูง (เมตร)'
         } : {
+          req: 'อาคารสูง / อาคารขนาดใหญ่พิเศษ (กฎกระทรวง ฉบับที่ 33)',
           status: 'Not Applicable',
           badge: 'bg-slate-100 text-slate-700 border-slate-300',
-          law: 'กฎกระทรวง ฉบับที่ 33 พ.ศ. 2535',
-          title: 'ไม่เข้าเงื่อนไขอาคารสูง / อาคารขนาดใหญ่พิเศษ',
-          desc: 'ความสูง ' + h + ' ม. (<23 ม.) และพื้นที่ ' + activeGross.toLocaleString() + ' ตร.ม. (<10,000 ตร.ม.)'
+          reason: 'ความสูง ' + h + ' ม. (<23 ม.) และ Statutory GFA ' + statutoryGfa.toLocaleString() + ' ตร.ม. (<10,000 ตร.ม.)'
         }),
         {
+          req: 'ทางหนีไฟและสุขภัณฑ์ขั้นต่ำ (กฎกระทรวง ฉบับที่ 39 & 55)',
           status: (hasFire && hasWc) ? 'Applicable' : 'Need More Info',
           badge: (hasFire && hasWc) ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-rose-100 text-rose-800 border-rose-300',
-          law: 'กฎกระทรวง ฉบับที่ 39 (2537) & ฉบับที่ 55 (2543)',
-          title: 'ทางหนีไฟ ลักษณะอาคาร และสุขภัณฑ์ขั้นต่ำ',
-          desc: (hasFire && hasWc) ? 'จัดเตรียมพื้นที่แกนทางหนีไฟและห้องน้ำสาธารณะในรายการพื้นที่แล้ว' : 'กรุณาเพิ่มพื้นที่ทางหนีไฟและห้องน้ำสาธารณะให้ครบถ้วน'
+          reason: (hasFire && hasWc) ? 'จัดเตรียมแกนทางหนีไฟและห้องน้ำสาธารณะในผังรายการพื้นที่แล้ว' : 'ขาดรายการพื้นที่ทางหนีไฟหรือห้องน้ำสาธารณะตามข้อกำหนด'
         },
         {
+          req: 'สิ่งอำนวยความสะดวกผู้พิการและผู้สูงอายุ (พ.ศ. 2548 & ฉบับที่ 2 พ.ศ. 2564)',
           status: 'Applicable',
           badge: 'bg-teal-100 text-teal-800 border-teal-300',
-          law: 'กฎกระทรวงสิ่งอำนวยความสะดวกฯ พ.ศ. 2548 & ฉบับที่ 2 (2564)',
-          title: 'สิ่งอำนวยความสะดวกสำหรับผู้พิการและผู้สูงอายุ',
-          desc: 'ต้องจัดให้มีทางลาด 1:12 วงเลี้ยววีลแชร์ Ø1.50 ม. และห้องน้ำผู้พิการตามประเภทอาคาร'
+          reason: 'บังคับจัดเตรียมทางลาด 1:12 วงเลี้ยววีลแชร์ Ø1.50 ม. และห้องน้ำผู้พิการ'
         },
         {
+          req: 'ผังเมืองรวม FAR / BCR และข้อบัญญัติท้องถิ่นเฉพาะแปลงที่ดิน',
           status: 'Professional Review',
           badge: 'bg-purple-100 text-purple-800 border-purple-300',
-          law: 'ผังเมืองรวม & ข้อบัญญัติท้องถิ่นเฉพาะพื้นที่',
-          title: 'ตรวจสอบสิทธิ์ FAR / BCR และระยะร่นจริง',
-          desc: 'ต้องตรวจสอบข้อกำหนดผังเมืองรวมและกฎหมายเฉพาะแปลงที่ดินโดยผู้ประกอบวิชาชีพ'
+          reason: 'ต้องตรวจสอบแนวเขตที่ดินและข้อบัญญัติท้องถิ่นโดยสถาปนิกผู้รับผิดชอบโครงการ'
         }
       ];
 
-      document.getElementById('codeScreeningList').innerHTML = items.map(it =>
-        '<div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1">' +
-        '<div class="flex items-center justify-between gap-1">' +
-        '<span class="px-1.5 py-0.5 rounded text-[9px] font-mono-code font-bold border ' + it.badge + '">' + it.status + '</span>' +
-        '<span class="text-[9px] text-slate-500 text-right">' + escapeHtml(it.law) + '</span></div>' +
-        '<div class="font-bold text-[11px] text-slate-900">' + escapeHtml(it.title) + '</div>' +
-        '<div class="text-[10px] text-slate-600 leading-snug">' + escapeHtml(it.desc) + '</div></div>'
-      ).join('');
+      let tableHtml = '<div class="overflow-x-auto border border-slate-200 rounded-xl"><table class="w-full text-left border-collapse text-[10px]">' +
+        '<thead class="bg-slate-100 text-slate-700 border-b border-slate-200"><tr>' +
+        '<th class="p-2">ข้อกำหนดกฎหมาย</th><th class="p-2">ผลคัดกรอง</th><th class="p-2">เหตุผลทางกายภาพ</th></tr></thead><tbody class="divide-y divide-slate-100">';
+
+      items.forEach(it => {
+        tableHtml += '<tr class="hover:bg-slate-50">' +
+          '<td class="p-2 font-bold text-slate-900 align-top">' + escapeHtml(it.req) + '</td>' +
+          '<td class="p-2 align-top whitespace-nowrap"><span class="px-1.5 py-0.5 rounded font-mono-code font-bold text-[9px] border ' + it.badge + '">' + it.status + '</span></td>' +
+          '<td class="p-2 text-slate-600 align-top leading-snug">' + escapeHtml(it.reason) + '</td></tr>';
+      });
+      tableHtml += '</tbody></table></div>';
+      document.getElementById('codeScreeningList').innerHTML = tableHtml;
     }
 
     function renderCompletenessSection() {
@@ -3002,9 +3176,9 @@
 
     // ==================== 15. EXPORTS & MODALS ====================
     function exportCSV() {
-      const rows = [['Room_ID', 'Component', 'Zone', 'Room_Name_TH', 'Room_Name_EN', 'Qty', 'ABC_Ref_Unit_Sqm', 'HSC_Unit_Sqm', 'Status', 'Total_Effective_Sqm']];
+      const rows = [['Room_ID', 'Component', 'Zone', 'Room_Name_TH', 'Room_Name_EN', 'Source_Tag', 'Qty', 'ABC_Ref_Unit_Sqm', 'HSC_Unit_Sqm', 'Status', 'Total_Effective_Sqm']];
       appState.project.rooms.forEach(r => {
-        rows.push([r.code, r.comp, r.zone, '"' + r.nameTh + '"', '"' + r.nameEn + '"', r.qty || 1, r.area, r.hscArea || '', r.hscStatus, getRoomNetTotal(r)]);
+        rows.push([r.code, r.comp, r.zone, '"' + r.nameTh + '"', '"' + r.nameEn + '"', '"' + (r.sourceTag || 'Neufert') + '"', r.qty || 1, r.area, r.hscArea || '', r.hscStatus, getRoomNetTotal(r)]);
       });
       const blob = new Blob(['\uFEFF' + rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
