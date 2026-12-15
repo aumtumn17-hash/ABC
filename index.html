@@ -7,46 +7,46 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --font-sans: 'IBM Plex Sans Thai', 'Noto Sans Thai', 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-display: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', 'Noto Sans Thai', sans-serif;
+      --font-sans: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
     }
-    body {
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
       font-family: var(--font-sans);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      letter-spacing: -0.01em;
       background-color: #f8fafc;
       color: #0f172a;
-    }
-    h1, h2, h3, h4, .font-heading {
-      font-family: var(--font-display);
-      letter-spacing: -0.015em;
+      -webkit-font-smoothing: antialiased;
     }
     .font-mono-code {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-    }
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-    input, select, textarea, button {
-      font-family: var(--font-sans);
     }
     .interactive-surface {
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    .header-toolbar-wrap {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 4px;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    .header-toolbar-wrap button,
+    .header-toolbar-wrap a {
+      padding: 4px 8px;
+      font-size: 11px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    @media (max-width: 767px) {
+      .header-toolbar-wrap {
+        flex-wrap: wrap;
+      }
     }
     @media print {
       .no-print { display: none !important; }
@@ -57,97 +57,86 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ==================== TOP STUDIO HEADER (SINGLE-ROW TOOLBAR) ==================== -->
+  <!-- ==================== TOP STUDIO HEADER ==================== -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
-    <div class="max-w-[1720px] mx-auto px-3 sm:px-4 py-2 flex flex-col xl:flex-row xl:items-center justify-between gap-2">
-      <!-- Brand Identity -->
-      <div class="flex items-center gap-2.5 shrink-0">
+    <div class="max-w-[1720px] mx-auto px-3 sm:px-4 py-2 flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+      <!-- Brand Identity & Full University Name -->
+      <div class="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
         <div class="w-9 h-9 rounded-xl bg-slate-900 text-teal-400 flex items-center justify-center font-mono-code font-bold text-xs shadow-xs shrink-0">
           ABC
         </div>
-        <div class="min-w-0">
-          <h1 class="font-bold text-sm sm:text-base text-slate-900 leading-tight truncate">
+        <div class="min-w-0 flex-1">
+          <h1 class="font-bold text-sm sm:text-base text-slate-900 leading-tight">
             ABC : Architect Behavior Craft
           </h1>
-          <p class="text-[10px] sm:text-[11px] text-slate-600 leading-snug truncate" data-i18n="subtitle">
-            ระบบวิเคราะห์พฤติกรรมผู้ใช้อาคารและการจัดทำรายการละเอียดโครงการทางสถาปัตยกรรม — อ.ณัชชา โลหะพิริยกุล และ อ.พรชัย โลหะพิริยกุล (มทร.สุวรรณภูมิ)
+          <p class="text-[10px] sm:text-[11px] text-slate-600 leading-snug" data-i18n="subtitle">
+            ระบบวิเคราะห์พฤติกรรมผู้ใช้อาคารและการจัดทำรายการรายละเอียดโครงการทางสถาปัตยกรรม — อาจารย์ณัชชา โลหะพิริยกุล และ อาจารย์พรชัย โลหะพิริยกุล
+          </p>
+          <p class="text-[10px] sm:text-[11px] font-semibold text-teal-800 leading-snug" data-i18n="universityLine">
+            (มหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ)
           </p>
         </div>
       </div>
 
-      <!-- Single-Row Action Toolbar (All 9 controls aligned cleanly on 1 line) -->
-      <div class="flex items-center gap-1 overflow-x-auto no-scrollbar shrink-0 no-print py-0.5">
+      <!-- Compact Single-Row Toolbar (No CSV, JSON, or Snapshot buttons) -->
+      <div class="header-toolbar-wrap no-print shrink-0">
         <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[11px] font-bold shrink-0">
-          <button id="btnLangTh" onclick="setLanguage('th')" class="px-2 py-1 rounded-md bg-slate-900 text-white transition">ไทย</button>
-          <button id="btnLangEn" onclick="setLanguage('en')" class="px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">EN</button>
+          <button id="btnLangTh" onclick="setLanguage('th')" class="px-2 py-0.5 rounded-md bg-slate-900 text-white transition">ไทย</button>
+          <button id="btnLangEn" onclick="setLanguage('en')" class="px-2 py-0.5 rounded-md text-slate-600 hover:text-slate-900 transition">EN</button>
         </div>
 
-        <button onclick="openVaultModal()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-xs flex items-center gap-1 whitespace-nowrap shrink-0 transition">
+        <button onclick="openVaultModal()" class="rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-xs flex items-center gap-1 shrink-0 transition">
           <span>💾</span>
-          <span data-i18n="saveProjectBtn">บันทึกโปรเจกต์</span>
-          <span id="vaultCountPill" class="px-1.5 py-0.2 rounded-full bg-emerald-800 text-[10px] font-mono-code">0</span>
-        </button>
-
-        <button onclick="captureBaselineSnapshot(false)" class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold shadow-xs flex items-center gap-1 whitespace-nowrap shrink-0 transition">
-          <span>📸</span>
-          <span data-i18n="snapshotBtn">จุดเปรียบเทียบ (Before/After)</span>
-        </button>
-
-        <button onclick="resetToBlankEvaluation()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-[11px] font-bold shadow-2xs flex items-center gap-1 whitespace-nowrap shrink-0 transition">
-          <span>🧹</span>
-          <span data-i18n="blankEvalBtn">โครงการว่าง (Not Evaluated)</span>
+          <span data-i18n="saveProjectBtn">บันทึก</span>
+          <span id="vaultCountPill" class="px-1.5 rounded-full bg-emerald-800 text-[10px] font-mono-code">0</span>
         </button>
 
         <a href="https://aumtumn17-hash.github.io/HSC/" target="_blank" rel="noopener noreferrer"
-           class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shadow-xs flex items-center gap-1 whitespace-nowrap shrink-0 transition">
+           class="rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-xs flex items-center gap-1 shrink-0 transition">
           <span>🔗</span>
           <span data-i18n="hscHeaderBtn">เปิด HSC</span>
         </a>
 
-        <button onclick="openModal('refModal')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-bold whitespace-nowrap shrink-0 transition">
+        <button onclick="openModal('refModal')" class="rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold shrink-0 transition">
           📚 <span data-i18n="refBtn">เอกสารอ้างอิง</span>
         </button>
 
-        <button onclick="exportCSV()" class="px-2 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-mono-code text-[11px] font-bold whitespace-nowrap shrink-0 transition">
-          📊 CSV
-        </button>
-
-        <button onclick="exportJSON()" class="px-2 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-mono-code text-[11px] font-bold whitespace-nowrap shrink-0 transition">
-          📦 JSON
-        </button>
-
-        <button onclick="window.print()" class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold shadow-xs whitespace-nowrap shrink-0 transition">
+        <button onclick="window.print()" class="rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-bold shadow-xs shrink-0 transition">
           🖨️ <span data-i18n="printBtn">พิมพ์รายงาน</span>
         </button>
       </div>
     </div>
 
-    <!-- ==================== SINGLE-ROW CASE STUDY PROJECT & WORKSPACE CONTROLS ==================== -->
+    <!-- ==================== CASE STUDY PROJECT SELECTOR BAR ==================== -->
     <div class="bg-slate-50 border-t border-slate-200/80 px-3 sm:px-4 py-1.5 no-print">
-      <div class="max-w-[1720px] mx-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <div class="max-w-[1720px] mx-auto flex flex-wrap md:flex-nowrap items-center gap-1.5">
         <span class="text-xs font-bold text-slate-800 whitespace-nowrap shrink-0" data-i18n="catalogLabel">โครงการกรณีศึกษา:</span>
 
-        <select id="categoryFilter" onchange="filterProjectList()" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-800 w-44 sm:w-56 shrink-0 focus:outline-none focus:border-teal-600">
+        <select id="categoryFilter" onchange="filterProjectList()" class="px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-[11px] font-semibold text-slate-800 w-36 sm:w-44 shrink-0 focus:outline-none focus:border-teal-600">
           <option value="ALL" data-i18n="catAll">ทุกหมวดอาคาร (60 โครงการ)</option>
-          <option value="0" data-i18n="cat0">0. โครงการว่าง (ทดสอบ Not Evaluated)</option>
+          <option value="0" data-i18n="cat0">0. โครงการว่าง (Not Evaluated)</option>
           <option value="1" data-i18n="cat1">1. อาคารพักอาศัย (10)</option>
-          <option value="2" data-i18n="cat2">2. อาคารสำนักงานและพาณิชยกรรม (10)</option>
-          <option value="3" data-i18n="cat3">3. อาคารการศึกษาและห้องปฏิบัติการ (10)</option>
-          <option value="4" data-i18n="cat4">4. อาคารสาธารณสุขและฟื้นฟู (10)</option>
+          <option value="2" data-i18n="cat2">2. อาคารการศึกษาและห้องสมุด (10)</option>
+          <option value="3" data-i18n="cat3">3. อาคารสำนักงานและพาณิชยกรรม (10)</option>
+          <option value="4" data-i18n="cat4">4. อาคารสาธารณสุขและผู้สูงอายุ (10)</option>
           <option value="5" data-i18n="cat5">5. อาคารวัฒนธรรมและสาธารณะ (10)</option>
-          <option value="6" data-i18n="cat6">6. อาคารบริการ การท่องเที่ยว และขนส่ง (10)</option>
+          <option value="6" data-i18n="cat6">6. อาคารบริการ การท่องเที่ยว และกีฬา (10)</option>
         </select>
 
-        <input id="projectSearchInput" type="text" oninput="filterProjectList()" placeholder="🔍 ค้นหาชื่อโครงการ..."
-               class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs text-slate-800 w-28 sm:w-36 shrink-0 focus:outline-none focus:border-teal-600" />
+        <input id="projectSearchInput" type="text" oninput="filterProjectList()" placeholder="🔍 ค้นหา..."
+               class="px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-[11px] text-slate-800 w-24 sm:w-28 shrink-0 focus:outline-none focus:border-teal-600" />
 
-        <select id="projectSelector" onchange="loadProjectById(this.value)" class="flex-1 min-w-[200px] px-2.5 py-1.5 rounded-xl border border-teal-600 bg-white text-xs font-bold text-slate-900 truncate focus:outline-none"></select>
+        <select id="projectSelector" onchange="loadProjectById(this.value)" class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-xl border border-teal-600 bg-white text-[11px] font-bold text-slate-900 truncate focus:outline-none"></select>
 
-        <span id="projectCountBadge" class="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 font-mono-code text-[11px] font-bold whitespace-nowrap shrink-0">
+        <span id="projectCountBadge" class="px-2 py-1.5 rounded-lg bg-slate-200 text-slate-700 font-mono-code text-[11px] font-bold whitespace-nowrap shrink-0">
           60 / 60
         </span>
 
-        <div class="flex items-center gap-1 shrink-0">
+        <div class="flex items-center gap-1 shrink-0 ml-auto">
+          <button onclick="resetToBlankEvaluation()" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-[11px] font-bold shadow-2xs flex items-center gap-1 whitespace-nowrap transition">
+            <span>✓</span>
+            <span data-i18n="blankEvalBtn">โครงการว่าง</span>
+          </button>
           <button id="btnToggleLeft" onclick="toggleSidebar('left')" class="px-2 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-bold whitespace-nowrap transition">
             ◀ พับซ้าย
           </button>
@@ -163,9 +152,9 @@
   </header>
 
   <!-- ==================== MAIN 3-COLUMN STUDIO WORKSPACE ==================== -->
-  <main class="max-w-[1720px] w-full mx-auto px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+  <main class="max-w-[1720px] w-full mx-auto px-3 sm:px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
 
-    <!-- ==================== LEFT SIDEBAR: STEP 0 & PEÑA 5-STEP ==================== -->
+    <!-- ==================== LEFT SIDEBAR: STEP 0 & FEASIBILITY ==================== -->
     <aside id="leftSidebar" class="lg:col-span-3 space-y-4">
       <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
@@ -228,7 +217,7 @@
               <span id="leftNlaVal" class="font-mono-code font-bold text-slate-900">0 ตร.ม.</span>
             </div>
             <div class="flex justify-between items-center">
-              <span class="text-slate-600">2) Building Support &amp; Circ.:</span>
+              <span class="text-slate-600" id="leftCircLabel">2) Building Support &amp; Circ. (สมมติฐาน 25% ปรับได้):</span>
               <span id="leftCircVal" class="font-mono-code font-bold text-amber-700">+0 ตร.ม.</span>
             </div>
             <div class="flex justify-between items-center bg-teal-50 px-2 py-1 rounded-lg border border-teal-200">
@@ -240,7 +229,7 @@
               <span id="leftStatGfaVal" class="font-mono-code font-bold text-sky-800">0 ตร.ม.</span>
             </div>
             <p class="text-[10px] text-slate-500 leading-snug" data-i18n="grossDisclaimer">
-              * Estimated Project Gross-up Area (Preliminary Gross Area Requirement) เป็นค่าประมาณการขั้น Programming แยกจาก Preliminary Statutory GFA ตามนิยามกฎหมายควบคุมอาคาร
+              * Estimated Project Gross-up Area (Preliminary Gross Area Requirement) เป็นค่าประมาณการขั้น Programming แยกจาก Preliminary Statutory GFA ตามนิยามกฎหมายควบคุมอาคาร (ยังไม่หักพื้นที่ยกเว้น/ช่องเปิด)
             </p>
           </div>
         </div>
@@ -251,6 +240,7 @@
             <li><strong>ห้องทำงานสำนักงาน (Office Workstation):</strong> 2.5–3.5 ตร.ม./คน</li>
             <li><strong>ห้องเรียนบรรยาย (Lecture Classroom):</strong> 1.8–2.5 ตร.ม./คน</li>
             <li><strong>สตูดิโอออกแบบ/ห้องปฏิบัติการ (Design Studio/Lab):</strong> 4.5–6.0 ตร.ม./คน</li>
+            <li><strong>พื้นที่พักอาศัยผู้สูงอายุ (Elderly Living):</strong> 12.0–18.0 ตร.ม./คน</li>
           </ul>
         </div>
 
@@ -260,7 +250,7 @@
       <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-2.5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <h2 class="font-bold text-xs text-slate-900" data-i18n="penaHeading">กรอบวิเคราะห์ 5 ประการ (Peña &amp; Parshall)</h2>
-          <span class="font-mono-code text-[10px] text-slate-400">2012</span>
+          <span class="font-mono-code text-[10px] text-slate-400">2001</span>
         </div>
         <div id="penaSummaryContainer" class="space-y-2 text-[11px]"></div>
       </section>
@@ -283,7 +273,7 @@
         </button>
         <button id="tab-bubble" onclick="switchStep('bubble')" class="step-tab px-2.5 py-2 rounded-xl text-left transition border border-transparent">
           <div class="font-mono-code text-[10px] font-bold opacity-75" data-i18n="step2Code">ขั้นที่ 2</div>
-          <div class="text-[11px] font-bold truncate" data-i18n="step2Tab">ความสัมพันธ์ &amp; ผัง</div>
+          <div class="text-[11px] font-bold truncate" data-i18n="step2Tab">ความสัมพันธ์ SLP</div>
         </button>
         <button id="tab-massing" onclick="switchStep('massing')" class="step-tab px-2.5 py-2 rounded-xl text-left transition border border-transparent">
           <div class="font-mono-code text-[10px] font-bold opacity-75" data-i18n="step3Code">ขั้นที่ 3</div>
@@ -633,9 +623,6 @@
             <p class="text-xs text-slate-500" data-i18n="hscSubheading">HSC : HumanSpace Craft — ศึกษาปัจจัยแนวคิดการสร้างพื้นที่ สังเคราะห์ปัจจัยมนุษย์ บริบทอาชีพ และกิจกรรม สู่ข้อกำหนดเชิงพื้นที่ทางสถาปัตยกรรม</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="captureBaselineSnapshot(false)" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs flex items-center gap-1">
-              <span>📸</span> <span data-i18n="snapshotBtn">จุดเปรียบเทียบ (Before/After)</span>
-            </button>
             <a href="https://aumtumn17-hash.github.io/HSC/" target="_blank" rel="noopener noreferrer"
                class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs flex items-center gap-1">
               <span>🔗</span> <span data-i18n="hscFullBtn">เปิด HSC (ศึกษาปัจจัยแนวคิดการสร้างพื้นที่)</span>
@@ -649,9 +636,6 @@
         <div id="traceabilitySummaryBar" class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px]"></div>
 
         <div id="hscMasterTablesContainer" class="space-y-4"></div>
-
-        <!-- Before / After Version Snapshot Comparison Panel -->
-        <div id="versionCompareContainer" class="p-4 rounded-2xl bg-amber-50/70 border border-amber-300 space-y-2 text-xs"></div>
 
         <div class="rounded-2xl bg-slate-900 text-white p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
@@ -673,7 +657,7 @@
             <div class="p-3 rounded-xl bg-slate-800 border border-slate-700">
               <div class="text-slate-400 text-[11px]">Tier 2: Building Support (<span id="sumCircPctDisplay">25</span>%)</div>
               <div id="sumSupportVal" class="font-mono-code text-xl font-bold text-amber-300 mt-0.5">+0 ตร.ม.</div>
-              <div class="text-[10px] text-slate-400 mt-1" data-i18n="tier2Sub">ทางเดิน โถงลิฟต์ บันไดหนีไฟ และผนัง</div>
+              <div class="text-[10px] text-slate-400 mt-1" data-i18n="tier2Sub">ทางเดิน โถงลิฟต์ บันไดหนีไฟ และผนัง (ค่าสมมติฐานปรับได้)</div>
             </div>
             <div class="p-3 rounded-xl bg-teal-600/20 border border-teal-500">
               <div class="text-teal-300 text-[11px] font-bold">Tier 3: Estimated Project Gross-up Area</div>
@@ -683,7 +667,7 @@
             <div class="p-3 rounded-xl bg-sky-600/20 border border-sky-400">
               <div class="text-sky-300 text-[11px] font-bold">Statutory Check: Preliminary Statutory GFA</div>
               <div id="sumStatGfaVal" class="font-mono-code text-xl font-bold text-sky-200 mt-0.5">0 ตร.ม.</div>
-              <div class="text-[10px] text-sky-200/80 mt-1" data-i18n="statGfaSub">หักพื้นที่ยกเว้น/ช่องเปิดตามนิยามกฎหมาย</div>
+              <div class="text-[10px] text-sky-200/80 mt-1" data-i18n="statGfaSub">ประมาณการเบื้องต้น (ยังไม่รวมข้อยกเว้นตามกฎหมาย)</div>
             </div>
           </div>
 
@@ -828,10 +812,10 @@
         <h3 class="font-bold text-base text-slate-900" id="refModalTitle">📚 เอกสารอ้างอิงและกรอบทฤษฎีทางสถาปัตยกรรมศาสตร์</h3>
         <button onclick="closeModal('refModal')" class="text-slate-500 hover:text-slate-900 font-bold text-sm">✕</button>
       </div>
-      <div class="space-y-3 text-xs text-slate-700 leading-relaxed" id="refModalBody">
+      <div class="space-y-3 text-xs text-slate-700 leading-relaxed">
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="font-bold text-slate-900">1. Programming Framework (Peña &amp; Parshall, 2012):</div>
-          <p>Peña, W. M., &amp; Parshall, S. A. (2012). <em>Problem Seeking: An Architectural Programming Primer</em> (5th ed.). John Wiley &amp; Sons.</p>
+          <div class="font-bold text-slate-900">1. Programming Framework (Peña &amp; Parshall, 2001):</div>
+          <p>Peña, W. M., &amp; Parshall, S. A. (2001). <em>Problem Seeking: An Architectural Programming Primer</em> (4th ed.). John Wiley &amp; Sons.</p>
         </div>
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
           <div class="font-bold text-slate-900">2. Organizational &amp; User Role Analysis (Cherry, 1999):</div>
@@ -851,7 +835,7 @@
         </div>
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
           <div class="font-bold text-slate-900">6. Thai Building Control Acts &amp; Ministerial Regulations:</div>
-          <p>พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522, กฎกระทรวง ฉบับที่ 33 (พ.ศ. 2535), ฉบับที่ 39 (พ.ศ. 2537), ฉบับที่ 55 (พ.ศ. 2543) และกฎกระทรวงกำหนดสิ่งอำนวยความสะดวกในอาคารสำหรับผู้พิการหรือทุพพลภาพ และคนชรา พ.ศ. 2548 และฉบับที่ 2 พ.ศ. 2564 (Ministerial Accessibility Regulations B.E. 2548 &amp; Amendment No. 2 B.E. 2564)</p>
+          <p>พ.ร.บ. ควบคุมอาคาร พ.ศ. 2522 (มาตรา 21), กฎกระทรวง ฉบับที่ 33 (พ.ศ. 2535), ฉบับที่ 39 (พ.ศ. 2537), ฉบับที่ 55 (พ.ศ. 2543) และกฎกระทรวงกำหนดสิ่งอำนวยความสะดวกในอาคารสำหรับผู้พิการหรือทุพพลภาพ และคนชรา พ.ศ. 2548 และฉบับที่ 2 พ.ศ. 2564 (Ministerial Accessibility Regulations B.E. 2548 &amp; Amendment No. 2 B.E. 2564)</p>
         </div>
       </div>
     </div>
@@ -998,10 +982,14 @@
       <div class="flex-1 overflow-y-auto space-y-2 pr-1" id="vaultListContainer"></div>
 
       <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-        <label class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold cursor-pointer" id="lblImportJson">
-          📂 นำเข้าไฟล์โปรเจกต์ (.json)
-          <input type="file" accept=".json" onchange="importJSONFile(event)" class="hidden" />
-        </label>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportCSV()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold">📊 Export CSV</button>
+          <button onclick="exportJSON()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold">📦 Export JSON</button>
+          <label class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold cursor-pointer" id="lblImportJson">
+            📂 นำเข้าไฟล์ (.json)
+            <input type="file" accept=".json" onchange="importJSONFile(event)" class="hidden" />
+          </label>
+        </div>
         <button onclick="closeModal('vaultModal')" class="px-4 py-1.5 rounded-xl bg-slate-900 text-white font-bold" id="btnVaultDone">เสร็จสิ้น</button>
       </div>
     </div>
@@ -1016,7 +1004,6 @@
     const ZONE_META = {
       PUB:  { code: 'PUB',  label: 'สาธารณะ',     labelEn: 'Public',      color: '#0d9488' },
       SEMI: { code: 'SEMI', label: 'กึ่งสาธารณะ', labelEn: 'Semi-Public', color: '#0284c7' },
-      COR:  { code: 'COR',  label: 'กึ่งสาธารณะ', labelEn: 'Semi-Public', color: '#0284c7' },
       PRV:  { code: 'PRV',  label: 'ส่วนตัว',     labelEn: 'Private',     color: '#ea580c' },
       SRV:  { code: 'SRV',  label: 'บริการ BOH',  labelEn: 'Service BOH', color: '#1d4ed8' },
       MEP:  { code: 'MEP',  label: 'งานระบบ MEP', labelEn: 'MEP Systems', color: '#475569' }
@@ -1048,12 +1035,12 @@
     const DOMAIN_PROFILES = {
       'P01': {
         execTitle: 'หัวหน้าครอบครัว / ผู้อำนวยการศูนย์ดูแลผู้สูงอายุ',
-        execTitleEn: 'Head of Household / Senior Care Center Director',
+        execTitleEn: 'Head of Household / Senior Care Director',
         org: [
-          { dept: 'ฝ่ายบริหารและวางแผนดูแล', deptEn: 'Care Management & Planning Div.', roles: 'ผู้อำนวยการศูนย์ดูแลและประสานงานแพทย์', rolesEn: 'Care Center Director & Medical Coordinator', total: 1, peak: 1 },
-          { dept: 'ฝ่ายเวชศาสตร์ฟื้นฟู', deptEn: 'Rehabilitation Medicine Div.', roles: 'พยาบาลวิชาชีพและนักกายภาพบำบัด', rolesEn: 'Registered Nurse & Physiotherapist', total: 2, peak: 2 },
-          { dept: 'ฝ่ายโภชนาการและดูแลประจำ', deptEn: 'Nutrition & Daily Care Div.', roles: 'ผู้ดูแลผู้สูงอายุและโภชนาการ (Caregiver)', rolesEn: 'Senior Caregivers & Nutritionist', total: 2, peak: 2 },
-          { dept: 'ฝ่ายบำรุงรักษาและความปลอดภัย', deptEn: 'Facility & Emergency Safety Div.', roles: 'ช่างอาคารและระบบแจ้งเหตุฉุกเฉิน', rolesEn: 'Building Technician & Nurse-Call Safety', total: 1, peak: 1 }
+          { dept: 'ฝ่ายบริหารและวางแผนดูแล', deptEn: 'Care Management Div.', roles: 'ผู้อำนวยการศูนย์ดูแลและประสานงานแพทย์', rolesEn: 'Care Director & Medical Coordinator', total: 1, peak: 1 },
+          { dept: 'ฝ่ายเวชศาสตร์ฟื้นฟู', deptEn: 'Rehabilitation Div.', roles: 'พยาบาลวิชาชีพและนักกายภาพบำบัด', rolesEn: 'Registered Nurse & Physiotherapist', total: 2, peak: 2 },
+          { dept: 'ฝ่ายโภชนาการและดูแลประจำ', deptEn: 'Nutrition & Care Div.', roles: 'ผู้ดูแลผู้สูงอายุและโภชนาการ (Caregiver)', rolesEn: 'Senior Caregivers & Nutritionist', total: 2, peak: 2 },
+          { dept: 'ฝ่ายบำรุงรักษาและความปลอดภัย', deptEn: 'Facility & Safety Div.', roles: 'ช่างอาคารและระบบแจ้งเหตุฉุกเฉิน', rolesEn: 'Building Tech & Nurse-Call Safety', total: 1, peak: 1 }
         ],
         users: [
           { name: 'ผู้สูงอายุพักอาศัยประจำ (82 ปี • วอล์กเกอร์)', nameEn: 'Permanent Senior Residents (Age 82 • Walker)', role: 'Primary', continuity: 'Permanent', count: 2, start: 6, end: 21, activity: 'พักผ่อน / ฟื้นฟูสมรรถภาพ', activityEn: 'Resting / Daily Rehabilitation', env8D: 'แสงธรรมชาติ 300 lux • พื้นเรียบไร้ธรณี', env8DEn: 'Daylight 300 lux • Threshold-free non-slip floor', zone: 'PRV' },
@@ -1074,15 +1061,15 @@
         execTitle: 'ผู้จัดการโครงการพักอาศัย (Residence Manager)',
         execTitleEn: 'Residence & Property Manager',
         org: [
-          { dept: 'ฝ่ายบริหารนิติบุคคล', deptEn: 'Juristic & Property Admin Div.', roles: 'ผู้จัดการอาคาร / เจ้าหน้าที่ธุรการและบัญชี', rolesEn: 'Building Manager / Admin & Accounting', total: 2, peak: 2 },
-          { dept: 'ฝ่ายต้อนรับและบริการลูกบ้าน', deptEn: 'Concierge & Resident Services Div.', roles: 'เจ้าหน้าที่คอนเซียร์จ / ผู้ดูแลส่วนกลาง', rolesEn: 'Concierge Desk / Common Area Attendants', total: 4, peak: 3 },
-          { dept: 'ฝ่ายรักษาความสะอาดและภูมิทัศน์', deptEn: 'Housekeeping & Landscape Div.', roles: 'แม่บ้านประจำชั้น / เจ้าหน้าที่ดูแลสวนและขยะ', rolesEn: 'Floor Housekeepers / Grounds & Waste Staff', total: 4, peak: 3 },
-          { dept: 'ฝ่ายวิศวกรรมและรปภ.', deptEn: 'Building Engineering & Security Div.', roles: 'ช่างประจำอาคาร / เจ้าหน้าที่รักษาความปลอดภัย 24 ชม.', rolesEn: 'Resident Technicians / 24h Security Guards', total: 4, peak: 2 }
+          { dept: 'ฝ่ายบริหารนิติบุคคล', deptEn: 'Juristic Admin Div.', roles: 'ผู้จัดการอาคาร / เจ้าหน้าที่ธุรการ', rolesEn: 'Building Manager / Admin Staff', total: 2, peak: 2 },
+          { dept: 'ฝ่ายต้อนรับและบริการลูกบ้าน', deptEn: 'Concierge Services Div.', roles: 'เจ้าหน้าที่คอนเซียร์จ / ผู้ดูแลส่วนกลาง', rolesEn: 'Concierge Desk / Common Attendants', total: 4, peak: 3 },
+          { dept: 'ฝ่ายรักษาความสะอาดและภูมิทัศน์', deptEn: 'Housekeeping Div.', roles: 'แม่บ้านประจำชั้น / เจ้าหน้าที่ดูแลสวน', rolesEn: 'Floor Housekeepers / Grounds Staff', total: 4, peak: 3 },
+          { dept: 'ฝ่ายวิศวกรรมและรปภ.', deptEn: 'Engineering & Security', roles: 'ช่างประจำอาคาร / รปภ. 24 ชม.', rolesEn: 'Resident Techs / 24h Security', total: 4, peak: 2 }
         ],
         users: [
           { name: 'ผู้พักอาศัยประจำ (Residents)', nameEn: 'Permanent Residents', role: 'Primary', continuity: 'Permanent', count: 65, start: 6, end: 23, activity: 'พักอาศัย / ทำงานที่บ้าน', activityEn: 'Living / Work-from-Home', env8D: 'กันเสียงระหว่างห้อง STC ≥50 • ระบายอากาศดี', env8DEn: 'Acoustic isolation STC ≥50 • Cross ventilation', zone: 'PRV' },
           { name: 'ผู้พักอาศัยระยะสั้น / แขกผู้มาเยือน', nameEn: 'Short-Term Guests & Visitors', role: 'Primary', continuity: 'Transient', count: 15, start: 9, end: 21, activity: 'เยี่ยมเยียน / ใช้ส่วนกลาง', activityEn: 'Visiting / Co-Living Amenities', env8D: 'จุดแลกบัตรคีย์การ์ดชัดเจน • โถงพักคอยโปร่ง', env8DEn: 'Keycard check-in • Airy reception lobby', zone: 'PUB' },
-          { name: 'พนักงานส่งพัสดุและช่างภายนอก', nameEn: 'Delivery Couriers & External Technicians', role: 'Secondary', continuity: 'Transient', count: 6, start: 10, end: 16, activity: 'ส่งพัสดุ / ตรวจเช็กระบบ', activityEn: 'Parcel Drop-off / Maintenance', env8D: 'จุดรับ-ส่งพัสดุด้านหน้า (Smart Locker)', env8DEn: 'Front Smart Locker drop-off zone', zone: 'PUB' }
+          { name: 'พนักงานส่งพัสดุและช่างภายนอก', nameEn: 'Delivery Couriers & External Techs', role: 'Secondary', continuity: 'Transient', count: 6, start: 10, end: 16, activity: 'ส่งพัสดุ / ตรวจเช็กระบบ', activityEn: 'Parcel Drop-off / Maintenance', env8D: 'จุดรับ-ส่งพัสดุด้านหน้า (Smart Locker)', env8DEn: 'Front Smart Locker drop-off zone', zone: 'PUB' }
         ],
         rooms: [
           { code: 'RM-01', comp: 'FOH',  nameTh: 'โถงต้อนรับหลักและจุดคัดกรองคีย์การ์ด', nameEn: 'Main Lobby & Keycard Access Control', zone: 'PUB', qty: 1, area: 55 },
@@ -1095,37 +1082,13 @@
         ]
       },
       '2': {
-        execTitle: 'ประธานเจ้าหน้าที่บริหาร / ผู้จัดการทั่วไป (CEO / GM)',
-        execTitleEn: 'Chief Executive Officer / General Manager',
-        org: [
-          { dept: 'ฝ่ายบริหารกลยุทธ์และการเงิน', deptEn: 'Executive Strategy & Finance Div.', roles: 'ผู้อำนวยการฝ่าย / เลขานุการผู้บริหาร / ฝ่ายบุคคล', rolesEn: 'Directors / Executive Secretary / HR', total: 5, peak: 4 },
-          { dept: 'ฝ่ายปฏิบัติการธุรกิจและลูกค้า', deptEn: 'Core Business & Client Teams Div.', roles: 'หัวหน้าทีมโปรเจกต์ / นักออกแบบและพัฒนาธุรกิจ', rolesEn: 'Project Leads / Designers & Business Dev.', total: 18, peak: 15 },
-          { dept: 'ฝ่ายต้อนรับและบริการส่วนหน้า', deptEn: 'Front Reception & Hospitality Div.', roles: 'พนักงานต้อนรับ / บาริสต้าคาเฟ่ / แม่บ้าน', rolesEn: 'Receptionists / Cafe Barista / Housekeeping', total: 6, peak: 5 },
-          { dept: 'ฝ่ายไอทีและวิศวกรรมอาคาร', deptEn: 'IT Network & Building MEP Div.', roles: 'วิศวกรเครือข่าย (Server) / ช่างระบบปรับอากาศ', rolesEn: 'Network Engineers (Server) / HVAC Techs', total: 4, peak: 3 }
-        ],
-        users: [
-          { name: 'พนักงานประจำและทีมบริหารโครงการ', nameEn: 'Full-Time Employees & Project Teams', role: 'Primary', continuity: 'Permanent', count: 120, start: 8, end: 18, activity: 'ทำงานประจำ / ประชุมทีม', activityEn: 'Daily Desk Work / Team Collaboration', env8D: 'โต๊ะทำงานตามหลักสรีรศาสตร์ • แสง 500 lux', env8DEn: 'Ergonomic workstations • Task lighting 500 lux', zone: 'PRV' },
-          { name: 'สมาชิก Co-Working รายวันและลูกค้า', nameEn: 'Co-Working Members & Visiting Clients', role: 'Primary', continuity: 'Transient', count: 45, start: 9, end: 19, activity: 'นั่งทำงาน / เจรจาธุรกิจ', activityEn: 'Hot-Desking / Client Negotiations', env8D: 'ปลั๊กไฟและ Wi-Fi ครอบคลุม • โซนโทรศัพท์เงียบ', env8DEn: 'High-speed Wi-Fi • Acoustic phone booths', zone: 'SEMI' },
-          { name: 'ผู้มาติดต่อคู่ค้าและพนักงานส่งเอกสาร', nameEn: 'External Vendors & Document Couriers', role: 'Secondary', continuity: 'Transient', count: 20, start: 10, end: 16, activity: 'ประชุมรับรอง / ส่งเอกสาร', activityEn: 'Reception Meetings / Parcel Dispatch', env8D: 'ห้องประชุมรับรองอยู่ติดโถงต้อนรับ (ไม่ต้องเข้าโซนใน)', env8DEn: 'Client meeting rooms adjacent to front lobby', zone: 'PUB' }
-        ],
-        rooms: [
-          { code: 'RM-01', comp: 'FOH',  nameTh: 'โถงต้อนรับส่วนหน้าและคาเฟ่บริการลูกค้า', nameEn: 'Front Reception Lobby & Client Cafe', zone: 'PUB', qty: 1, area: 70 },
-          { code: 'RM-02', comp: 'MGMT', nameTh: 'ห้องผู้บริหารและพื้นที่เลขานุการคัดกรอง', nameEn: 'Executive Suite & Secretary Buffer', zone: 'PRV', qty: 1, area: 56 },
-          { code: 'RM-03', comp: 'FOH',  nameTh: 'พื้นที่ทำงานเปิดโล่งและโต๊ะทำงานประจำ', nameEn: 'Open-Plan Workspace & Dedicated Desks', zone: 'PRV', qty: 1, area: 180 },
-          { code: 'RM-04', comp: 'FOH',  nameTh: 'ห้องประชุมรับรองลูกค้าและห้องระดมสมอง', nameEn: 'Client Meeting & Brainstorming Rooms', zone: 'SEMI', qty: 3, area: 34 },
-          { code: 'RM-05', comp: 'BOH',  nameTh: 'ห้องพักผ่อนพนักงาน (Pantry) และห้องเก็บเอกสาร', nameEn: 'Staff Pantry Lounge & Archive BOH', zone: 'SRV', qty: 1, area: 48 },
-          { code: 'RM-06', comp: 'MEP',  nameTh: 'ห้องเซิร์ฟเวอร์ (Server Room) และควบคุมเครือข่าย', nameEn: 'Data Server & Network Control Room', zone: 'MEP', qty: 1, area: 26 },
-          { code: 'RM-07', comp: 'MEP',  nameTh: 'แกนลิฟต์ บันไดหนีไฟ และห้องน้ำสำนักงาน', nameEn: 'Lift Core, Fire Stairs & Office WC', zone: 'PUB', qty: 1, area: 52 }
-        ]
-      },
-      '3': {
         execTitle: 'ผู้อำนวยการสถานศึกษา / คณบดี (Academic Director)',
         execTitleEn: 'Academic Director / Faculty Dean',
         org: [
-          { dept: 'ฝ่ายบริหารวิชาการและทะเบียน', deptEn: 'Academic Affairs & Registrar Div.', roles: 'รองผู้อำนวยการ / เจ้าหน้าที่ทะเบียนและแนะแนว', rolesEn: 'Vice Director / Registrar & Counseling Staff', total: 4, peak: 3 },
-          { dept: 'ฝ่ายคณาจารย์และนักวิจัย', deptEn: 'Faculty & Research Fellows Div.', roles: 'อาจารย์ผู้สอน / นักวิทยาศาสตร์ประจำห้องปฏิบัติการ', rolesEn: 'Lecturers / Lab Scientists & Instructors', total: 14, peak: 11 },
-          { dept: 'ฝ่ายโสตทัศนูปกรณ์และห้องสมุด', deptEn: 'Library & Maker-Lab Support Div.', roles: 'บรรณารักษ์ / เจ้าหน้าที่ดูแล Maker Space', rolesEn: 'Librarians / Maker Space Technicians', total: 4, peak: 3 },
-          { dept: 'ฝ่ายอาคารสถานที่และปลอดภัย', deptEn: 'Campus Facilities & Safety Div.', roles: 'ช่างโสตฯ / เจ้าหน้าที่รักษาความปลอดภัยสถานศึกษา', rolesEn: 'AV Technicians / Campus Security', total: 4, peak: 3 }
+          { dept: 'ฝ่ายบริหารวิชาการและทะเบียน', deptEn: 'Academic Affairs Div.', roles: 'รองผู้อำนวยการ / เจ้าหน้าที่ทะเบียน', rolesEn: 'Vice Director / Registrar Staff', total: 4, peak: 3 },
+          { dept: 'ฝ่ายคณาจารย์และนักวิจัย', deptEn: 'Faculty & Research Div.', roles: 'อาจารย์ผู้สอน / นักวิทยาศาสตร์ห้องแล็บ', rolesEn: 'Lecturers / Lab Scientists', total: 14, peak: 11 },
+          { dept: 'ฝ่ายโสตทัศนูปกรณ์และห้องสมุด', deptEn: 'Library & Maker-Lab Div.', roles: 'บรรณารักษ์ / เจ้าหน้าที่ดูแล Maker Space', rolesEn: 'Librarians / Maker Space Techs', total: 4, peak: 3 },
+          { dept: 'ฝ่ายอาคารสถานที่และปลอดภัย', deptEn: 'Campus Facilities Div.', roles: 'ช่างโสตฯ / เจ้าหน้าที่รักษาความปลอดภัย', rolesEn: 'AV Technicians / Campus Security', total: 4, peak: 3 }
         ],
         users: [
           { name: 'นักเรียน / นักศึกษาประจำหลักสูตร', nameEn: 'Enrolled Full-Time Students', role: 'Primary', continuity: 'Permanent', count: 140, start: 8, end: 17, activity: 'เรียนบรรยาย / ปฏิบัติการ', activityEn: 'Lectures / Studio & Lab Practice', env8D: 'แสงธรรมชาติ 400–500 lux • ระบายอากาศเพียงพอ', env8DEn: 'Daylight 400–500 lux • High indoor air quality', zone: 'SEMI' },
@@ -1142,14 +1105,38 @@
           { code: 'RM-07', comp: 'MEP',  nameTh: 'โถงบันไดหลัก ห้องน้ำนักเรียน และห้องระบบควบคุม', nameEn: 'Main Stair Core, Student WC & MEP', zone: 'PUB', qty: 1, area: 54 }
         ]
       },
+      '3': {
+        execTitle: 'ประธานเจ้าหน้าที่บริหาร / ผู้จัดการทั่วไป (CEO / GM)',
+        execTitleEn: 'Chief Executive Officer / General Manager',
+        org: [
+          { dept: 'ฝ่ายบริหารกลยุทธ์และการเงิน', deptEn: 'Executive Strategy Div.', roles: 'ผู้อำนวยการฝ่าย / เลขานุการผู้บริหาร / HR', rolesEn: 'Directors / Executive Secretary / HR', total: 5, peak: 4 },
+          { dept: 'ฝ่ายปฏิบัติการธุรกิจและลูกค้า', deptEn: 'Core Business Teams Div.', roles: 'หัวหน้าทีมโปรเจกต์ / นักออกแบบและพัฒนาธุรกิจ', rolesEn: 'Project Leads / Designers & Business Dev.', total: 18, peak: 15 },
+          { dept: 'ฝ่ายต้อนรับและบริการส่วนหน้า', deptEn: 'Front Reception Div.', roles: 'พนักงานต้อนรับ / บาริสต้าคาเฟ่ / แม่บ้าน', rolesEn: 'Receptionists / Cafe Barista / Housekeeping', total: 6, peak: 5 },
+          { dept: 'ฝ่ายไอทีและวิศวกรรมอาคาร', deptEn: 'IT Network & MEP Div.', roles: 'วิศวกรเครือข่าย (Server) / ช่างระบบปรับอากาศ', rolesEn: 'Network Engineers (Server) / HVAC Techs', total: 4, peak: 3 }
+        ],
+        users: [
+          { name: 'พนักงานประจำและทีมบริหารโครงการ', nameEn: 'Full-Time Employees & Project Teams', role: 'Primary', continuity: 'Permanent', count: 120, start: 8, end: 18, activity: 'ทำงานประจำ / ประชุมทีม', activityEn: 'Daily Desk Work / Team Collaboration', env8D: 'โต๊ะทำงานตามหลักสรีรศาสตร์ • แสง 500 lux', env8DEn: 'Ergonomic workstations • Task lighting 500 lux', zone: 'PRV' },
+          { name: 'สมาชิก Co-Working รายวันและลูกค้า', nameEn: 'Co-Working Members & Visiting Clients', role: 'Primary', continuity: 'Transient', count: 45, start: 9, end: 19, activity: 'นั่งทำงาน / เจรจาธุรกิจ', activityEn: 'Hot-Desking / Client Negotiations', env8D: 'ปลั๊กไฟและ Wi-Fi ครอบคลุม • โซนโทรศัพท์เงียบ', env8DEn: 'High-speed Wi-Fi • Acoustic phone booths', zone: 'SEMI' },
+          { name: 'ผู้มาติดต่อคู่ค้าและพนักงานส่งเอกสาร', nameEn: 'External Vendors & Document Couriers', role: 'Secondary', continuity: 'Transient', count: 20, start: 10, end: 16, activity: 'ประชุมรับรอง / ส่งเอกสาร', activityEn: 'Reception Meetings / Parcel Dispatch', env8D: 'ห้องประชุมรับรองอยู่ติดโถงต้อนรับ (ไม่ต้องเข้าโซนใน)', env8DEn: 'Client meeting rooms adjacent to front lobby', zone: 'PUB' }
+        ],
+        rooms: [
+          { code: 'RM-01', comp: 'FOH',  nameTh: 'โถงต้อนรับส่วนหน้าและคาเฟ่บริการลูกค้า', nameEn: 'Front Reception Lobby & Client Cafe', zone: 'PUB', qty: 1, area: 70 },
+          { code: 'RM-02', comp: 'MGMT', nameTh: 'ห้องผู้บริหารและพื้นที่เลขานุการคัดกรอง', nameEn: 'Executive Suite & Secretary Buffer', zone: 'PRV', qty: 1, area: 56 },
+          { code: 'RM-03', comp: 'FOH',  nameTh: 'พื้นที่ทำงานเปิดโล่งและโต๊ะทำงานประจำ', nameEn: 'Open-Plan Workspace & Dedicated Desks', zone: 'PRV', qty: 1, area: 180 },
+          { code: 'RM-04', comp: 'FOH',  nameTh: 'ห้องประชุมรับรองลูกค้าและห้องระดมสมอง', nameEn: 'Client Meeting & Brainstorming Rooms', zone: 'SEMI', qty: 3, area: 34 },
+          { code: 'RM-05', comp: 'BOH',  nameTh: 'ห้องพักผ่อนพนักงาน (Pantry) และห้องเก็บเอกสาร', nameEn: 'Staff Pantry Lounge & Archive BOH', zone: 'SRV', qty: 1, area: 48 },
+          { code: 'RM-06', comp: 'MEP',  nameTh: 'ห้องเซิร์ฟเวอร์ (Server Room) และควบคุมเครือข่าย', nameEn: 'Data Server & Network Control Room', zone: 'MEP', qty: 1, area: 26 },
+          { code: 'RM-07', comp: 'MEP',  nameTh: 'แกนลิฟต์ บันไดหนีไฟ และห้องน้ำสำนักงาน', nameEn: 'Lift Core, Fire Stairs & Office WC', zone: 'PUB', qty: 1, area: 52 }
+        ]
+      },
       '4': {
         execTitle: 'ผู้อำนวยการสถานพยาบาล / หัวหน้าแพทย์ (Medical Director)',
         execTitleEn: 'Medical Director / Chief Physician',
         org: [
-          { dept: 'ฝ่ายบริหารโรงพยาบาลและเวชระเบียน', deptEn: 'Hospital Admin & Medical Records Div.', roles: 'หัวหน้าพยาบาล / เจ้าหน้าที่เวชระเบียนและการเงิน', rolesEn: 'Head Nurse / Medical Records & Billing', total: 4, peak: 4 },
-          { dept: 'ฝ่ายแพทย์และสหวิชาชีพ', deptEn: 'Physicians & Allied Health Div.', roles: 'แพทย์เฉพาะทาง / พยาบาลวิชาชีพ / นักกายภาพบำบัด', rolesEn: 'Specialist Doctors / RNs / Physiotherapists', total: 14, peak: 11 },
-          { dept: 'ฝ่ายเภสัชกรรมและจ่ายกลาง', deptEn: 'Pharmacy & CSSD Sterilization Div.', roles: 'เภสัชกร / เจ้าหน้าที่ห้องปลอดเชื้อ (CSSD) / ซักรีด', rolesEn: 'Pharmacists / Sterile Supply (CSSD) Staff', total: 6, peak: 5 },
-          { dept: 'ฝ่ายวิศวกรรมชีวการแพทย์และระบบ', deptEn: 'Biomedical Engineering & Bio-Waste Div.', roles: 'ช่างเครื่องมือแพทย์ / เจ้าหน้าที่จัดการขยะติดเชื้อ', rolesEn: 'Biomedical Technicians / Bio-Waste Handlers', total: 4, peak: 3 }
+          { dept: 'ฝ่ายบริหารโรงพยาบาลและเวชระเบียน', deptEn: 'Hospital Admin Div.', roles: 'หัวหน้าพยาบาล / เจ้าหน้าที่เวชระเบียน', rolesEn: 'Head Nurse / Medical Records Staff', total: 4, peak: 4 },
+          { dept: 'ฝ่ายแพทย์และสหวิชาชีพ', deptEn: 'Physicians & Allied Health', roles: 'แพทย์เฉพาะทาง / พยาบาลวิชาชีพ / กายภาพ', rolesEn: 'Specialist Doctors / RNs / Physiotherapists', total: 14, peak: 11 },
+          { dept: 'ฝ่ายเภสัชกรรมและจ่ายกลาง', deptEn: 'Pharmacy & CSSD Div.', roles: 'เภสัชกร / เจ้าหน้าที่ห้องปลอดเชื้อ (CSSD)', rolesEn: 'Pharmacists / Sterile Supply Staff', total: 6, peak: 5 },
+          { dept: 'ฝ่ายวิศวกรรมชีวการแพทย์', deptEn: 'Biomedical Engineering', roles: 'ช่างเครื่องมือแพทย์ / จัดการขยะติดเชื้อ', rolesEn: 'Biomedical Techs / Bio-Waste Handlers', total: 4, peak: 3 }
         ],
         users: [
           { name: 'ผู้ป่วยนอกและผู้มารับบริการตรวจสุขภาพ', nameEn: 'Outpatients & Health Checkup Visitors', role: 'Primary', continuity: 'Transient', count: 55, start: 7, end: 17, activity: 'ลงทะเบียน / พบแพทย์ / รับยา', activityEn: 'Triage / Consultation / Pharmacy', env8D: 'แยกเส้นทางผู้ป่วยติดเชื้อ • ทางลาดวีลแชร์ 1:12', env8DEn: 'Isolated infectious path • 1:12 wheelchair ramps', zone: 'SEMI' },
@@ -1170,10 +1157,10 @@
         execTitle: 'ผู้อำนวยการศูนย์ศิลปวัฒนธรรมและหอศิลป์ (Cultural Director)',
         execTitleEn: 'Cultural & Art Center Director',
         org: [
-          { dept: 'ฝ่ายบริหารจัดการและประชาสัมพันธ์', deptEn: 'Center Management & PR Div.', roles: 'ผู้อำนวยการศูนย์ / เจ้าหน้าที่ประชาสัมพันธ์และบัตร', rolesEn: 'Center Director / Ticketing & PR Staff', total: 3, peak: 3 },
-          { dept: 'ฝ่ายภัณฑารักษ์และจัดการแสดง', deptEn: 'Curators & Exhibition Ops Div.', roles: 'ภัณฑารักษ์ / ผู้กำกับเวที / นักวิชาการวัฒนธรรม', rolesEn: 'Curators / Stage Directors / Cultural Scholars', total: 10, peak: 8 },
-          { dept: 'ฝ่ายบริการผู้เข้าชมและพิพิธภัณฑ์', deptEn: 'Visitor Hospitality & Docent Div.', roles: 'เจ้าหน้าที่นำชม / พนักงานคาเฟ่และร้านหนังสือศิลปะ', rolesEn: 'Docents / Museum Cafe & Art Shop Staff', total: 6, peak: 5 },
-          { dept: 'ฝ่ายโสตทัศนูปกรณ์และอนุรักษ์', deptEn: 'AV Production & Conservation Div.', roles: 'ช่างแสงเสียงเวที / เจ้าหน้าที่ควบคุมอุณหภูมิคลังศิลปะ', rolesEn: 'Stage Lighting/Sound & Climate Control Techs', total: 4, peak: 3 }
+          { dept: 'ฝ่ายบริหารจัดการและประชาสัมพันธ์', deptEn: 'Center Management Div.', roles: 'ผู้อำนวยการศูนย์ / เจ้าหน้าที่ประชาสัมพันธ์', rolesEn: 'Center Director / Ticketing & PR Staff', total: 3, peak: 3 },
+          { dept: 'ฝ่ายภัณฑารักษ์และจัดการแสดง', deptEn: 'Curators & Exhibition Div.', roles: 'ภัณฑารักษ์ / ผู้กำกับเวที / นักวิชาการ', rolesEn: 'Curators / Stage Directors / Scholars', total: 10, peak: 8 },
+          { dept: 'ฝ่ายบริการผู้เข้าชมและพิพิธภัณฑ์', deptEn: 'Visitor Hospitality Div.', roles: 'เจ้าหน้าที่นำชม / พนักงานคาเฟ่ศิลปะ', rolesEn: 'Docents / Museum Cafe Staff', total: 6, peak: 5 },
+          { dept: 'ฝ่ายโสตทัศนูปกรณ์และอนุรักษ์', deptEn: 'AV & Conservation Div.', roles: 'ช่างแสงเสียงเวที / ควบคุมคลังศิลปะ', rolesEn: 'Stage AV & Climate Control Techs', total: 4, peak: 3 }
         ],
         users: [
           { name: 'ศิลปิน นักวิจัย และผู้ปฏิบัติงานประจำ', nameEn: 'Resident Artists, Scholars & Curators', role: 'Primary', continuity: 'Permanent', count: 45, start: 8, end: 20, activity: 'สร้างสรรค์ผลงาน / วิจัย / ฝึกซ้อม', activityEn: 'Creation / Research / Rehearsal', env8D: 'กันเสียงสะท้อน STC ≥55 • ควบคุมความชื้น 50% RH', env8DEn: 'Acoustic isolation STC ≥55 • 50% RH climate control', zone: 'PRV' },
@@ -1191,13 +1178,13 @@
         ]
       },
       '6': {
-        execTitle: 'ผู้อำนวยการศูนย์บริการ การท่องเที่ยว และสถานีขนส่ง (Hospitality & Transit Director)',
-        execTitleEn: 'Hospitality, Tourism & Transit Complex Director',
+        execTitle: 'ผู้อำนวยการศูนย์บริการ การท่องเที่ยว และกีฬา (Hospitality & Sports Director)',
+        execTitleEn: 'Hospitality, Tourism & Sports Complex Director',
         org: [
-          { dept: 'ฝ่ายบริหารจัดการและต้อนรับ', deptEn: 'Hospitality Management & Front Desk Div.', roles: 'ผู้จัดการศูนย์ / เจ้าหน้าที่ต้อนรับและจองบริการ', rolesEn: 'Complex Manager / Front Desk & Booking Staff', total: 4, peak: 4 },
-          { dept: 'ฝ่ายผู้ฝึกสอน มัคคุเทศก์ และเดินรถ', deptEn: 'Guides, Coaches & Transit Ops Div.', roles: 'เจ้าหน้าที่นำเที่ยว / ผู้ฝึกสอนกีฬา / นายท่า', rolesEn: 'Tour Coordinators / Coaches / Station Controllers', total: 14, peak: 11 },
-          { dept: 'ฝ่ายโภชนาการและบริการผู้โดยสาร', deptEn: 'F&B and Passenger Services Div.', roles: 'เชฟและพนักงานห้องอาหาร / เจ้าหน้าที่ห้องล็อกเกอร์', rolesEn: 'F&B Staff / Locker & Luggage Attendants', total: 8, peak: 6 },
-          { dept: 'ฝ่ายวิศวกรรมอาคารและปลอดภัย', deptEn: 'Building Systems & Safety MEP Div.', roles: 'ช่างระบบปรับอากาศและบำบัดน้ำ / เจ้าหน้าที่ปลอดภัย', rolesEn: 'HVAC & Water Plant Techs / Safety Officers', total: 4, peak: 3 }
+          { dept: 'ฝ่ายบริหารจัดการและต้อนรับ', deptEn: 'Hospitality Management Div.', roles: 'ผู้จัดการศูนย์ / เจ้าหน้าที่ต้อนรับและจองบริการ', rolesEn: 'Complex Manager / Front Desk Staff', total: 4, peak: 4 },
+          { dept: 'ฝ่ายผู้ฝึกสอน มัคคุเทศก์ และเดินรถ', deptEn: 'Guides & Coaches Div.', roles: 'เจ้าหน้าที่นำเที่ยว / ผู้ฝึกสอนกีฬา / นายท่า', rolesEn: 'Tour Coordinators / Coaches / Controllers', total: 14, peak: 11 },
+          { dept: 'ฝ่ายโภชนาการและบริการผู้โดยสาร', deptEn: 'F&B and Guest Services', roles: 'เชฟและพนักงานห้องอาหาร / เจ้าหน้าที่ล็อกเกอร์', rolesEn: 'F&B Staff / Locker Attendants', total: 8, peak: 6 },
+          { dept: 'ฝ่ายวิศวกรรมอาคารและปลอดภัย', deptEn: 'Building Systems MEP Div.', roles: 'ช่างระบบปรับอากาศและบำบัดน้ำ / ปลอดภัย', rolesEn: 'HVAC & Water Techs / Safety Officers', total: 4, peak: 3 }
         ],
         users: [
           { name: 'นักกีฬา สมาชิกคลับ และเจ้าหน้าที่ปฏิบัติการ', nameEn: 'Club Members & Regular Operations Staff', role: 'Primary', continuity: 'Permanent', count: 85, start: 6, end: 21, activity: 'ปฏิบัติการ / ฝึกซ้อม / บริการท่องเที่ยว', activityEn: 'Operations / Training / Hospitality Service', env8D: 'แยกทางเดินเท้าเปียก-แห้ง • ระบายอากาศ 10–12 ACH', env8DEn: 'Wet/dry separation • 10–12 ACH airflow', zone: 'SEMI' },
@@ -1220,8 +1207,8 @@
     const BLANK_PROJECT = {
       id: 'P00',
       cat: '0',
-      catName: '0. โครงการว่าง (ยังไม่กรอกข้อมูล)',
-      catNameEn: '0. Blank Project (Uninitialized)',
+      catName: '0. โครงการว่าง (Not Evaluated)',
+      catNameEn: '0. Blank Project (Not Evaluated)',
       title: '00. โครงการใหม่ (ยังไม่ได้ระบุข้อมูล — Not Evaluated)',
       titleEn: '00. New Blank Project (Uninitialized — Not Evaluated)',
       execTitle: 'ผู้อำนวยการโครงการ (รอระบุตำแหน่ง)',
@@ -1250,76 +1237,76 @@
 
     const RAW_PROJECTS = [
       // Category 1: อาคารพักอาศัย (Residential) (10)
-      { id: 'P01', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential Buildings', title: '01. บ้านพักอาศัยแบบยืดหยุ่นและรองรับผู้สูงอายุ', titleEn: '01. Flexible Multi-Generational & Senior House', cap: 10, circ: 22, h: 7.5, floors: 2, site: 400, far: 2.0, bcr: 60, cost: 18500, ching: 'clustered', note: 'กฎกระทรวงสิ่งอำนวยความสะดวกฯ พ.ศ. 2548/2564: ห้องนอนผู้สูงอายุอยู่ชั้นล่าง วงเลี้ยววีลแชร์ Ø1.50 ม. ทางลาด 1:12 แยกครัวไทยป้องกันกลิ่นควัน', noteEn: 'Ministerial Accessibility Reg. 2005/2021: Ground-floor elderly suite, Ø1.50m wheelchair turning radius, 1:12 ramp, enclosed Thai kitchen.' },
-      { id: 'P02', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential Buildings', title: '02. คอนโดมิเนียมโลว์ไรส์เน้นพื้นที่ส่วนกลาง', titleEn: '02. Low-Rise Condominium with Co-Living Commons', cap: 240, circ: 28, h: 22.5, floors: 7, site: 2400, far: 4.5, bcr: 65, cost: 24000, ching: 'linear', note: 'ตรวจสอบระยะร่นอาคารชุดตามกฎกระทรวง ฉบับที่ 55 และระบบป้องกันอัคคีภัย ฉบับที่ 39', noteEn: 'Verify condominium setbacks per Ministerial Reg. No. 55 and fire safety per Reg. No. 39.' },
-      { id: 'P03', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential Buildings', title: '03. หอพักนักศึกษาและพื้นที่เรียนรู้ร่วม', titleEn: '03. Student Dormitory & Co-Learning Hub', cap: 180, circ: 26, h: 18.0, floors: 5, site: 1800, far: 3.5, bcr: 60, cost: 19500, ching: 'centralized', note: 'แยกโซนห้องพักส่วนตัวออกจากพื้นที่ Co-Learning 24 ชั่วโมงด้วยระบบควบคุมคีย์การ์ด', noteEn: 'Separate private residential wings from 24-hour Co-Learning commons via keycard thresholds.' },
-      { id: 'P04', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential Buildings', title: '04. บ้านแฝดประหยัดพลังงานและโฮมออฟฟิศ', titleEn: '04. Eco-Efficient Semi-Detached Home Office', cap: 16, circ: 20, h: 10.5, floors: 3, site: 480, far: 2.0, bcr: 65, cost: 19000, ching: 'clustered', note: 'แยกทางเข้าส่วนสำนักงานชั้นล่าง (Semi-Public) ออกจากพื้นที่พักอาศัยครอบครัวชั้นบน (Private)', noteEn: 'Separate ground-floor office entry (Semi-Public) from upper family living quarters (Private).' },
-      { id: 'P05', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential Buildings', title: '05. ศูนย์ดูแลและที่พักอาศัยผู้สูงอายุครบวงจร', titleEn: '05. Comprehensive Senior Care & Assisted Living', cap: 90, circ: 30, h: 12.0, floors: 3, site: 2200, far: 2.5, bcr: 55, cost: 26000, ching: 'radial', note: 'ออกแบบเส้นทางสัญจรไร้สิ่งกีดขวางทั้งโครงการ เชื่อมสถานีพยาบาลเข้ากับกลุ่มห้องพักอย่างทั่วถึง', noteEn: 'Universal barrier-free circulation linking central nurse stations directly to residential clusters.' },
-      { id: 'P06', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential Buildings', title: '06. โครงการที่อยู่อัยรวมเชิงนิเวศ (Co-Housing)', titleEn: '06. Ecological Co-Housing Community', cap: 65, circ: 24, h: 9.0, floors: 2, site: 2000, far: 2.0, bcr: 50, cost: 20000, ching: 'clustered', note: 'เน้นพื้นที่ครัวกลาง สวนเกษตรชุมชน และลานกิจกรรมร่วมเป็นศูนย์กลางเชื่อมกลุ่มบ้าน', noteEn: 'Center communal kitchen, urban farm, and courtyard plaza as the social core of housing clusters.' },
-      { id: 'P07', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential Buildings', title: '07. บูทีครีสอร์ตและวิลล่าเชิงอนุรักษ์', titleEn: '07. Eco-Boutique Resort & Villas', cap: 75, circ: 25, h: 8.0, floors: 2, site: 3500, far: 1.5, bcr: 40, cost: 28000, ching: 'clustered', note: 'แยกเส้นทางบริการแม่บ้านและซักรีด (BOH) ออกจากมุมมองและทางเดินพักผ่อนของแขก', noteEn: 'Isolate housekeeping and laundry BOH routes from guest sightlines and leisure pathways.' },
-      { id: 'P08', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential Buildings', title: '08. อาคารชุดพักอาศัยสำหรับคนทำงานในเมือง', titleEn: '08. Urban Micro-Living Apartment', cap: 150, circ: 26, h: 21.0, floors: 6, site: 1500, far: 4.0, bcr: 65, cost: 23000, ching: 'linear', note: 'จัดวางห้องพักแบบโมดูลาร์พร้อมพื้นที่ซักอบรีดส่วนกลางและล็อกเกอร์รับพัสดุอัจฉริยะ', noteEn: 'Modular residential units paired with shared laundromat lounge and smart parcel lockers.' },
-      { id: 'P09', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential Buildings', title: '09. บ้านพักรับรองและศูนย์ฟื้นฟูสุขภาพเชิงธรรมชาติ', titleEn: '09. Nature-Based Wellness Retreat & Lodge', cap: 45, circ: 24, h: 7.5, floors: 2, site: 2500, far: 1.5, bcr: 45, cost: 25000, ching: 'radial', note: 'ควบคุมระดับเสียงรบกวนในโซนพักฟื้นและจัดวางพื้นที่ธาราบำบัดเชื่อมต่อธรรมชาติ', noteEn: 'Acoustic buffering for recovery suites with hydrotherapy pavilions opening to nature.' },
-      { id: 'P10', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential Buildings', title: '10. อพาร์ตเมนต์สมัยใหม่พร้อมพื้นที่ส่วนกลาง', titleEn: '10. Modern Serviced Apartment & Commons', cap: 120, circ: 25, h: 16.0, floors: 5, site: 1300, far: 3.5, bcr: 65, cost: 18000, ching: 'grid', note: 'จัดวางบันไดหนีไฟ 2 ทางตามกฎกระทรวง ฉบับที่ 39 และแยกมิเตอร์งานระบบให้ซ่อมบำรุงง่าย', noteEn: 'Dual fire-escape stairs per Reg. No. 39 with accessible MEP utility risers.' },
+      { id: 'P01', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential', title: '01. บ้านพักอาศัยแบบยืดหยุ่นและรองรับผู้สูงอายุ', titleEn: '01. Flexible Multi-Generational & Senior House', cap: 10, circ: 22, h: 7.5, floors: 2, site: 400, far: 2.0, bcr: 60, cost: 18500, ching: 'clustered', note: 'กฎกระทรวงสิ่งอำนวยความสะดวกฯ พ.ศ. 2548/2564: ห้องนอนผู้สูงอายุอยู่ชั้นล่าง วงเลี้ยววีลแชร์ Ø1.50 ม. ทางลาด 1:12 แยกครัวไทยป้องกันกลิ่นควัน', noteEn: 'Ministerial Accessibility Reg. B.E. 2548/2564: Ground-floor elderly suite, Ø1.50m wheelchair turning radius, 1:12 ramp, enclosed Thai kitchen.' },
+      { id: 'P02', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential', title: '02. คอนโดมิเนียมโลว์ไรส์เน้นพื้นที่ส่วนกลาง', titleEn: '02. Low-Rise Condominium with Co-Living Commons', cap: 240, circ: 28, h: 22.5, floors: 7, site: 2400, far: 4.5, bcr: 65, cost: 24000, ching: 'linear', note: 'ตรวจสอบระยะร่นอาคารชุดตามกฎกระทรวง ฉบับที่ 55 และระบบป้องกันอัคคีภัย ฉบับที่ 39', noteEn: 'Verify condominium setbacks per Ministerial Reg. No. 55 and fire safety per Reg. No. 39.' },
+      { id: 'P03', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential', title: '03. หอพักนักศึกษาและพื้นที่เรียนรู้ร่วม', titleEn: '03. Student Dormitory & Co-Learning Hub', cap: 180, circ: 26, h: 18.0, floors: 5, site: 1800, far: 3.5, bcr: 60, cost: 19500, ching: 'centralized', note: 'แยกโซนห้องพักส่วนตัวออกจากพื้นที่ Co-Learning 24 ชั่วโมงด้วยระบบควบคุมคีย์การ์ด', noteEn: 'Separate private residential wings from 24-hour Co-Learning commons via keycard thresholds.' },
+      { id: 'P04', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential', title: '04. บ้านแฝดประหยัดพลังงานและโฮมออฟฟิศ', titleEn: '04. Eco-Efficient Semi-Detached Home Office', cap: 16, circ: 20, h: 10.5, floors: 3, site: 480, far: 2.0, bcr: 65, cost: 19000, ching: 'clustered', note: 'แยกทางเข้าส่วนสำนักงานชั้นล่าง (Semi-Public) ออกจากพื้นที่พักอาศัยครอบครัวชั้นบน (Private)', noteEn: 'Separate ground-floor office entry (Semi-Public) from upper family living quarters (Private).' },
+      { id: 'P05', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential', title: '05. โครงการที่อยู่อัยรวมเชิงนิเวศ (Co-Housing)', titleEn: '05. Ecological Co-Housing Community', cap: 65, circ: 24, h: 9.0, floors: 2, site: 2000, far: 2.0, bcr: 50, cost: 20000, ching: 'clustered', note: 'เน้นพื้นที่ครัวกลาง สวนเกษตรชุมชน และลานกิจกรรมร่วมเป็นศูนย์กลางเชื่อมกลุ่มบ้าน', noteEn: 'Center communal kitchen, urban farm, and courtyard plaza as the social core of housing clusters.' },
+      { id: 'P06', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential', title: '06. บูทีครีสอร์ตและวิลล่าเชิงอนุรักษ์', titleEn: '06. Eco-Boutique Resort & Villas', cap: 75, circ: 25, h: 8.0, floors: 2, site: 3500, far: 1.5, bcr: 40, cost: 28000, ching: 'clustered', note: 'แยกเส้นทางบริการแม่บ้านและซักรีด (BOH) ออกจากมุมมองและทางเดินพักผ่อนของแขก', noteEn: 'Isolate housekeeping and laundry BOH routes from guest sightlines and leisure pathways.' },
+      { id: 'P07', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential', title: '07. อาคารชุดพักอาศัยสำหรับคนทำงานในเมือง', titleEn: '07. Urban Micro-Living Apartment', cap: 150, circ: 26, h: 21.0, floors: 6, site: 1500, far: 4.0, bcr: 65, cost: 23000, ching: 'linear', note: 'จัดวางห้องพักแบบโมดูลาร์พร้อมพื้นที่ซักอบรีดส่วนกลางและล็อกเกอร์รับพัสดุอัจฉริยะ', noteEn: 'Modular residential units paired with shared laundromat lounge and smart parcel lockers.' },
+      { id: 'P08', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential', title: '08. บ้านพักรับรองและศูนย์ฟื้นฟูสุขภาพเชิงธรรมชาติ', titleEn: '08. Nature-Based Wellness Retreat & Lodge', cap: 45, circ: 24, h: 7.5, floors: 2, site: 2500, far: 1.5, bcr: 45, cost: 25000, ching: 'radial', note: 'ควบคุมระดับเสียงรบกวนในโซนพักฟื้นและจัดวางพื้นที่ธาราบำบัดเชื่อมต่อธรรมชาติ', noteEn: 'Acoustic buffering for recovery suites with hydrotherapy pavilions opening to nature.' },
+      { id: 'P09', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential', title: '09. อพาร์ตเมนต์สมัยใหม่พร้อมพื้นที่ส่วนกลาง', titleEn: '09. Modern Serviced Apartment & Commons', cap: 120, circ: 25, h: 16.0, floors: 5, site: 1300, far: 3.5, bcr: 65, cost: 18000, ching: 'grid', note: 'จัดวางบันไดหนีไฟ 2 ทางตามกฎกระทรวง ฉบับที่ 39 และแยกมิเตอร์งานระบบให้ซ่อมบำรุงง่าย', noteEn: 'Dual fire-escape stairs per Reg. No. 39 with accessible MEP utility risers.' },
+      { id: 'P10', cat: '1', catName: '1. อาคารพักอาศัย', catNameEn: '1. Residential', title: '10. บ้านพักอาศัยริมน้ำและเรือนรับรองอเนกประสงค์', titleEn: '10. Waterfront Family Residence & Pavilion', cap: 14, circ: 20, h: 8.5, floors: 2, site: 650, far: 1.5, bcr: 50, cost: 21000, ching: 'clustered', note: 'ยกระดับพื้นชั้นล่างพ้นระดับน้ำท่วมสูงสุดและเปิดมุมมองรับลมธรรมชาติริมน้ำ', noteEn: 'Elevate main living deck above flood level and capture prevailing waterfront breezes.' },
 
-      // Category 2: อาคารสำนักงานและพาณิชยกรรม (Office & Commercial) (10)
-      { id: 'P11', cat: '2', catName: '2. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '2. Office & Commercial Buildings', title: '11. อาคารสำนักงานสร้างสรรค์และพื้นที่ทำงานร่วม (Co-Working)', titleEn: '11. Creative Office & Co-Working Hub', cap: 180, circ: 26, h: 16.0, floors: 4, site: 1800, far: 3.5, bcr: 65, cost: 24000, ching: 'centralized', note: 'แยกโซนสมาชิกประจำ (Dedicated Desk) ออกจากผู้ใช้งานรายวันและคาเฟ่ส่วนหน้า', noteEn: 'Separate dedicated resident desks from drop-in hot-desking and public front cafe.' },
-      { id: 'P12', cat: '2', catName: '2. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '2. Office & Commercial Buildings', title: '12. ศูนย์การค้าชุมชนและตลาดสีเขียว (Community Mall)', titleEn: '12. Community Mall & Green Market', cap: 350, circ: 32, h: 12.0, floors: 2, site: 4200, far: 2.5, bcr: 60, cost: 23000, ching: 'clustered', note: 'จัดวางลานจอดรถ จุดส่งสินค้าด้านหลัง และห้องพักขยะแยกส่วนออกจากโซนร้านอาหาร', noteEn: 'Isolate rear service loading docks and waste rooms from F&B dining courtyards.' },
-      { id: 'P13', cat: '2', catName: '2. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '2. Office & Commercial Buildings', title: '13. สำนักงานใหญ่บริษัทเทคโนโลยีและวิจัย', titleEn: '13. Tech & R&D Corporate Headquarters', cap: 300, circ: 28, h: 24.5, floors: 6, site: 2800, far: 4.5, bcr: 65, cost: 29500, ching: 'grid', note: 'ความสูงอาคาร 24.5 ม. เข้าข่ายอาคารสูงตามกฎกระทรวง ฉบับที่ 33 ต้องมีระบบป้องกันอัคคีภัยครบถ้วน', noteEn: '24.5m height triggers High-Rise Building rules (Reg. No. 33) requiring full fire safety systems.' },
-      { id: 'P14', cat: '2', catName: '2. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '2. Office & Commercial Buildings', title: '14. อาคารพาณิชย์สมัยใหม่และโชว์รูมผลิตภัณฑ์', titleEn: '14. Modern Commercial Showroom & Retail Hub', cap: 160, circ: 26, h: 14.0, floors: 3, site: 1600, far: 3.0, bcr: 65, cost: 23000, ching: 'linear', note: 'จัดวางโถงจัดแสดงสินค้าส่วนหน้าเชื่อมต่อสำนักงานขายและคลังสินค้าด้านหลัง', noteEn: 'Connect front product showroom with sales offices and rear inventory storage.' },
-      { id: 'P15', cat: '2', catName: '2. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '2. Office & Commercial Buildings', title: '15. คาเฟ่แกลเลอรีและพื้นที่จัดแสดงงานออกแบบ', titleEn: '15. Design Gallery Cafe & Showroom', cap: 80, circ: 25, h: 8.5, floors: 2, site: 900, far: 2.0, bcr: 60, cost: 22500, ching: 'linear', note: 'ควบคุมแสงธรรมชาติในส่วนแกลเลอรีและแยกกลิ่น/เสียงจากเคาน์เตอร์ชงกาแฟและครัว', noteEn: 'Controlled gallery daylighting with acoustic/odor separation from espresso bar & kitchen.' },
-      { id: 'P16', cat: '2', catName: '2. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '2. Office & Commercial Buildings', title: '16. ศูนย์บ่มเพาะธุรกิจสตาร์ทอัพ (Startup Incubator)', titleEn: '16. Startup Incubator & Pitching Hub', cap: 140, circ: 26, h: 14.0, floors: 3, site: 1500, far: 3.0, bcr: 65, cost: 24000, ching: 'centralized', note: 'จัดวางเวที Pitching กลางอาคารเชื่อมกับห้องประชุมย่อยและพื้นที่ให้คำปรึกษาทางธุรกิจ', noteEn: 'Central pitching amphitheater surrounded by mentorship pods and breakout rooms.' },
-      { id: 'P17', cat: '2', catName: '2. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '2. Office & Commercial Buildings', title: '17. อาคารสำนักงานสีเขียวมาตรฐานประหยัดพลังงาน', titleEn: '17. Green Energy-Efficient Office Building', cap: 220, circ: 26, h: 20.0, floors: 5, site: 2200, far: 4.0, bcr: 60, cost: 27500, ching: 'grid', note: 'วางแกนลิฟต์ บันไดหนีไฟ และห้องน้ำไว้ด้านทิศตะวันตกเพื่อเป็นแนวกันความร้อนเข้าสู่พื้นที่ทำงาน', noteEn: 'Place service cores and restrooms on the west facade as a thermal buffer for workspaces.' },
-      { id: 'P18', cat: '2', catName: '2. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '2. Office & Commercial Buildings', title: '18. โชว์รูมยานยนต์ไฟฟ้าและศูนย์บริการครบวงจร', titleEn: '18. EV Showroom & Service Center', cap: 110, circ: 28, h: 11.0, floors: 2, site: 3000, far: 2.0, bcr: 55, cost: 23500, ching: 'linear', note: 'แยกส่วนจัดแสดงและห้องรับรองลูกค้าออกจากช่องซ่อมบำรุงและคลังอะไหล่ด้านหลังด้วยผนังกันเสียง', noteEn: 'Acoustic glazing separating front EV showroom lounge from rear maintenance service bays.' },
-      { id: 'P19', cat: '2', catName: '2. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '2. Office & Commercial Buildings', title: '19. ตลาดสดสมัยใหม่และศูนย์อาหารชุมชน', titleEn: '19. Modern Fresh Market & Community Food Hall', cap: 300, circ: 34, h: 9.5, floors: 1, site: 3600, far: 1.5, bcr: 60, cost: 18500, ching: 'grid', note: 'แยกโซนเปียก โซนแห้ง และศูนย์อาหาร พร้อมระบบระบายอากาศ บ่อดักไขมัน และลานขนถ่ายสินค้า', noteEn: 'Zone wet market, dry goods, and food hall with grease traps, exhaust, and rear loading.' },
-      { id: 'P20', cat: '2', catName: '2. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '2. Office & Commercial Buildings', title: '20. ศูนย์กระจายสินค้าและสำนักงานอีคอมเมิร์ซ', titleEn: '20. E-Commerce Fulfillment & Office Hub', cap: 130, circ: 25, h: 13.0, floors: 2, site: 3400, far: 2.5, bcr: 65, cost: 20000, ching: 'linear', note: 'เชื่อมต่อสำนักงานบริหารสต็อกเข้ากับโถงคัดแยกพัสดุและจุดจอดรถขนส่งอย่างมีประสิทธิภาพ', noteEn: 'Direct visual and operational link between inventory offices, sorting hall, and dispatch bays.' },
+      // Category 2: อาคารการศึกษาและห้องสมุด (Education & Library) (10)
+      { id: 'P11', cat: '2', catName: '2. อาคารการศึกษาและห้องสมุด', catNameEn: '2. Education & Library', title: '11. ศูนย์การเรียนรู้เยาวชนและนวัตกรรมสร้างสรรค์ (Next-Gen Learning Hub)', titleEn: '11. Next-Gen Youth Learning & Innovation Hub', cap: 160, circ: 28, h: 14.0, floors: 3, site: 2000, far: 3.0, bcr: 60, cost: 24500, ching: 'centralized', note: 'ใช้โถงอเนกประสงค์เป็นแกนกลางเชื่อม Maker Space สตูดิโอดิจิทัล และพื้นที่จัดแสดงผลงาน', noteEn: 'Central multi-purpose atrium linking Maker Space, digital studios, and exhibition gallery.' },
+      { id: 'P12', cat: '2', catName: '2. อาคารการศึกษาและห้องสมุด', catNameEn: '2. Education & Library', title: '12. โรงเรียนประถมศึกษาแบบบูรณาการและพื้นที่เล่นอิสระ', titleEn: '12. Integrated Primary School & Free-Play Campus', cap: 320, circ: 30, h: 12.0, floors: 3, site: 4500, far: 2.5, bcr: 55, cost: 21000, ching: 'clustered', note: 'กำหนดจุดคัดกรองผู้ปกครองที่โถงหน้าอาคารอย่างเข้มงวดเพื่อความปลอดภัยของนักเรียน', noteEn: 'Strict parent screening threshold at main entrance lobby for child safety.' },
+      { id: 'P13', cat: '2', catName: '2. อาคารการศึกษาและห้องสมุด', catNameEn: '2. Education & Library', title: '13. คณะสถาปัตยกรรมศาสตร์และสตูดิโอออกแบบ', titleEn: '13. Faculty of Architecture & Design Studios', cap: 280, circ: 30, h: 18.0, floors: 4, site: 3200, far: 3.5, bcr: 60, cost: 25000, ching: 'centralized', note: 'แยกช็อปงานไม้/เลเซอร์คัตที่มีเสียงและฝุ่นออกจากสตูดิโอออกแบบและห้องตรวจแบบ (Critique Space)', noteEn: 'Isolate noisy/dusty fabrication workshops from design studios and critique spaces.' },
+      { id: 'P14', cat: '2', catName: '2. อาคารการศึกษาและห้องสมุด', catNameEn: '2. Education & Library', title: '14. ห้องสมุดดิจิทัลและศูนย์ทรัพยากรการเรียนรู้', titleEn: '14. Digital Library & Learning Commons', cap: 200, circ: 26, h: 14.0, floors: 3, site: 2200, far: 3.0, bcr: 60, cost: 26000, ching: 'centralized', note: 'แบ่งโซนความดังเสียงชัดเจน: โซนแลกเปลี่ยนเรียนรู้ (Active) แยกจากโซนอ่านหนังสือเงียบ (Silent)', noteEn: 'Clear acoustic zoning separating active collaboration commons from silent reading halls.' },
+      { id: 'P15', cat: '2', catName: '2. อาคารการศึกษาและห้องสมุด', catNameEn: '2. Education & Library', title: '15. ศูนย์พัฒนาเด็กเล็กปฐมวัยและธรรมชาติศึกษา', titleEn: '15. Early Childhood & Nature Kindergarten', cap: 85, circ: 28, h: 4.5, floors: 1, site: 1800, far: 1.5, bcr: 50, cost: 22000, ching: 'radial', note: 'สุขภัณฑ์และเฟอร์นิเจอร์ขนาดเด็กเล็ก ครัวเตรียมอาหารแยกส่วนและมองเห็นพื้นที่เล่นได้ทั่วถึง', noteEn: 'Child-scaled ergonomics, isolated pantry, and unobstructed sightlines across play zones.' },
+      { id: 'P16', cat: '2', catName: '2. อาคารการศึกษาและห้องสมุด', catNameEn: '2. Education & Library', title: '16. อาคารปฏิบัติการวิทยาศาสตร์และหุ่นยนต์', titleEn: '16. Science & Robotics Laboratory Building', cap: 180, circ: 28, h: 16.0, floors: 4, site: 2400, far: 3.0, bcr: 60, cost: 28500, ching: 'linear', note: 'ต้องมีระบบดูดควัน ห้องเก็บสารเคมีแยกเฉพาะ และฝ้าเพดานสูงสำหรับเดินท่อระบบปฏิบัติการ', noteEn: 'Fume exhaust hoods, dedicated chemical storage, and high ceiling plenums for lab utilities.' },
+      { id: 'P17', cat: '2', catName: '2. อาคารการศึกษาและห้องสมุด', catNameEn: '2. Education & Library', title: '17. โรงเรียนมัธยมศึกษาต้นแบบการเรียนรู้เชิงรุก', titleEn: '17. Active-Learning Secondary School', cap: 400, circ: 30, h: 16.0, floors: 4, site: 5500, far: 3.0, bcr: 55, cost: 21500, ching: 'grid', note: 'คำนวณความกว้างโถงทางเดินและบันไดรองรับการเปลี่ยนคาบเรียนพร้อมกันสูงสุด (Peak Transition)', noteEn: 'Size corridors and staircases for peak simultaneous student class-change transitions.' },
+      { id: 'P18', cat: '2', catName: '2. อาคารการศึกษาและห้องสมุด', catNameEn: '2. Education & Library', title: '18. สถาบันฝึกอบรมวิชาชีพและเวิร์กชอปงานช่าง', titleEn: '18. Vocational Training & Technical Workshops', cap: 150, circ: 26, h: 10.0, floors: 2, site: 2800, far: 2.5, bcr: 60, cost: 20500, ching: 'linear', note: 'จัดเตรียมช่องทางขนส่งวัสดุขนาดใหญ่เข้าสู่โรงฝึกงานโดยไม่ตัดผ่านห้องบรรยายทฤษฎี', noteEn: 'Direct heavy-material service bays into workshops without crossing theory classrooms.' },
+      { id: 'P19', cat: '2', catName: '2. อาคารการศึกษาและห้องสมุด', catNameEn: '2. Education & Library', title: '19. พิพิธภัณฑ์การเรียนรู้วิทยาศาสตร์สำหรับครอบครัว', titleEn: '19. Interactive Family Science Discovery Center', cap: 260, circ: 32, h: 15.0, floors: 3, site: 3400, far: 3.0, bcr: 55, cost: 29000, ching: 'radial', note: 'ออกแบบเส้นทางเดินชมนิทรรศการแบบต่อเนื่องทิศทางเดียว พร้อมโถงพักคอยกลุ่มทัศนศึกษา', noteEn: 'One-way exhibition circulation loop with dedicated bus-group orientation lobby.' },
+      { id: 'P20', cat: '2', catName: '2. อาคารการศึกษาและห้องสมุด', catNameEn: '2. Education & Library', title: '20. ศูนย์ศิลปะการแสดงและดนตรีเยาวชน', titleEn: '20. Youth Performing Arts & Music Conservatory', cap: 220, circ: 30, h: 16.0, floors: 3, site: 2600, far: 3.0, bcr: 60, cost: 30000, ching: 'clustered', note: 'ออกแบบผนังกันเสียง (Acoustic Isolation) ระหว่างห้องซ้อมดนตรีและหอแสดงขนาดเล็ก', noteEn: 'High-STC acoustic isolation between ensemble rehearsal studios and recital hall.' },
 
-      // Category 3: อาคารการศึกษาและห้องปฏิบัติการ (Educational & Laboratory) (10)
-      { id: 'P21', cat: '3', catName: '3. อาคารการศึกษาและห้องปฏิบัติการ', catNameEn: '3. Educational & Laboratory Buildings', title: '21. ศูนย์การเรียนรู้เยาวชนและนวัตกรรมสร้างสรรค์ (Next-Gen Learning Hub)', titleEn: '21. Next-Gen Youth Learning & Innovation Hub', cap: 160, circ: 28, h: 14.0, floors: 3, site: 2000, far: 3.0, bcr: 60, cost: 24500, ching: 'centralized', note: 'ใช้โถงอเนกประสงค์เป็นแกนกลางเชื่อม Maker Space สตูดิโอดิจิทัล และพื้นที่จัดแสดงผลงาน', noteEn: 'Central multi-purpose atrium linking Maker Space, digital studios, and exhibition gallery.' },
-      { id: 'P22', cat: '3', catName: '3. อาคารการศึกษาและห้องปฏิบัติการ', catNameEn: '3. Educational & Laboratory Buildings', title: '22. โรงเรียนประถมศึกษาแบบบูรณาการและพื้นที่เล่นอิสระ', titleEn: '22. Integrated Primary School & Free-Play Campus', cap: 320, circ: 30, h: 12.0, floors: 3, site: 4500, far: 2.5, bcr: 55, cost: 21000, ching: 'clustered', note: 'กำหนดจุดคัดกรองผู้ปกครองที่โถงหน้าอาคารอย่างเข้มงวดเพื่อความปลอดภัยของนักเรียน', noteEn: 'Strict parent screening threshold at main entrance lobby for child safety.' },
-      { id: 'P23', cat: '3', catName: '3. อาคารการศึกษาและห้องปฏิบัติการ', catNameEn: '3. Educational & Laboratory Buildings', title: '23. คณะสถาปัตยกรรมศาสตร์และสตูดิโอออกแบบ', titleEn: '23. Faculty of Architecture & Design Studios', cap: 280, circ: 30, h: 18.0, floors: 4, site: 3200, far: 3.5, bcr: 60, cost: 25000, ching: 'centralized', note: 'แยกช็อปงานไม้/เลเซอร์คัตที่มีเสียงและฝุ่นออกจากสตูดิโอออกแบบและห้องตรวจแบบ (Critique Space)', noteEn: 'Isolate noisy/dusty fabrication workshops from design studios and critique spaces.' },
-      { id: 'P24', cat: '3', catName: '3. อาคารการศึกษาและห้องปฏิบัติการ', catNameEn: '3. Educational & Laboratory Buildings', title: '24. ห้องสมุดดิจิทัลและศูนย์ทรัพยากรการเรียนรู้', titleEn: '24. Digital Library & Learning Commons', cap: 200, circ: 26, h: 14.0, floors: 3, site: 2200, far: 3.0, bcr: 60, cost: 26000, ching: 'centralized', note: 'แบ่งโซนความดังเสียงชัดเจน: โซนแลกเปลี่ยนเรียนรู้ (Active) แยกจากโซนอ่านหนังสือเงียบ (Silent)', noteEn: 'Clear acoustic zoning separating active collaboration commons from silent reading halls.' },
-      { id: 'P25', cat: '3', catName: '3. อาคารการศึกษาและห้องปฏิบัติการ', catNameEn: '3. Educational & Laboratory Buildings', title: '25. ศูนย์พัฒนาเด็กเล็กปฐมวัยและธรรมชาติศึกษา', titleEn: '25. Early Childhood & Nature Kindergarten', cap: 85, circ: 28, h: 4.5, floors: 1, site: 1800, far: 1.5, bcr: 50, cost: 22000, ching: 'radial', note: 'สุขภัณฑ์และเฟอร์นิเจอร์ขนาดเด็กเล็ก ครัวเตรียมอาหารแยกส่วนและมองเห็นพื้นที่เล่นได้ทั่วถึง', noteEn: 'Child-scaled ergonomics, isolated pantry, and unobstructed sightlines across play zones.' },
-      { id: 'P26', cat: '3', catName: '3. อาคารการศึกษาและห้องปฏิบัติการ', catNameEn: '3. Educational & Laboratory Buildings', title: '26. อาคารปฏิบัติการวิทยาศาสตร์และหุ่นยนต์', titleEn: '26. Science & Robotics Laboratory Building', cap: 180, circ: 28, h: 16.0, floors: 4, site: 2400, far: 3.0, bcr: 60, cost: 28500, ching: 'linear', note: 'ต้องมีระบบดูดควัน ห้องเก็บสารเคมีแยกเฉพาะ และฝ้าเพดานสูงสำหรับเดินท่อระบบปฏิบัติการ', noteEn: 'Fume exhaust hoods, dedicated chemical storage, and high ceiling plenums for lab utilities.' },
-      { id: 'P27', cat: '3', catName: '3. อาคารการศึกษาและห้องปฏิบัติการ', catNameEn: '3. Educational & Laboratory Buildings', title: '27. โรงเรียนมัธยมศึกษาต้นแบบการเรียนรู้เชิงรุก', titleEn: '27. Active-Learning Secondary School', cap: 400, circ: 30, h: 16.0, floors: 4, site: 5500, far: 3.0, bcr: 55, cost: 21500, ching: 'grid', note: 'คำนวณความกว้างโถงทางเดินและบันไดรองรับการเปลี่ยนคาบเรียนพร้อมกันสูงสุด (Peak Transition)', noteEn: 'Size corridors and staircases for peak simultaneous student class-change transitions.' },
-      { id: 'P28', cat: '3', catName: '3. อาคารการศึกษาและห้องปฏิบัติการ', catNameEn: '3. Educational & Laboratory Buildings', title: '28. สถาบันฝึกอบรมวิชาชีพและเวิร์กชอปงานช่าง', titleEn: '28. Vocational Training & Technical Workshops', cap: 150, circ: 26, h: 10.0, floors: 2, site: 2800, far: 2.5, bcr: 60, cost: 20500, ching: 'linear', note: 'จัดเตรียมช่องทางขนส่งวัสดุขนาดใหญ่เข้าสู่โรงฝึกงานโดยไม่ตัดผ่านห้องบรรยายทฤษฎี', noteEn: 'Direct heavy-material service bays into workshops without crossing theory classrooms.' },
-      { id: 'P29', cat: '3', catName: '3. อาคารการศึกษาและห้องปฏิบัติการ', catNameEn: '3. Educational & Laboratory Buildings', title: '29. พิพิธภัณฑ์การเรียนรู้วิทยาศาสตร์สำหรับครอบครัว', titleEn: '29. Interactive Family Science Discovery Center', cap: 260, circ: 32, h: 15.0, floors: 3, site: 3400, far: 3.0, bcr: 55, cost: 29000, ching: 'radial', note: 'ออกแบบเส้นทางเดินชมนิทรรศการแบบต่อเนื่องทิศทางเดียว พร้อมโถงพักคอยกลุ่มทัศนศึกษา', noteEn: 'One-way exhibition circulation loop with dedicated bus-group orientation lobby.' },
-      { id: 'P30', cat: '3', catName: '3. อาคารการศึกษาและห้องปฏิบัติการ', catNameEn: '3. Educational & Laboratory Buildings', title: '30. ศูนย์ศิลปะการแสดงและดนตรีเยาวชน', titleEn: '30. Youth Performing Arts & Music Conservatory', cap: 220, circ: 30, h: 16.0, floors: 3, site: 2600, far: 3.0, bcr: 60, cost: 30000, ching: 'clustered', note: 'ออกแบบผนังกันเสียง (Acoustic Isolation) ระหว่างห้องซ้อมดนตรีและหอแสดงขนาดเล็ก', noteEn: 'High-STC acoustic isolation between ensemble rehearsal studios and recital hall.' },
+      // Category 3: อาคารสำนักงานและพาณิชยกรรม (Office & Commercial) (10)
+      { id: 'P21', cat: '3', catName: '3. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '3. Office & Commercial', title: '21. อาคารสำนักงานสร้างสรรค์และพื้นที่ทำงานร่วม (Co-Working)', titleEn: '21. Creative Office & Co-Working Hub', cap: 180, circ: 26, h: 16.0, floors: 4, site: 1800, far: 3.5, bcr: 65, cost: 24000, ching: 'centralized', note: 'แยกโซนสมาชิกประจำ (Dedicated Desk) ออกจากผู้ใช้งานรายวันและคาเฟ่ส่วนหน้า', noteEn: 'Separate dedicated resident desks from drop-in hot-desking and public front cafe.' },
+      { id: 'P22', cat: '3', catName: '3. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '3. Office & Commercial', title: '22. ศูนย์การค้าชุมชนและตลาดสีเขียว (Community Mall)', titleEn: '22. Community Mall & Green Market', cap: 350, circ: 32, h: 12.0, floors: 2, site: 4200, far: 2.5, bcr: 60, cost: 23000, ching: 'clustered', note: 'จัดวางลานจอดรถ จุดส่งสินค้าด้านหลัง และห้องพักขยะแยกส่วนออกจากโซนร้านอาหาร', noteEn: 'Isolate rear service loading docks and waste rooms from F&B dining courtyards.' },
+      { id: 'P23', cat: '3', catName: '3. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '3. Office & Commercial', title: '23. สำนักงานใหญ่บริษัทเทคโนโลยีและวิจัย', titleEn: '23. Tech & R&D Corporate Headquarters', cap: 300, circ: 28, h: 24.5, floors: 6, site: 2800, far: 4.5, bcr: 65, cost: 29500, ching: 'grid', note: 'ความสูงอาคาร 24.5 ม. เข้าข่ายอาคารสูงตามกฎกระทรวง ฉบับที่ 33 ต้องมีระบบป้องกันอัคคีภัยครบถ้วน', noteEn: '24.5m height triggers High-Rise Building rules (Reg. No. 33) requiring full fire safety systems.' },
+      { id: 'P24', cat: '3', catName: '3. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '3. Office & Commercial', title: '24. อาคารพาณิชย์สมัยใหม่และโชว์รูมผลิตภัณฑ์', titleEn: '24. Modern Commercial Showroom & Retail Hub', cap: 160, circ: 26, h: 14.0, floors: 3, site: 1600, far: 3.0, bcr: 65, cost: 23000, ching: 'linear', note: 'จัดวางโถงจัดแสดงสินค้าส่วนหน้าเชื่อมต่อสำนักงานขายและคลังสินค้าด้านหลัง', noteEn: 'Connect front product showroom with sales offices and rear inventory storage.' },
+      { id: 'P25', cat: '3', catName: '3. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '3. Office & Commercial', title: '25. คาเฟ่แกลเลอรีและพื้นที่จัดแสดงงานออกแบบ', titleEn: '25. Design Gallery Cafe & Showroom', cap: 80, circ: 25, h: 8.5, floors: 2, site: 900, far: 2.0, bcr: 60, cost: 22500, ching: 'linear', note: 'ควบคุมแสงธรรมชาติในส่วนแกลเลอรีและแยกกลิ่น/เสียงจากเคาน์เตอร์ชงกาแฟและครัว', noteEn: 'Controlled gallery daylighting with acoustic/odor separation from espresso bar & kitchen.' },
+      { id: 'P26', cat: '3', catName: '3. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '3. Office & Commercial', title: '26. ศูนย์บ่มเพาะธุรกิจสตาร์ทอัพ (Startup Incubator)', titleEn: '26. Startup Incubator & Pitching Hub', cap: 140, circ: 26, h: 14.0, floors: 3, site: 1500, far: 3.0, bcr: 65, cost: 24000, ching: 'centralized', note: 'จัดวางเวที Pitching กลางอาคารเชื่อมกับห้องประชุมย่อยและพื้นที่ให้คำปรึกษาทางธุรกิจ', noteEn: 'Central pitching amphitheater surrounded by mentorship pods and breakout rooms.' },
+      { id: 'P27', cat: '3', catName: '3. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '3. Office & Commercial', title: '27. อาคารสำนักงานสีเขียวมาตรฐานประหยัดพลังงาน', titleEn: '27. Green Energy-Efficient Office Building', cap: 220, circ: 26, h: 20.0, floors: 5, site: 2200, far: 4.0, bcr: 60, cost: 27500, ching: 'grid', note: 'วางแกนลิฟต์ บันไดหนีไฟ และห้องน้ำไว้ด้านทิศตะวันตกเพื่อเป็นแนวกันความร้อนเข้าสู่พื้นที่ทำงาน', noteEn: 'Place service cores and restrooms on the west facade as a thermal buffer for workspaces.' },
+      { id: 'P28', cat: '3', catName: '3. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '3. Office & Commercial', title: '28. โชว์รูมยานยนต์ไฟฟ้าและศูนย์บริการครบวงจร', titleEn: '28. EV Showroom & Service Center', cap: 110, circ: 28, h: 11.0, floors: 2, site: 3000, far: 2.0, bcr: 55, cost: 23500, ching: 'linear', note: 'แยกส่วนจัดแสดงและห้องรับรองลูกค้าออกจากช่องซ่อมบำรุงและคลังอะไหล่ด้านหลังด้วยผนังกันเสียง', noteEn: 'Acoustic glazing separating front EV showroom lounge from rear maintenance service bays.' },
+      { id: 'P29', cat: '3', catName: '3. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '3. Office & Commercial', title: '29. ตลาดสดสมัยใหม่และศูนย์อาหารชุมชน', titleEn: '29. Modern Fresh Market & Community Food Hall', cap: 300, circ: 34, h: 9.5, floors: 1, site: 3600, far: 1.5, bcr: 60, cost: 18500, ching: 'grid', note: 'แยกโซนเปียก โซนแห้ง และศูนย์อาหาร พร้อมระบบระบายอากาศ บ่อดักไขมัน และลานขนถ่ายสินค้า', noteEn: 'Zone wet market, dry goods, and food hall with grease traps, exhaust, and rear loading.' },
+      { id: 'P30', cat: '3', catName: '3. อาคารสำนักงานและพาณิชยกรรม', catNameEn: '3. Office & Commercial', title: '30. ศูนย์กระจายสินค้าและสำนักงานอีคอมเมิร์ซ', titleEn: '30. E-Commerce Fulfillment & Office Hub', cap: 130, circ: 25, h: 13.0, floors: 2, site: 3400, far: 2.5, bcr: 65, cost: 20000, ching: 'linear', note: 'เชื่อมต่อสำนักงานบริหารสต็อกเข้ากับโถงคัดแยกพัสดุและจุดจอดรถขนส่งอย่างมีประสิทธิภาพ', noteEn: 'Direct visual and operational link between inventory offices, sorting hall, and dispatch bays.' },
 
-      // Category 4: อาคารสาธารณสุขและฟื้นฟู (Healthcare & Wellness) (10)
-      { id: 'P31', cat: '4', catName: '4. อาคารสาธารณสุขและฟื้นฟู', catNameEn: '4. Healthcare & Wellness Facilities', title: '31. คลินิกเวชกรรมเฉพาะทางและศูนย์ตรวจสุขภาพ', titleEn: '31. Specialty Medical Clinic & Checkup Center', cap: 110, circ: 28, h: 11.0, floors: 2, site: 1200, far: 2.5, bcr: 60, cost: 29000, ching: 'linear', note: 'แยกทางเดินผู้ป่วยตรวจสุขภาพทั่วไปออกจากคลินิกเฉพาะทางและห้องเก็บขยะติดเชื้อ', noteEn: 'Separate wellness checkup flows from specialty clinics and infectious waste storage.' },
-      { id: 'P32', cat: '4', catName: '4. อาคารสาธารณสุขและฟื้นฟู', catNameEn: '4. Healthcare & Wellness Facilities', title: '32. ศูนย์กายภาพบำบัดและเวชศาสตร์ฟื้นฟู', titleEn: '32. Physiotherapy & Rehabilitation Center', cap: 95, circ: 30, h: 9.0, floors: 2, site: 1400, far: 2.0, bcr: 60, cost: 27500, ching: 'centralized', note: 'ออกแบบทางลาด 1:12 ห้องน้ำผู้พิการ และพื้นที่ฝึกเดินเชื่อมกับสระธาราบำบัด', noteEn: '1:12 wheelchair ramps, accessible restrooms, and gait-training gym linked to hydrotherapy.' },
-      { id: 'P33', cat: '4', catName: '4. อาคารสาธารณสุขและฟื้นฟู', catNameEn: '4. Healthcare & Wellness Facilities', title: '33. โรงพยาบาลชุมชนขนาด 30 เตียง', titleEn: '33. 30-Bed Community Hospital', cap: 260, circ: 34, h: 16.0, floors: 3, site: 4800, far: 2.5, bcr: 55, cost: 34000, ching: 'clustered', note: 'แยกทางเข้าฉุกเฉิน (ER), ผู้ป่วยนอก (OPD), ผู้ป่วยใน (IPD) และโซนบริการ/ซักรีดอย่างชัดเจน', noteEn: 'Distinct entrances and circulation cores for ER, OPD, IPD wards, and sterile/laundry BOH.' },
-      { id: 'P34', cat: '4', catName: '4. อาคารสาธารณสุขและฟื้นฟู', catNameEn: '4. Healthcare & Wellness Facilities', title: '34. ศูนย์ทันตกรรมและศัลยกรรมความงามครบวงจร', titleEn: '34. Dental & Aesthetic Surgery Center', cap: 85, circ: 28, h: 12.0, floors: 3, site: 1000, far: 2.5, bcr: 60, cost: 31000, ching: 'linear', note: 'จัดวางห้องปลอดเชื้อ (Sterilization) ให้อยู่กึ่งกลางเชื่อมกับห้องหัตถการทุกห้อง', noteEn: 'Centralize CSSD sterilization core with direct sterile supply access to all operatories.' },
-      { id: 'P35', cat: '4', catName: '4. อาคารสาธารณสุขและฟื้นฟู', catNameEn: '4. Healthcare & Wellness Facilities', title: '35. ศูนย์สุขภาพจิตและให้คำปรึกษาครอบครัว', titleEn: '35. Mental Health & Family Counseling Clinic', cap: 65, circ: 26, h: 8.0, floors: 2, site: 1100, far: 2.0, bcr: 55, cost: 25000, ching: 'clustered', note: 'เน้นความเป็นส่วนตัวสูง ห้องให้คำปรึกษาเก็บเสียงมิดชิดและมีทางออกแยกจากโถงพักคอย', noteEn: 'High privacy acoustic counseling rooms with discreet secondary exit bypass.' },
-      { id: 'P36', cat: '4', catName: '4. อาคารสาธารณสุขและฟื้นฟู', catNameEn: '4. Healthcare & Wellness Facilities', title: '36. คลินิกแพทย์แผนไทยและสปาเพื่อสุขภาพ', titleEn: '36. Thai Traditional Medicine & Wellness Spa', cap: 75, circ: 28, h: 8.0, floors: 2, site: 1300, far: 2.0, bcr: 55, cost: 24500, ching: 'radial', note: 'แยกห้องต้มสมุนไพรและห้องซักอบผ้าออกจากห้องนวดบำบัดที่ต้องการความสงบ', noteEn: 'Isolate herbal steam prep and laundry BOH from tranquil massage therapy suites.' },
-      { id: 'P37', cat: '4', catName: '4. อาคารสาธารณสุขและฟื้นฟู', catNameEn: '4. Healthcare & Wellness Facilities', title: '37. ศูนย์ฟอกไตและดูแลผู้ป่วยโรคเรื้อรัง', titleEn: '37. Hemodialysis & Chronic Care Center', cap: 80, circ: 30, h: 8.5, floors: 2, site: 1200, far: 2.0, bcr: 60, cost: 32000, ching: 'centralized', note: 'วางเคาน์เตอร์พยาบาลให้อยู่จุดศูนย์กลางมองเห็นเตียงฟอกไตทุกเตียง พร้อมห้องระบบน้ำ RO แยกเฉพาะ', noteEn: 'Central nurse station with 360° visibility of dialysis bays plus dedicated RO water plant.' },
-      { id: 'P38', cat: '4', catName: '4. อาคารสาธารณสุขและฟื้นฟู', catNameEn: '4. Healthcare & Wellness Facilities', title: '38. โรงพยาบาลสัตว์และศูนย์ดูแลสัตว์เลี้ยงครบวงจร', titleEn: '38. Veterinary Hospital & Pet Care Center', cap: 90, circ: 28, h: 9.0, floors: 2, site: 1400, far: 2.0, bcr: 60, cost: 26000, ching: 'clustered', note: 'แยกโซนสุนัขและแมวออกจากกันตั้งแต่จุดพักคอย รวมถึงแยกห้องสัตว์ป่วยติดเชื้อและกันเสียงเห่า', noteEn: 'Separate canine and feline waiting/exam wings plus isolation ward and acoustic baffling.' },
-      { id: 'P39', cat: '4', catName: '4. อาคารสาธารณสุขและฟื้นฟู', catNameEn: '4. Healthcare & Wellness Facilities', title: '39. ศูนย์ส่งเสริมสุขภาพแม่และเด็ก', titleEn: '39. Maternal & Child Health Promotion Center', cap: 100, circ: 28, h: 9.0, floors: 2, site: 1500, far: 2.0, bcr: 60, cost: 27000, ching: 'centralized', note: 'จัดเตรียมห้องให้นมบุตร ที่จอดรถเข็นเด็ก และแยกคลินิกเด็กดีออกจากโซนตรวจเด็กป่วย', noteEn: 'Nursing rooms, stroller parking, and strict separation between well-baby and sick-child clinics.' },
-      { id: 'P40', cat: '4', catName: '4. อาคารสาธารณสุขและฟื้นฟู', catNameEn: '4. Healthcare & Wellness Facilities', title: '40. ห้องปฏิบัติการทางการแพทย์และวินิจฉัยโรค', titleEn: '40. Clinical Diagnostic & Pathology Laboratory', cap: 70, circ: 26, h: 10.0, floors: 2, site: 1100, far: 2.5, bcr: 60, cost: 33000, ching: 'linear', note: 'แยกจุดเจาะเลือด/รับสิ่งส่งตรวจส่วนหน้าออกจากห้องแล็บชีวโมเลกุลความดันลบด้านหลัง', noteEn: 'Separate front phlebotomy reception from negative-pressure molecular labs at rear.' },
+      // Category 4: อาคารสาธารณสุขและผู้สูงอายุ (Healthcare & Elderly) (10)
+      { id: 'P31', cat: '4', catName: '4. อาคารสาธารณสุขและผู้สูงอายุ', catNameEn: '4. Healthcare & Elderly', title: '31. คลินิกเวชกรรมเฉพาะทางและศูนย์ตรวจสุขภาพ', titleEn: '31. Specialty Medical Clinic & Checkup Center', cap: 110, circ: 28, h: 11.0, floors: 2, site: 1200, far: 2.5, bcr: 60, cost: 29000, ching: 'linear', note: 'แยกทางเดินผู้ป่วยตรวจสุขภาพทั่วไปออกจากคลินิกเฉพาะทางและห้องเก็บขยะติดเชื้อ', noteEn: 'Separate wellness checkup flows from specialty clinics and infectious waste storage.' },
+      { id: 'P32', cat: '4', catName: '4. อาคารสาธารณสุขและผู้สูงอายุ', catNameEn: '4. Healthcare & Elderly', title: '32. ศูนย์กายภาพบำบัดและเวชศาสตร์ฟื้นฟู', titleEn: '32. Physiotherapy & Rehabilitation Center', cap: 95, circ: 30, h: 9.0, floors: 2, site: 1400, far: 2.0, bcr: 60, cost: 27500, ching: 'centralized', note: 'ออกแบบทางลาด 1:12 ห้องน้ำผู้พิการ และพื้นที่ฝึกเดินเชื่อมกับสระธาราบำบัด', noteEn: '1:12 wheelchair ramps, accessible restrooms, and gait-training gym linked to hydrotherapy.' },
+      { id: 'P33', cat: '4', catName: '4. อาคารสาธารณสุขและผู้สูงอายุ', catNameEn: '4. Healthcare & Elderly', title: '33. โรงพยาบาลชุมชนขนาด 30 เตียง', titleEn: '33. 30-Bed Community Hospital', cap: 260, circ: 34, h: 16.0, floors: 3, site: 4800, far: 2.5, bcr: 55, cost: 34000, ching: 'clustered', note: 'แยกทางเข้าฉุกเฉิน (ER), ผู้ป่วยนอก (OPD), ผู้ป่วยใน (IPD) และโซนบริการ/ซักรีดอย่างชัดเจน', noteEn: 'Distinct entrances and circulation cores for ER, OPD, IPD wards, and sterile/laundry BOH.' },
+      { id: 'P34', cat: '4', catName: '4. อาคารสาธารณสุขและผู้สูงอายุ', catNameEn: '4. Healthcare & Elderly', title: '34. ศูนย์ดูแลและที่พักอาศัยผู้สูงอายุครบวงจร', titleEn: '34. Comprehensive Senior Care & Assisted Living', cap: 90, circ: 30, h: 12.0, floors: 3, site: 2200, far: 2.5, bcr: 55, cost: 26000, ching: 'radial', note: 'ออกแบบเส้นทางสัญจรไร้สิ่งกีดขวางทั้งโครงการ เชื่อมสถานีพยาบาลเข้ากับกลุ่มห้องพักอย่างทั่วถึง', noteEn: 'Universal barrier-free circulation linking central nurse stations directly to residential clusters.' },
+      { id: 'P35', cat: '4', catName: '4. อาคารสาธารณสุขและผู้สูงอายุ', catNameEn: '4. Healthcare & Elderly', title: '35. ศูนย์สุขภาพจิตและให้คำปรึกษาครอบครัว', titleEn: '35. Mental Health & Family Counseling Clinic', cap: 65, circ: 26, h: 8.0, floors: 2, site: 1100, far: 2.0, bcr: 55, cost: 25000, ching: 'clustered', note: 'เน้นความเป็นส่วนตัวสูง ห้องให้คำปรึกษาเก็บเสียงมิดชิดและมีทางออกแยกจากโถงพักคอย', noteEn: 'High privacy acoustic counseling rooms with discreet secondary exit bypass.' },
+      { id: 'P36', cat: '4', catName: '4. อาคารสาธารณสุขและผู้สูงอายุ', catNameEn: '4. Healthcare & Elderly', title: '36. คลินิกแพทย์แผนไทยและสปาเพื่อสุขภาพ', titleEn: '36. Thai Traditional Medicine & Wellness Spa', cap: 75, circ: 28, h: 8.0, floors: 2, site: 1300, far: 2.0, bcr: 55, cost: 24500, ching: 'radial', note: 'แยกห้องต้มสมุนไพรและห้องซักอบผ้าออกจากห้องนวดบำบัดที่ต้องการความสงบ', noteEn: 'Isolate herbal steam prep and laundry BOH from tranquil massage therapy suites.' },
+      { id: 'P37', cat: '4', catName: '4. อาคารสาธารณสุขและผู้สูงอายุ', catNameEn: '4. Healthcare & Elderly', title: '37. ศูนย์ฟอกไตและดูแลผู้ป่วยโรคเรื้อรัง', titleEn: '37. Hemodialysis & Chronic Care Center', cap: 80, circ: 30, h: 8.5, floors: 2, site: 1200, far: 2.0, bcr: 60, cost: 32000, ching: 'centralized', note: 'วางเคาน์เตอร์พยาบาลให้อยู่จุดศูนย์กลางมองเห็นเตียงฟอกไตทุกเตียง พร้อมห้องระบบน้ำ RO แยกเฉพาะ', noteEn: 'Central nurse station with 360° visibility of dialysis bays plus dedicated RO water plant.' },
+      { id: 'P38', cat: '4', catName: '4. อาคารสาธารณสุขและผู้สูงอายุ', catNameEn: '4. Healthcare & Elderly', title: '38. โรงพยาบาลสัตว์และศูนย์ดูแลสัตว์เลี้ยงครบวงจร', titleEn: '38. Veterinary Hospital & Pet Care Center', cap: 90, circ: 28, h: 9.0, floors: 2, site: 1400, far: 2.0, bcr: 60, cost: 26000, ching: 'clustered', note: 'แยกโซนสุนัขและแมวออกจากกันตั้งแต่จุดพักคอย รวมถึงแยกห้องสัตว์ป่วยติดเชื้อและกันเสียงเห่า', noteEn: 'Separate canine and feline waiting/exam wings plus isolation ward and acoustic baffling.' },
+      { id: 'P39', cat: '4', catName: '4. อาคารสาธารณสุขและผู้สูงอายุ', catNameEn: '4. Healthcare & Elderly', title: '39. ศูนย์ส่งเสริมสุขภาพแม่และเด็ก', titleEn: '39. Maternal & Child Health Promotion Center', cap: 100, circ: 28, h: 9.0, floors: 2, site: 1500, far: 2.0, bcr: 60, cost: 27000, ching: 'centralized', note: 'จัดเตรียมห้องให้นมบุตร ที่จอดรถเข็นเด็ก และแยกคลินิกเด็กดีออกจากโซนตรวจเด็กป่วย', noteEn: 'Nursing rooms, stroller parking, and strict separation between well-baby and sick-child clinics.' },
+      { id: 'P40', cat: '4', catName: '4. อาคารสาธารณสุขและผู้สูงอายุ', catNameEn: '4. Healthcare & Elderly', title: '40. ห้องปฏิบัติการทางการแพทย์และวินิจฉัยโรค', titleEn: '40. Clinical Diagnostic & Pathology Laboratory', cap: 70, circ: 26, h: 10.0, floors: 2, site: 1100, far: 2.5, bcr: 60, cost: 33000, ching: 'linear', note: 'แยกจุดเจาะเลือด/รับสิ่งส่งตรวจส่วนหน้าออกจากห้องแล็บชีวโมเลกุลความดันลบด้านหลัง', noteEn: 'Separate front phlebotomy reception from negative-pressure molecular labs at rear.' },
 
       // Category 5: อาคารวัฒนธรรมและสาธารณะ (Cultural & Public) (10)
-      { id: 'P41', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public Buildings', title: '41. หอศิลป์ร่วมสมัยและโรงละครขนาดเล็ก (Black Box)', titleEn: '41. Contemporary Art Gallery & Black Box Theater', cap: 180, circ: 28, h: 14.0, floors: 2, site: 2600, far: 2.0, bcr: 60, cost: 29500, ching: 'clustered', note: 'แยกทางเข้าขนฉากหลังเวที (Backstage Loading) ออกจากโถงต้อนรับผู้ชมและห้องจัดแสดงงานศิลปะ', noteEn: 'Separate backstage scenery loading dock from audience foyer and gallery halls.' },
-      { id: 'P42', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public Buildings', title: '42. พิพิธภัณฑ์ท้องถิ่นและศูนย์เรียนรู้มรดกวัฒนธรรม', titleEn: '42. Local Heritage Museum & Cultural Archive', cap: 150, circ: 30, h: 12.0, floors: 2, site: 2800, far: 2.0, bcr: 55, cost: 28000, ching: 'centralized', note: 'ออกแบบเส้นทางเดินชมนิทรรศการเชื่อมโยงคลังอนุรักษ์วัตถุโบราณและลานวัฒนธรรมชุมชน', noteEn: 'Connect exhibition galleries with conservation vault and community cultural courtyard.' },
-      { id: 'P43', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public Buildings', title: '43. ศาลาปฏิบัติธรรมและศูนย์วิปัสสนาเชิงธรรมชาติ', titleEn: '43. Meditation Hall & Nature Retreat Sanctuary', cap: 160, circ: 28, h: 10.0, floors: 2, site: 3500, far: 1.5, bcr: 45, cost: 23000, ching: 'radial', note: 'เน้นความสงบเงียบ แยกเรือนพักผู้ปฏิบัติธรรมชาย-หญิง และโรงครัวเจออกจากโถงปฏิบัติธรรมหลัก', noteEn: 'Acoustic serenity separating male/female retreat quarters and vegetarian kitchen from main hall.' },
-      { id: 'P44', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public Buildings', title: '44. ศูนย์บริการประชาชนและที่ทำการชุมชนอัจฉริยะ', titleEn: '44. Smart Civic Service & Community Center', cap: 220, circ: 30, h: 12.0, floors: 2, site: 2500, far: 2.5, bcr: 60, cost: 24000, ching: 'centralized', note: 'จัดวางจุดบริการเบ็ดเสร็จ (One-Stop Service) ชั้นล่างเพื่อความสะดวกของผู้สูงอายุและผู้พิการ', noteEn: 'Ground-floor One-Stop Civic Service hall ensuring universal accessibility for seniors.' },
-      { id: 'P45', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public Buildings', title: '45. หอประชุมอเนกประสงค์และศูนย์แสดงสินค้าระดับจังหวัด', titleEn: '45. Provincial Convention & Exhibition Hall', cap: 450, circ: 34, h: 16.0, floors: 2, site: 5500, far: 2.0, bcr: 55, cost: 28500, ching: 'linear', note: 'ออกแบบโถงพักคอยขนาดใหญ่รองรับการเข้า-ออกพร้อมกัน และช่องขนส่งสินค้าเข้าฮอลล์ด้านหลัง', noteEn: 'Expansive pre-function concourse for peak crowd dispersal and rear exhibition freight bays.' },
-      { id: 'P46', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public Buildings', title: '46. ศูนย์สร้างสรรค์งานหัตถกรรมและภูมิปัญญาท้องถิ่น', titleEn: '46. Local Craftsmanship & Artisan Innovation Center', cap: 120, circ: 26, h: 9.5, floors: 2, site: 2000, far: 2.0, bcr: 55, cost: 22000, ching: 'clustered', note: 'เชื่อมต่อเวิร์กชอปช่างฝีมือเข้ากับพื้นที่สาธิตและร้านจำหน่ายผลิตภัณฑ์ชุมชน', noteEn: 'Link artisan craft workshops directly to live demonstration areas and community retail.' },
-      { id: 'P47', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public Buildings', title: '47. ศูนย์วัฒนธรรมและการแสดงนาฏศิลป์ร่วมสมัย', titleEn: '47. Contemporary Performing Arts & Dance Center', cap: 200, circ: 28, h: 14.0, floors: 2, site: 2600, far: 2.0, bcr: 60, cost: 29000, ching: 'clustered', note: 'จัดเตรียมพื้นไม้ยืดหยุ่น (Sprung Floor) ในห้องซ้อมเต้นและห้องแต่งตัวนักแสดงหลังเวที', noteEn: 'Sprung wooden dance floors in rehearsal studios with direct backstage dressing access.' },
-      { id: 'P48', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public Buildings', title: '48. อาคารอเนกประสงค์ชุมชนและศูนย์เรียนรู้เกษตรเมือง', titleEn: '48. Civic Community Hall & Urban Farming Hub', cap: 140, circ: 26, h: 9.0, floors: 2, site: 2200, far: 1.5, bcr: 50, cost: 20500, ching: 'radial', note: 'ผสานห้องอบรมชุมชนเข้ากับเรือนเพาะชำและตลาดนัดผลผลิตอินทรีย์', noteEn: 'Integrate community seminar rooms with rooftop greenhouses and organic farmers market.' },
-      { id: 'P49', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public Buildings', title: '49. ศูนย์นันทนาการผู้สูงอายุและสวนบำบัด', titleEn: '49. Senior Recreation & Therapeutic Garden Club', cap: 110, circ: 28, h: 7.5, floors: 2, site: 2400, far: 1.5, bcr: 50, cost: 21500, ching: 'radial', note: 'เชื่อมพื้นที่กิจกรรมในร่มเข้ากับทางเดินสวนบำบัดที่มีราวจับและจุดนั่งพักทุกระยะ 15 เมตร', noteEn: 'Link indoor activity rooms to sensory garden trails with handrails and rest benches every 15m.' },
-      { id: 'P50', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public Buildings', title: '50. มัสยิดและศูนย์วัฒนธรรมอิสลามร่วมสมัย', titleEn: '50. Contemporary Mosque & Islamic Cultural Center', cap: 280, circ: 30, h: 15.0, floors: 2, site: 3200, far: 2.0, bcr: 55, cost: 26000, ching: 'centralized', note: 'วางแนวแกนโถงละหมาดสู่ทิศกิบลัต แยกจุดอาบน้ำละหมาดชาย-หญิง และจัดเตรียมพื้นที่ศึกษาชุมชน', noteEn: 'Orient prayer hall toward Qibla with separate male/female ablution zones and community library.' },
+      { id: 'P41', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public', title: '41. หอศิลป์ร่วมสมัยและโรงละครขนาดเล็ก (Black Box)', titleEn: '41. Contemporary Art Gallery & Black Box Theater', cap: 180, circ: 28, h: 14.0, floors: 2, site: 2600, far: 2.0, bcr: 60, cost: 29500, ching: 'clustered', note: 'แยกทางเข้าขนฉากหลังเวที (Backstage Loading) ออกจากโถงต้อนรับผู้ชมและห้องจัดแสดงงานศิลปะ', noteEn: 'Separate backstage scenery loading dock from audience foyer and gallery halls.' },
+      { id: 'P42', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public', title: '42. พิพิธภัณฑ์ท้องถิ่นและศูนย์เรียนรู้มรดกวัฒนธรรม', titleEn: '42. Local Heritage Museum & Cultural Archive', cap: 150, circ: 30, h: 12.0, floors: 2, site: 2800, far: 2.0, bcr: 55, cost: 28000, ching: 'centralized', note: 'ออกแบบเส้นทางเดินชมนิทรรศการเชื่อมโยงคลังอนุรักษ์วัตถุโบราณและลานวัฒนธรรมชุมชน', noteEn: 'Connect exhibition galleries with conservation vault and community cultural courtyard.' },
+      { id: 'P43', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public', title: '43. ศาลาปฏิบัติธรรมและศูนย์วิปัสสนาเชิงธรรมชาติ', titleEn: '43. Meditation Hall & Nature Retreat Sanctuary', cap: 160, circ: 28, h: 10.0, floors: 2, site: 3500, far: 1.5, bcr: 45, cost: 23000, ching: 'radial', note: 'เน้นความสงบเงียบ แยกเรือนพักผู้ปฏิบัติธรรมชาย-หญิง และโรงครัวเจออกจากโถงปฏิบัติธรรมหลัก', noteEn: 'Acoustic serenity separating male/female retreat quarters and vegetarian kitchen from main hall.' },
+      { id: 'P44', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public', title: '44. ศูนย์บริการประชาชนและที่ทำการชุมชนอัจฉริยะ', titleEn: '44. Smart Civic Service & Community Center', cap: 220, circ: 30, h: 12.0, floors: 2, site: 2500, far: 2.5, bcr: 60, cost: 24000, ching: 'centralized', note: 'จัดวางจุดบริการเบ็ดเสร็จ (One-Stop Service) ชั้นล่างเพื่อความสะดวกของผู้สูงอายุและผู้พิการ', noteEn: 'Ground-floor One-Stop Civic Service hall ensuring universal accessibility for seniors.' },
+      { id: 'P45', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public', title: '45. หอประชุมอเนกประสงค์และศูนย์แสดงสินค้าระดับจังหวัด', titleEn: '45. Provincial Convention & Exhibition Hall', cap: 450, circ: 34, h: 16.0, floors: 2, site: 5500, far: 2.0, bcr: 55, cost: 28500, ching: 'linear', note: 'ออกแบบโถงพักคอยขนาดใหญ่รองรับการเข้า-ออกพร้อมกัน และช่องขนส่งสินค้าเข้าฮอลล์ด้านหลัง', noteEn: 'Expansive pre-function concourse for peak crowd dispersal and rear exhibition freight bays.' },
+      { id: 'P46', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public', title: '46. ศูนย์สร้างสรรค์งานหัตถกรรมและภูมิปัญญาท้องถิ่น', titleEn: '46. Local Craftsmanship & Artisan Innovation Center', cap: 120, circ: 26, h: 9.5, floors: 2, site: 2000, far: 2.0, bcr: 55, cost: 22000, ching: 'clustered', note: 'เชื่อมต่อเวิร์กชอปช่างฝีมือเข้ากับพื้นที่สาธิตและร้านจำหน่ายผลิตภัณฑ์ชุมชน', noteEn: 'Link artisan craft workshops directly to live demonstration areas and community retail.' },
+      { id: 'P47', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public', title: '47. ศูนย์วัฒนธรรมและการแสดงนาฏศิลป์ร่วมสมัย', titleEn: '47. Contemporary Performing Arts & Dance Center', cap: 200, circ: 28, h: 14.0, floors: 2, site: 2600, far: 2.0, bcr: 60, cost: 29000, ching: 'clustered', note: 'จัดเตรียมพื้นไม้ยืดหยุ่น (Sprung Floor) ในห้องซ้อมเต้นและห้องแต่งตัวนักแสดงหลังเวที', noteEn: 'Sprung wooden dance floors in rehearsal studios with direct backstage dressing access.' },
+      { id: 'P48', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public', title: '48. อาคารอเนกประสงค์ชุมชนและศูนย์เรียนรู้เกษตรเมือง', titleEn: '48. Civic Community Hall & Urban Farming Hub', cap: 140, circ: 26, h: 9.0, floors: 2, site: 2200, far: 1.5, bcr: 50, cost: 20500, ching: 'radial', note: 'ผสานห้องอบรมชุมชนเข้ากับเรือนเพาะชำและตลาดนัดผลผลิตอินทรีย์', noteEn: 'Integrate community seminar rooms with rooftop greenhouses and organic farmers market.' },
+      { id: 'P49', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public', title: '49. ศูนย์นันทนาการผู้สูงอายุและสวนบำบัด', titleEn: '49. Senior Recreation & Therapeutic Garden Club', cap: 110, circ: 28, h: 7.5, floors: 2, site: 2400, far: 1.5, bcr: 50, cost: 21500, ching: 'radial', note: 'เชื่อมพื้นที่กิจกรรมในร่มเข้ากับทางเดินสวนบำบัดที่มีราวจับและจุดนั่งพักทุกระยะ 15 เมตร', noteEn: 'Link indoor activity rooms to sensory garden trails with handrails and rest benches every 15m.' },
+      { id: 'P50', cat: '5', catName: '5. อาคารวัฒนธรรมและสาธารณะ', catNameEn: '5. Cultural & Public', title: '50. มัสยิดและศูนย์วัฒนธรรมอิสลามร่วมสมัย', titleEn: '50. Contemporary Mosque & Islamic Cultural Center', cap: 280, circ: 30, h: 15.0, floors: 2, site: 3200, far: 2.0, bcr: 55, cost: 26000, ching: 'centralized', note: 'วางแนวแกนโถงละหมาดสู่ทิศกิบลัต แยกจุดอาบน้ำละหมาดชาย-หญิง และจัดเตรียมพื้นที่ศึกษาชุมชน', noteEn: 'Orient prayer hall toward Qibla with separate male/female ablution zones and community library.' },
 
-      // Category 6: อาคารบริการ การท่องเที่ยว และขนส่ง (Hospitality & Transport) (10)
-      { id: 'P51', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และขนส่ง', catNameEn: '6. Hospitality, Tourism & Transport Facilities', title: '51. ศูนย์กีฬาในร่มและสระว่ายน้ำมาตรฐานชุมชน', titleEn: '51. Community Indoor Sports & Aquatic Center', cap: 240, circ: 30, h: 14.0, floors: 2, site: 3800, far: 2.0, bcr: 60, cost: 25500, ching: 'clustered', note: 'แยกทางเดินเท้าเปียก (Wet Zone) ในส่วนสระว่ายน้ำและห้องอาบน้ำออกจากโซนสนามกีฬาแห้ง', noteEn: 'Strict wet/dry barefoot circulation separation between aquatic hall, showers, and dry courts.' },
-      { id: 'P52', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และขนส่ง', catNameEn: '6. Hospitality, Tourism & Transport Facilities', title: '52. ฟิตเนสคลับและสตูดิโอโยคะเพื่อสุขภาพ', titleEn: '52. Fitness Club & Mindful Yoga Studios', cap: 120, circ: 26, h: 10.0, floors: 2, site: 1300, far: 2.5, bcr: 65, cost: 24000, ching: 'linear', note: 'แยกโซนยกน้ำหนักที่มีแรงกระแทกและเสียงดังออกจากสตูดิโอโยคะและห้องล็อกเกอร์', noteEn: 'Isolate high-impact free-weight gym from quiet yoga studios and locker suites.' },
-      { id: 'P53', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และขนส่ง', catNameEn: '6. Hospitality, Tourism & Transport Facilities', title: '53. โรงแรมธุรกิจและศูนย์ประชุมสัมมนาขนาดกลาง', titleEn: '53. Business Hotel & Convention Center', cap: 280, circ: 30, h: 22.0, floors: 6, site: 3200, far: 4.0, bcr: 65, cost: 28000, ching: 'linear', note: 'แยกโถงรับรองผู้เข้าร่วมสัมมนาออกจากลิฟต์โดยสารห้องพักแขกเพื่อความเป็นส่วนตัว', noteEn: 'Separate conference delegate foyer from hotel guestroom elevator core for privacy.' },
-      { id: 'P54', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และขนส่ง', catNameEn: '6. Hospitality, Tourism & Transport Facilities', title: '54. สโมสรกีฬาทางน้ำและท่าเทียบเรือท่องเที่ยว', titleEn: '54. Waterfront Rowing Club & Tourist Pier', cap: 90, circ: 26, h: 8.5, floors: 2, site: 2400, far: 1.5, bcr: 45, cost: 22000, ching: 'linear', note: 'เชื่อมต่อโรงเก็บเรือและลานล้างอุปกรณ์เข้ากับท่าเทียบเรือโดยตรงโดยไม่ตัดผ่านห้องอาหาร', noteEn: 'Direct boat-house and wash-down bay access to launch pier without crossing clubhouse dining.' },
-      { id: 'P55', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และขนส่ง', catNameEn: '6. Hospitality, Tourism & Transport Facilities', title: '55. อาคารปีนผาจำลองและกีฬาผาดโผนในร่ม', titleEn: '55. Indoor Rock Climbing & Action Sports Hall', cap: 110, circ: 28, h: 16.5, floors: 2, site: 1600, far: 2.5, bcr: 60, cost: 24500, ching: 'centralized', note: 'โถงปีนผาสูงโปร่ง 15 เมตร พร้อมจุดลงทะเบียนอบรมความปลอดภัยและเบาะนิรภัยมาตรฐาน', noteEn: '15m clear-height climbing atrium with safety briefing zone and certified impact matting.' },
-      { id: 'P56', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และขนส่ง', catNameEn: '6. Hospitality, Tourism & Transport Facilities', title: '56. สถานีขนส่งผู้โดยสารอัจฉริยะและจุดเชื่อมต่อการเดินทาง', titleEn: '56. Smart Intermodal Transit Terminal & Hub', cap: 340, circ: 34, h: 14.0, floors: 2, site: 4500, far: 2.0, bcr: 55, cost: 26500, ching: 'linear', note: 'แยกชานชาลาจอดรถโดยสารออกจากโถงพักคอยปรับอากาศและจุดเชื่อมต่อรถสาธารณะย่อย', noteEn: 'Isolate bus boarding bays from air-conditioned passenger concourse and feeder transit.' },
-      { id: 'P57', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และขนส่ง', catNameEn: '6. Hospitality, Tourism & Transport Facilities', title: '57. ศูนย์บริการนักท่องเที่ยวเชิงนิเวศและท่าเทียบเรือข้ามฟาก', titleEn: '57. Eco-Tourism Visitor Center & Ferry Terminal', cap: 260, circ: 32, h: 10.0, floors: 2, site: 2800, far: 2.0, bcr: 55, cost: 24500, ching: 'linear', note: 'ออกแบบทางลาดขึ้น-ลงโป๊ะเทียบเรือที่รองรับระดับน้ำขึ้นลงและผู้ใช้รถเข็นได้อย่างปลอดภัย', noteEn: 'Tidal-adaptive gangway ramps engineered for safe wheelchair boarding.' },
-      { id: 'P58', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และขนส่ง', catNameEn: '6. Hospitality, Tourism & Transport Facilities', title: '58. ศูนย์ฝึกซ้อมกีฬาอีสปอร์ต (E-Sports Arena)', titleEn: '58. E-Sports Training & Broadcast Arena', cap: 180, circ: 28, h: 12.0, floors: 2, site: 1800, far: 2.5, bcr: 65, cost: 29000, ching: 'centralized', note: 'แยกห้องซ้อมทีม (Bootcamp) และห้องควบคุมการถ่ายทอดสดออกจากโถงผู้ชมและโซนคาเฟ่', noteEn: 'Isolate team bootcamps and broadcast control room from spectator arena and gaming cafe.' },
-      { id: 'P59', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และขนส่ง', catNameEn: '6. Hospitality, Tourism & Transport Facilities', title: '59. โรงคั่วกาแฟและศูนย์เรียนรู้เกษตรท่องเที่ยว', titleEn: '59. Specialty Coffee Roastery & Agri-Tourism Hub', cap: 90, circ: 26, h: 9.5, floors: 2, site: 2000, far: 2.0, bcr: 55, cost: 23000, ching: 'clustered', note: 'จัดวางห้องคั่วกาแฟให้ผู้เยี่ยมชมมองเห็นผ่านกระจกใสโดยแยกความร้อนและควันออกจากโซนชิมกาแฟ', noteEn: 'Glazed roastery showcase isolating heat and chaff exhaust from public cupping bar.' },
-      { id: 'P60', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และขนส่ง', catNameEn: '6. Hospitality, Tourism & Transport Facilities', title: '60. อาคารผู้โดยสารท่าอากาศยานภูมิภาคขนาดเล็ก', titleEn: '60. Regional Airport Passenger Terminal', cap: 320, circ: 34, h: 15.0, floors: 2, site: 5200, far: 2.0, bcr: 55, cost: 33000, ching: 'linear', note: 'แยกกระแสผู้โดยสารขาออก (Check-in / Security) และผู้โดยสารขาเข้า (Baggage Claim) ชัดเจน', noteEn: 'Strict flow separation between departing check-in/security and arriving baggage claim.' }
+      // Category 6: อาคารบริการ การท่องเที่ยว และกีฬา (Hospitality & Sport) (10)
+      { id: 'P51', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และกีฬา', catNameEn: '6. Hospitality & Sport', title: '51. ศูนย์กีฬาในร่มและสระว่ายน้ำมาตรฐานชุมชน', titleEn: '51. Community Indoor Sports & Aquatic Center', cap: 240, circ: 30, h: 14.0, floors: 2, site: 3800, far: 2.0, bcr: 60, cost: 25500, ching: 'clustered', note: 'แยกทางเดินเท้าเปียก (Wet Zone) ในส่วนสระว่ายน้ำและห้องอาบน้ำออกจากโซนสนามกีฬาแห้ง', noteEn: 'Strict wet/dry barefoot circulation separation between aquatic hall, showers, and dry courts.' },
+      { id: 'P52', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และกีฬา', catNameEn: '6. Hospitality & Sport', title: '52. ฟิตเนสคลับและสตูดิโอโยคะเพื่อสุขภาพ', titleEn: '52. Fitness Club & Mindful Yoga Studios', cap: 120, circ: 26, h: 10.0, floors: 2, site: 1300, far: 2.5, bcr: 65, cost: 24000, ching: 'linear', note: 'แยกโซนยกน้ำหนักที่มีแรงกระแทกและเสียงดังออกจากสตูดิโอโยคะและห้องล็อกเกอร์', noteEn: 'Isolate high-impact free-weight gym from quiet yoga studios and locker suites.' },
+      { id: 'P53', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และกีฬา', catNameEn: '6. Hospitality & Sport', title: '53. โรงแรมธุรกิจและศูนย์ประชุมสัมมนาขนาดกลาง', titleEn: '53. Business Hotel & Convention Center', cap: 280, circ: 30, h: 22.0, floors: 6, site: 3200, far: 4.0, bcr: 65, cost: 28000, ching: 'linear', note: 'แยกโถงรับรองผู้เข้าร่วมสัมมนาออกจากลิฟต์โดยสารห้องพักแขกเพื่อความเป็นส่วนตัว', noteEn: 'Separate conference delegate foyer from hotel guestroom elevator core for privacy.' },
+      { id: 'P54', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และกีฬา', catNameEn: '6. Hospitality & Sport', title: '54. สโมสรกีฬาทางน้ำและท่าเทียบเรือท่องเที่ยว', titleEn: '54. Waterfront Rowing Club & Tourist Pier', cap: 90, circ: 26, h: 8.5, floors: 2, site: 2400, far: 1.5, bcr: 45, cost: 22000, ching: 'linear', note: 'เชื่อมต่อโรงเก็บเรือและลานล้างอุปกรณ์เข้ากับท่าเทียบเรือโดยตรงโดยไม่ตัดผ่านห้องอาหาร', noteEn: 'Direct boat-house and wash-down bay access to launch pier without crossing clubhouse dining.' },
+      { id: 'P55', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และกีฬา', catNameEn: '6. Hospitality & Sport', title: '55. อาคารปีนผาจำลองและกีฬาผาดโผนในร่ม', titleEn: '55. Indoor Rock Climbing & Action Sports Hall', cap: 110, circ: 28, h: 16.5, floors: 2, site: 1600, far: 2.5, bcr: 60, cost: 24500, ching: 'centralized', note: 'โถงปีนผาสูงโปร่ง 15 เมตร พร้อมจุดลงทะเบียนอบรมความปลอดภัยและเบาะนิรภัยมาตรฐาน', noteEn: '15m clear-height climbing atrium with safety briefing zone and certified impact matting.' },
+      { id: 'P56', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และกีฬา', catNameEn: '6. Hospitality & Sport', title: '56. สถานีขนส่งผู้โดยสารอัจฉริยะและจุดเชื่อมต่อการเดินทาง', titleEn: '56. Smart Intermodal Transit Terminal & Hub', cap: 340, circ: 34, h: 14.0, floors: 2, site: 4500, far: 2.0, bcr: 55, cost: 26500, ching: 'linear', note: 'แยกชานชาลาจอดรถโดยสารออกจากโถงพักคอยปรับอากาศและจุดเชื่อมต่อรถสาธารณะย่อย', noteEn: 'Isolate bus boarding bays from air-conditioned passenger concourse and feeder transit.' },
+      { id: 'P57', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และกีฬา', catNameEn: '6. Hospitality & Sport', title: '57. ศูนย์บริการนักท่องเที่ยวเชิงนิเวศและท่าเทียบเรือข้ามฟาก', titleEn: '57. Eco-Tourism Visitor Center & Ferry Terminal', cap: 260, circ: 32, h: 10.0, floors: 2, site: 2800, far: 2.0, bcr: 55, cost: 24500, ching: 'linear', note: 'ออกแบบทางลาดขึ้น-ลงโป๊ะเทียบเรือที่รองรับระดับน้ำขึ้นลงและผู้ใช้รถเข็นได้อย่างปลอดภัย', noteEn: 'Tidal-adaptive gangway ramps engineered for safe wheelchair boarding.' },
+      { id: 'P58', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และกีฬา', catNameEn: '6. Hospitality & Sport', title: '58. ศูนย์ฝึกซ้อมกีฬาอีสปอร์ต (E-Sports Arena)', titleEn: '58. E-Sports Training & Broadcast Arena', cap: 180, circ: 28, h: 12.0, floors: 2, site: 1800, far: 2.5, bcr: 65, cost: 29000, ching: 'centralized', note: 'แยกห้องซ้อมทีม (Bootcamp) และห้องควบคุมการถ่ายทอดสดออกจากโถงผู้ชมและโซนคาเฟ่', noteEn: 'Isolate team bootcamps and broadcast control room from spectator arena and gaming cafe.' },
+      { id: 'P59', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และกีฬา', catNameEn: '6. Hospitality & Sport', title: '59. โรงคั่วกาแฟและศูนย์เรียนรู้เกษตรท่องเที่ยว', titleEn: '59. Specialty Coffee Roastery & Agri-Tourism Hub', cap: 90, circ: 26, h: 9.5, floors: 2, site: 2000, far: 2.0, bcr: 55, cost: 23000, ching: 'clustered', note: 'จัดวางห้องคั่วกาแฟให้ผู้เยี่ยมชมมองเห็นผ่านกระจกใสโดยแยกความร้อนและควันออกจากโซนชิมกาแฟ', noteEn: 'Glazed roastery showcase isolating heat and chaff exhaust from public cupping bar.' },
+      { id: 'P60', cat: '6', catName: '6. อาคารบริการ การท่องเที่ยว และกีฬา', catNameEn: '6. Hospitality & Sport', title: '60. ศูนย์กีฬาและนันทนาการชุมชนครบวงจร', titleEn: '60. Community Sports & Recreation Complex', cap: 320, circ: 32, h: 15.0, floors: 2, site: 4800, far: 2.0, bcr: 55, cost: 27000, ching: 'clustered', note: 'จัดวางโถงอเนกประสงค์เชื่อมโยงสนามกีฬาในร่ม สระว่ายน้ำ และลานออกกำลังกายกลางแจ้ง', noteEn: 'Connect central concourse with indoor courts, aquatics hall, and outdoor fitness plaza.' }
     ];
 
     const PROJECTS_DB = RAW_PROJECTS.map(p => {
@@ -1434,11 +1421,10 @@
       zoom3D: 1.0,
       show3DLabels: true,
       translucent3D: true,
-      baselineSnapshot: null,
       rationales: { bubble: '', massing: '', overall: '' }
     };
 
-    const VAULT_STORAGE_KEY = 'ABC_ARCHITECT_PROJECT_VAULT_V6';
+    const VAULT_STORAGE_KEY = 'ABC_ARCHITECT_PROJECT_VAULT_V8';
 
     // ==================== 4. INITIALIZATION & PROJECT LOADING ====================
     window.addEventListener('DOMContentLoaded', () => {
@@ -1553,25 +1539,9 @@
           '<div class="text-[10px] text-slate-500 font-mono-code">' + (isEn ? 'Cat: ' : 'หมวด: ') + escapeHtml(catDisplay) + ' • ' + (isEn ? 'Saved: ' : 'บันทึกเมื่อ: ') + escapeHtml(rec.savedAt) + '</div></div>' +
           '<div class="flex items-center gap-1.5">' +
           '<button onclick="loadFromVault(\'' + rec.vaultId + '\')" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-bold">' + (isEn ? '📂 Load' : '📂 เปิดใช้งาน') + '</button>' +
-          '<button onclick="renameVaultRecord(\'' + rec.vaultId + '\')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold">' + (isEn ? 'Rename' : 'เปลี่ยนชื่อ') + '</button>' +
           '<button onclick="deleteFromVault(\'' + rec.vaultId + '\')" class="px-2.5 py-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 font-bold">' + (isEn ? 'Del' : 'ลบ') + '</button>' +
           '</div></div>';
       }).join('');
-    }
-
-    function renameVaultRecord(vaultId) {
-      const records = getVaultRecords();
-      const idx = records.findIndex(r => r.vaultId === vaultId);
-      if (idx === -1) return;
-      const newTitle = document.getElementById('vaultSaveNameInput').value.trim();
-      if (!newTitle) {
-        showToast(appState.lang === 'en' ? 'Enter a new name in the input box above first' : 'กรุณาพิมพ์ชื่อใหม่ในช่องด้านบนก่อนกดเปลี่ยนชื่อ');
-        return;
-      }
-      records[idx].savedName = newTitle;
-      setVaultRecords(records);
-      renderVaultList();
-      showToast(appState.lang === 'en' ? 'Renamed saved record' : 'เปลี่ยนชื่อบันทึกเรียบร้อยแล้ว');
     }
 
     function loadFromVault(vaultId) {
@@ -1585,7 +1555,6 @@
 
       syncInputsFromProject();
       if (appState.bubbles.length === 0) initBubblePositions();
-      captureBaselineSnapshot(true);
       recalculateAll();
       closeModal('vaultModal');
       showToast((appState.lang === 'en' ? 'Loaded project: ' : 'โหลดโปรเจกต์: ') + rec.savedName);
@@ -1613,7 +1582,6 @@
           appState.rationales = data.rationales || { bubble: '', massing: '', overall: '' };
           syncInputsFromProject();
           initBubblePositions();
-          captureBaselineSnapshot(true);
           recalculateAll();
           closeModal('vaultModal');
           showToast(appState.lang === 'en' ? 'Imported JSON project successfully' : 'นำเข้าโปรเจกต์จากไฟล์ JSON สำเร็จ');
@@ -1715,7 +1683,6 @@
       document.getElementById('projectSelector').value = appState.project.id;
       syncInputsFromProject();
       initBubblePositions();
-      captureBaselineSnapshot(true);
       recalculateAll();
     }
 
@@ -1732,7 +1699,7 @@
       });
     }
 
-    // ==================== 5. STEP & COMPLETE BILINGUAL SWITCHING ====================
+    // ==================== 5. STEP & BILINGUAL SWITCHING ====================
     function switchStep(stepKey) {
       appState.activeStep = stepKey;
       document.querySelectorAll('.step-panel').forEach(el => el.classList.add('hidden'));
@@ -1759,32 +1726,32 @@
       const btnTh = document.getElementById('btnLangTh');
       const btnEn = document.getElementById('btnLangEn');
       if (!isEn) {
-        btnTh.className = 'px-2 py-1 rounded-md bg-slate-900 text-white transition';
-        btnEn.className = 'px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+        btnTh.className = 'px-2 py-0.5 rounded-md bg-slate-900 text-white transition';
+        btnEn.className = 'px-2 py-0.5 rounded-md text-slate-600 hover:text-slate-900 transition';
       } else {
-        btnEn.className = 'px-2 py-1 rounded-md bg-slate-900 text-white transition';
-        btnTh.className = 'px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+        btnEn.className = 'px-2 py-0.5 rounded-md bg-slate-900 text-white transition';
+        btnTh.className = 'px-2 py-0.5 rounded-md text-slate-600 hover:text-slate-900 transition';
       }
 
       const dict = {
         th: {
-          subtitle: 'ระบบวิเคราะห์พฤติกรรมผู้ใช้อาคารและการจัดทำรายการละเอียดโครงการทางสถาปัตยกรรม — อ.ณัชชา โลหะพิริยกุล และ อ.พรชัย โลหะพิริยกุล (มทร.สุวรรณภูมิ)',
-          saveProjectBtn: 'บันทึกโปรเจกต์',
-          snapshotBtn: 'จุดเปรียบเทียบ (Before/After)',
-          blankEvalBtn: 'โครงการว่าง (Not Evaluated)',
+          subtitle: 'ระบบวิเคราะห์พฤติกรรมผู้ใช้อาคารและการจัดทำรายการรายละเอียดโครงการทางสถาปัตยกรรม — อาจารย์ณัชชา โลหะพิริยกุล และ อาจารย์พรชัย โลหะพิริยกุล',
+          universityLine: '(มหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ)',
+          saveProjectBtn: 'บันทึก',
+          blankEvalBtn: 'โครงการว่าง',
           hscHeaderBtn: 'เปิด HSC',
           hscFullBtn: 'เปิด HSC (ศึกษาปัจจัยแนวคิดการสร้างพื้นที่)',
           refBtn: 'เอกสารอ้างอิง',
           printBtn: 'พิมพ์รายงาน',
           catalogLabel: 'โครงการกรณีศึกษา:',
           catAll: 'ทุกหมวดอาคาร (60 โครงการ)',
-          cat0: '0. โครงการว่าง (ทดสอบ Not Evaluated)',
+          cat0: '0. โครงการว่าง (Not Evaluated)',
           cat1: '1. อาคารพักอาศัย (10)',
-          cat2: '2. อาคารสำนักงานและพาณิชยกรรม (10)',
-          cat3: '3. อาคารการศึกษาและห้องปฏิบัติการ (10)',
-          cat4: '4. อาคารสาธารณสุขและฟื้นฟู (10)',
+          cat2: '2. อาคารการศึกษาและห้องสมุด (10)',
+          cat3: '3. อาคารสำนักงานและพาณิชยกรรม (10)',
+          cat4: '4. อาคารสาธารณสุขและผู้สูงอายุ (10)',
           cat5: '5. อาคารวัฒนธรรมและสาธารณะ (10)',
-          cat6: '6. อาคารบริการ การท่องเที่ยว และขนส่ง (10)',
+          cat6: '6. อาคารบริการ การท่องเที่ยว และกีฬา (10)',
           step0Title: 'ข้อมูลพื้นฐานและพารามิเตอร์โครงการ',
           projTitleLabel: 'ชื่อโครงการสถาปัตยกรรม',
           catLabel: 'หมวด (Neufert)',
@@ -1795,7 +1762,7 @@
           circFormulaTitle: 'ฐานคำนวณพื้นที่สัญจร (Circulation Formula)',
           circOptNet: 'วิธีที่ 1: NET × (1 + r) — ฐานพื้นที่สุทธิ NLA',
           circOptGross: 'วิธีที่ 2: NET ÷ (1 − r) — ฐานพื้นที่รวม Gross',
-          grossDisclaimer: '* Estimated Project Gross-up Area (Preliminary Gross Area Requirement) เป็นค่าประมาณการขั้น Programming แยกจาก Preliminary Statutory GFA ตามนิยามกฎหมายควบคุมอาคาร',
+          grossDisclaimer: '* Estimated Project Gross-up Area (Preliminary Gross Area Requirement) เป็นค่าประมาณการขั้น Programming แยกจาก Preliminary Statutory GFA ตามนิยามกฎหมายควบคุมอาคาร (ยังไม่หักพื้นที่ยกเว้น/ช่องเปิด)',
           neufertContextTitle: '📏 เกณฑ์อ้างอิง Neufert จำแนกตามลักษณะกิจกรรมเฉพาะห้อง:',
           penaHeading: 'กรอบวิเคราะห์ 5 ประการ (Peña & Parshall)',
           step05Code: 'ขั้นที่ 0.5',
@@ -1805,7 +1772,7 @@
           step1Code: 'ขั้นที่ 1',
           step1Tab: 'พฤติกรรม & เวลา',
           step2Code: 'ขั้นที่ 2',
-          step2Tab: 'ความสัมพันธ์ & ผัง',
+          step2Tab: 'ความสัมพันธ์ SLP',
           step3Code: 'ขั้นที่ 3',
           step3Tab: 'ปริมาตร 3 มิติ',
           step45Code: 'ขั้นที่ 4–5',
@@ -1880,8 +1847,8 @@
           btnAddRoom: '+ เพิ่มองค์ประกอบรอง (ห้อง)',
           areaSummaryTitle: '📐 สรุปความต้องการพื้นที่ใช้สอยรวมทั้งโครงการ (3-Tier Area Summary)',
           tier1Sub: 'พื้นที่ใช้สอยสุทธิภายในห้องทั้งหมด',
-          tier2Sub: 'ทางเดิน โถงลิฟต์ บันไดหนีไฟ และผนัง',
-          statGfaSub: 'หักพื้นที่ยกเว้น/ช่องเปิดตามนิยามกฎหมาย',
+          tier2Sub: 'ทางเดิน โถงลิฟต์ บันไดหนีไฟ และผนัง (ค่าสมมติฐานปรับได้)',
+          statGfaSub: 'ประมาณการเบื้องต้น (ยังไม่รวมข้อยกเว้นตามกฎหมาย)',
           siteFeasibilityTitle: '🏗️ ตรวจสอบบริบทที่ดิน (FAR / BCR) และงบประมาณก่อสร้างเบื้องต้น',
           siteAreaLabel: 'ขนาดที่ดิน (ตร.ม.)',
           farLabel: 'FAR สูงสุด (เท่า)',
@@ -1906,23 +1873,23 @@
           chkPrayerLabel: 'ห้องละหมาด (User Req.)'
         },
         en: {
-          subtitle: 'Architectural Behavioral Analysis & Space Programming System — Natcha Lohapiriyakul & Pornchai Lohapiriyakul (RMUTSB)',
-          saveProjectBtn: 'Save Project',
-          snapshotBtn: 'Before/After Snapshot',
-          blankEvalBtn: 'Blank Project (Not Evaluated)',
+          subtitle: 'Architectural Behavioral Programming & Spatial Feasibility Studio — Ajarn Natcha Lohapiriyakul & Ajarn Pornchai Lohapiriyakul',
+          universityLine: '(Rajamangala University of Technology Suvarnabhumi)',
+          saveProjectBtn: 'Save',
+          blankEvalBtn: 'Blank (Not Eval)',
           hscHeaderBtn: 'Open HSC',
           hscFullBtn: 'Open HSC (Spatial Concept & Factors)',
           refBtn: 'References',
           printBtn: 'Print Report',
           catalogLabel: 'Case Study Projects:',
           catAll: 'All Building Categories (60 Projects)',
-          cat0: '0. Blank Project (Not Evaluated Test)',
-          cat1: '1. Residential Buildings (10)',
-          cat2: '2. Office & Commercial Buildings (10)',
-          cat3: '3. Educational & Laboratory Buildings (10)',
-          cat4: '4. Healthcare & Wellness Facilities (10)',
-          cat5: '5. Cultural & Public Buildings (10)',
-          cat6: '6. Hospitality, Tourism & Transport Facilities (10)',
+          cat0: '0. Blank Project (Not Evaluated)',
+          cat1: '1. Residential (10)',
+          cat2: '2. Education & Library (10)',
+          cat3: '3. Office & Commercial (10)',
+          cat4: '4. Healthcare & Elderly (10)',
+          cat5: '5. Cultural & Public (10)',
+          cat6: '6. Hospitality & Sport (10)',
           step0Title: 'Project Identity & Base Parameters',
           projTitleLabel: 'Architectural Project Title',
           catLabel: 'Category (Neufert)',
@@ -1933,7 +1900,7 @@
           circFormulaTitle: 'Circulation Calculation Basis',
           circOptNet: 'Method 1: NET × (1 + r) — Based on Net Area (NLA)',
           circOptGross: 'Method 2: NET ÷ (1 − r) — Based on Gross Area',
-          grossDisclaimer: '* Estimated Project Gross-up Area (Preliminary Gross Area Requirement) is a preliminary programming estimate, distinct from Preliminary Statutory GFA under building control law.',
+          grossDisclaimer: '* Estimated Project Gross-up Area (Preliminary Gross Area Requirement) is a preliminary programming estimate, distinct from Preliminary Statutory GFA under building control law (excludes statutory exemptions/voids).',
           neufertContextTitle: '📏 Neufert Benchmarks Classified by Room Activity Type:',
           penaHeading: '5-Step Programming Framework (Peña & Parshall)',
           step05Code: 'STEP 0.5',
@@ -2018,8 +1985,8 @@
           btnAddRoom: '+ Add Space Item (Room)',
           areaSummaryTitle: '📐 Total Project Space Requirement (3-Tier Area Summary)',
           tier1Sub: 'Net assignable floor area inside all rooms',
-          tier2Sub: 'Corridors, elevator cores, fire stairs & walls',
-          statGfaSub: 'Excludes statutory voids & exempt areas per building law',
+          tier2Sub: 'Corridors, elevator cores, fire stairs & walls (adjustable assumption)',
+          statGfaSub: 'Preliminary estimate (excludes statutory voids & exempt areas)',
           siteFeasibilityTitle: '🏗️ Site Context (FAR / BCR) & Preliminary Construction Budget',
           siteAreaLabel: 'Site Area (m²)',
           farLabel: 'Max FAR Ratio',
@@ -2051,10 +2018,13 @@
         if (activeDict[key]) el.textContent = activeDict[key];
       });
 
-      // Translate Neufert list, placeholders, footnotes & modals
+      document.getElementById('leftCircLabel').textContent = isEn
+        ? '2) Building Support & Circ. (Adjustable Assumption):'
+        : '2) Building Support & Circ. (สมมติฐานปรับได้):';
+
       document.getElementById('neufertContextList').innerHTML = isEn
-        ? '<li><strong>Office Workstation:</strong> 2.5–3.5 m²/person (excluding circulation)</li><li><strong>Lecture Classroom:</strong> 1.8–2.5 m²/person</li><li><strong>Design Studio / Laboratory:</strong> 4.5–6.0 m²/person (drafting tables & equipment)</li>'
-        : '<li><strong>ห้องทำงานสำนักงาน (Office Workstation):</strong> 2.5–3.5 ตร.ม./คน</li><li><strong>ห้องเรียนบรรยาย (Lecture Classroom):</strong> 1.8–2.5 ตร.ม./คน</li><li><strong>สตูดิโอออกแบบ/ห้องปฏิบัติการ (Design Studio/Lab):</strong> 4.5–6.0 ตร.ม./คน</li>';
+        ? '<li><strong>Office Workstation:</strong> 2.5–3.5 m²/person</li><li><strong>Lecture Classroom:</strong> 1.8–2.5 m²/person</li><li><strong>Design Studio / Lab:</strong> 4.5–6.0 m²/person</li><li><strong>Elderly Living:</strong> 12.0–18.0 m²/person</li>'
+        : '<li><strong>ห้องทำงานสำนักงาน (Office Workstation):</strong> 2.5–3.5 ตร.ม./คน</li><li><strong>ห้องเรียนบรรยาย (Lecture Classroom):</strong> 1.8–2.5 ตร.ม./คน</li><li><strong>สตูดิโอออกแบบ/ห้องปฏิบัติการ (Design Studio/Lab):</strong> 4.5–6.0 ตร.ม./คน</li><li><strong>พื้นที่พักอาศัยผู้สูงอายุ (Elderly Living):</strong> 12.0–18.0 ตร.ม./คน</li>';
 
       document.getElementById('slpWeightFootnote').textContent = isEn
         ? '* Note: Numeric weights (+5, +3, +2, +1, 0, -10) are developer-defined computational scores mapped onto Richard Muther’s standard A–E–I–O–U–X relationship scale.'
@@ -2069,47 +2039,6 @@
       document.getElementById('inputFar').placeholder = isEn ? 'e.g. 2.0' : 'เช่น 2.0';
       document.getElementById('inputBcr').placeholder = isEn ? 'e.g. 60' : 'เช่น 60';
       document.getElementById('inputUnitCost').placeholder = isEn ? 'e.g. 20000' : 'เช่น 20000';
-      document.getElementById('rationaleBubble').placeholder = isEn
-        ? 'Explain spatial adjacency decisions, public-to-private buffering, and X-conflict separations...'
-        : 'อธิบายเหตุผลการเลือกความใกล้ชิดและการแยกโซน เช่น วางโถงต้อนรับติดพื้นที่หลัก (A) เพื่อความชัดเจนในการเข้าถึง และแยกห้องเครื่องออกจากพื้นที่พักอาศัย (X)...';
-      document.getElementById('rationaleMassing').placeholder = isEn
-        ? 'Explain why this spatial organization pattern best fits user behavior, access thresholds, and circulation...'
-        : 'อธิบายเหตุผลที่เลือกรูปแบบการจัดที่ว่างนี้ ว่าสอดคล้องกับพฤติกรรมผู้ใช้ การควบคุมสิทธิ์เข้าถึง และเส้นทางสัญจรอย่างไร...';
-      document.getElementById('rationaleOverall').placeholder = isEn
-        ? 'Summarize alignment between HSC human factors, site FAR/BCR limits, and preliminary budget...'
-        : 'สรุปความสอดคล้องระหว่างผลศึกษาปัจจัยมนุษย์จาก HSC ข้อจำกัดผังเมือง (FAR/BCR) และงบประมาณเบื้องต้น...';
-
-      // Translate Modals
-      document.getElementById('refModalTitle').textContent = isEn ? '📚 Architectural Programming References & Legal Framework' : '📚 เอกสารอ้างอิงและกรอบทฤษฎีทางสถาปัตยกรรมศาสตร์';
-      document.getElementById('addUserModalTitle').textContent = isEn ? '+ Add Building User Group (2-Axis Classification)' : '+ เพิ่มกลุ่มผู้ใช้อาคาร (2-Axis Classification)';
-      document.getElementById('lblNewUserName').textContent = isEn ? 'User Group Name & Profile' : 'ชื่อกลุ่มผู้ใช้และคุณลักษณะเฉพาะ';
-      document.getElementById('lblNewUserRole').textContent = isEn ? 'Mission Role Axis' : 'แกนบทบาท (Role)';
-      document.getElementById('lblNewUserCont').textContent = isEn ? 'Continuity Axis' : 'แกนความต่อเนื่อง';
-      document.getElementById('lblNewUserCount').textContent = isEn ? 'Count (Pax)' : 'จำนวน (คน)';
-      document.getElementById('lblNewUserStart').textContent = isEn ? 'Start (Hr)' : 'เริ่ม (ชม.)';
-      document.getElementById('lblNewUserEnd').textContent = isEn ? 'End (Hr)' : 'เลิก (ชม.)';
-      document.getElementById('lblNewUserAct').textContent = isEn ? 'Primary Activity' : 'กิจกรรมหลัก';
-      document.getElementById('lblNewUserEnv').textContent = isEn ? 'Environmental, Ergonomic & Safety (8D)' : 'มิติสภาพแวดล้อม สรีระ และความปลอดภัย (8D)';
-      document.getElementById('lblNewUserZone').textContent = isEn ? 'Access Zone Threshold' : 'สิทธิ์การเข้าถึงโซน (Access Zone)';
-      document.getElementById('btnCancelUser').textContent = isEn ? 'Cancel' : 'ยกเลิก';
-      document.getElementById('btnSaveUser').textContent = isEn ? 'Add User Group' : 'เพิ่มกลุ่มผู้ใช้';
-
-      document.getElementById('addRoomModalTitle').textContent = isEn ? '+ Add Space Item (Sub-Component)' : '+ เพิ่มองค์ประกอบรอง (รายการพื้นที่/ห้อง)';
-      document.getElementById('lblNewRoomTh').textContent = isEn ? 'Room Name (Thai)' : 'ชื่อห้อง / พื้นที่ใช้สอย (ภาษาไทย)';
-      document.getElementById('lblNewRoomEn').textContent = isEn ? 'Room Name (English)' : 'ชื่อห้อง (English)';
-      document.getElementById('lblNewRoomComp').textContent = isEn ? 'Master Component' : 'องค์ประกอบหลัก';
-      document.getElementById('lblNewRoomZone').textContent = isEn ? 'Access Zone' : 'โซนเข้าถึง';
-      document.getElementById('lblNewRoomQty').textContent = isEn ? 'Quantity' : 'จำนวนห้อง';
-      document.getElementById('lblNewRoomArea').textContent = isEn ? 'ABC Reference Area/Unit (m²)' : 'พื้นที่อ้างอิงต่อห้องจาก ABC (ตร.ม.)';
-      document.getElementById('btnCancelRoom').textContent = isEn ? 'Cancel' : 'ยกเลิก';
-      document.getElementById('btnSaveRoom').textContent = isEn ? 'Add Space' : 'เพิ่มห้อง';
-
-      document.getElementById('vaultModalTitle').textContent = isEn ? '💾 Project Vault (Local Workspace Storage)' : '💾 คลังบันทึกโปรเจกต์ (Project Vault)';
-      document.getElementById('vaultModalSub').textContent = isEn ? 'Save organization, 2-axis users, SVG bubble diagram, 3D massing & HSC verified areas locally.' : 'บันทึกสถานะการทำงาน ผังองค์กร ผู้ใช้ 2 แกน ผังฟองสบู่ 3 มิติ และค่าพื้นที่จาก HSC ลงในเครื่อง';
-      document.getElementById('vaultSaveHeading').textContent = isEn ? 'Save Current Workspace to Vault' : 'บันทึกโปรเจกต์ปัจจุบันลงคลัง (Save Current Workspace)';
-      document.getElementById('btnVaultSaveNow').textContent = isEn ? '💾 Save Now' : '💾 บันทึกทันที';
-      document.getElementById('lblImportJson').childNodes[0].textContent = isEn ? '📂 Import Project (.json) ' : '📂 นำเข้าไฟล์โปรเจกต์ (.json) ';
-      document.getElementById('btnVaultDone').textContent = isEn ? 'Done' : 'เสร็จสิ้น';
 
       const styleBtn = document.getElementById('btn3DStyleMode');
       if (styleBtn) {
@@ -2189,8 +2118,7 @@
       document.getElementById('leftNlaVal').textContent = nla.toLocaleString() + unitSqm;
       document.getElementById('leftCircVal').textContent = '+' + supportArea.toLocaleString() + unitSqm;
       document.getElementById('leftGrossVal').textContent = activeGross.toLocaleString() + unitSqm;
-      const leftStatEl = document.getElementById('leftStatGfaVal');
-      if (leftStatEl) leftStatEl.textContent = statutoryGfa.toLocaleString() + unitSqm;
+      document.getElementById('leftStatGfaVal').textContent = statutoryGfa.toLocaleString() + unitSqm;
 
       renderPenaCards(nla, activeGross);
       renderOrgSection();
@@ -2231,7 +2159,7 @@
       ).join('');
     }
 
-    // ==================== 8. STEP 0.5: PROJECT-SPECIFIC ORG CHART ====================
+    // ==================== 8. STEP 0.5: ORG CHART ====================
     function renderOrgSection() {
       const p = appState.project;
       const isEn = appState.lang === 'en';
@@ -2280,7 +2208,7 @@
       recalculateAll();
     }
 
-    // ==================== 9. STEP 0.8: PROJECT-SPECIFIC 2-AXIS USER CLASSIFICATION ====================
+    // ==================== 9. STEP 0.8: 2-AXIS USER CLASSIFICATION ====================
     function renderUserClassificationSection() {
       const p = appState.project;
       const isEn = appState.lang === 'en';
@@ -2334,8 +2262,8 @@
           '<td class="p-2.5"><select onchange="updateUserGroupAxis(' + idx + ', \'continuity\', this.value)" class="px-2 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ' + contCls + '">' +
           '<option value="Permanent"' + (g.continuity === 'Permanent' ? ' selected' : '') + '>' + (isEn ? 'Permanent' : 'Permanent (ประจำ)') + '</option>' +
           '<option value="Transient"' + (g.continuity === 'Transient' ? ' selected' : '') + '>' + (isEn ? 'Transient' : 'Transient (ชั่วคราว)') + '</option></select></td>' +
-          '<td class="p-2.5 text-center"><input type="number" min="1" value="' + g.count + '" onchange="updateUserGroupCount(' + idx + ', this.value)" class="w-14 px-1.5 py-1 rounded-lg border border-slate-300 font-mono-code font-bold text-center tabular-nums" /></td>' +
-          '<td class="p-2.5 font-mono-code text-[11px] text-slate-700 tabular-nums">' + g.start + ':00–' + g.end + ':00</td>' +
+          '<td class="p-2.5 text-center"><input type="number" min="1" value="' + g.count + '" onchange="updateUserGroupCount(' + idx + ', this.value)" class="w-14 px-1.5 py-1 rounded-lg border border-slate-300 font-mono-code font-bold text-center" /></td>' +
+          '<td class="p-2.5 font-mono-code text-[11px] text-slate-700">' + g.start + ':00–' + g.end + ':00</td>' +
           '<td class="p-2.5"><select onchange="updateUserGroupAxis(' + idx + ', \'zone\', this.value)" class="px-2 py-1 rounded-lg text-[10px] font-bold text-white cursor-pointer" style="background:' + z.color + '">' +
           '<option value="PUB"' + (g.zone === 'PUB' ? ' selected' : '') + '>PUB • Public</option>' +
           '<option value="SEMI"' + (g.zone === 'SEMI' ? ' selected' : '') + '>SEMI • Semi-Public</option>' +
@@ -2392,7 +2320,7 @@
       recalculateAll();
     }
 
-    // ==================== 10. STEP 1: 8-DIMENSIONAL BEHAVIOR & 24H GANTT SCHEDULE ====================
+    // ==================== 10. STEP 1: 24H GANTT SCHEDULE ====================
     function renderBehavior24hSection() {
       const groups = appState.project.userGroups;
       const isEn = appState.lang === 'en';
@@ -2455,13 +2383,13 @@
         return '<tr class="hover:bg-slate-50">' +
           '<td class="p-2.5"><div class="font-bold text-slate-900">' + escapeHtml(groupName) + '</div><div class="text-[10px] text-slate-500 font-semibold">' + g.role + ' • ' + g.continuity + '</div></td>' +
           '<td class="p-2.5 font-semibold text-slate-700">' + escapeHtml(groupAct) + '</td>' +
-          '<td class="p-2.5 font-mono-code text-slate-700 tabular-nums">' + s + ':00–' + e + ':00 (' + dur + durUnit + '</td>' +
-          '<td class="p-2.5 text-center font-mono-code font-bold text-slate-900 tabular-nums">' + g.count + ' / ' + g.count + '</td>' +
+          '<td class="p-2.5 font-mono-code text-slate-700">' + s + ':00–' + e + ':00 (' + dur + durUnit + '</td>' +
+          '<td class="p-2.5 text-center font-mono-code font-bold text-slate-900">' + g.count + ' / ' + g.count + '</td>' +
           '<td class="p-2.5 text-slate-700">' + escapeHtml(groupEnv) + '</td></tr>';
       }).join('');
     }
 
-    // ==================== 11. STEP 2: SLP MATRIX & 1:1 DRAGGABLE SVG BUBBLE DIAGRAM ====================
+    // ==================== 11. STEP 2: SLP MATRIX & SVG BUBBLE DIAGRAM ====================
     function toggleSubView(mode) {
       appState.subView = mode;
       const isBubble = mode === 'bubble';
@@ -2585,7 +2513,7 @@
           '<circle cx="' + b.x + '" cy="' + b.y + '" r="' + (radius + 5) + '" fill="' + z.color + '" fill-opacity="0.16" stroke="' + z.color + '" stroke-width="1" stroke-opacity="0.55" />' +
           '<circle cx="' + b.x + '" cy="' + b.y + '" r="' + radius + '" fill="' + z.color + '" stroke="#ffffff" stroke-width="2.5" />' +
           '<text x="' + b.x + '" y="' + (b.y - 8) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#ffffff" opacity="0.9" pointer-events="none">' + escapeHtml(rm.code) + '</text>' +
-          '<text x="' + b.x + '" y="' + (b.y + 6) + '" text-anchor="middle" font-family="IBM Plex Sans Thai, Noto Sans Thai, Plus Jakarta Sans, Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff" pointer-events="none">' + escapeHtml(labelShort) + '</text>' +
+          '<text x="' + b.x + '" y="' + (b.y + 6) + '" text-anchor="middle" font-family="IBM Plex Sans Thai, Plus Jakarta Sans, Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff" pointer-events="none">' + escapeHtml(labelShort) + '</text>' +
           '<text x="' + b.x + '" y="' + (b.y + 20) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#ffffff" opacity="0.95" pointer-events="none">' + area + ' m²</text>' +
           '</g>';
       });
@@ -2625,7 +2553,7 @@
 
       circPanel.innerHTML =
         '<div class="flex flex-wrap items-center justify-between gap-1">' +
-        '<span class="font-bold text-slate-900">' + (isEn ? '🚶 4-Stream Circulation Separation & Intersection Check' : '🚶 การตรวจสอบการแยกเส้นทางสัญจร 4 สาย (Circulation Check)') + '</span>' +
+        '<span class="font-bold text-slate-900">' + (isEn ? '🚶 4-Route Circulation Separation & Conflict Check' : '🚶 การตรวจสอบการแยกเส้นทางสัญจร 4 สาย (Circulation Check)') + '</span>' +
         '<span class="px-2 py-0.5 rounded font-mono-code text-[10px] font-bold ' + (hasCrossingRisk ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800') + '">' +
         (hasCrossingRisk ? (isEn ? 'Crossing Alert' : 'พบความเสี่ยงจุดตัดเส้นทาง') : (isEn ? '4 Streams Separated' : 'แยก 4 เส้นทางชัดเจน')) + '</span></div>' +
         '<div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10px]">' +
@@ -2698,7 +2626,7 @@
       }).join('');
     }
 
-    // ==================== 12. STEP 3: TRANSLUCENT 3D MASSING ALTERNATIVES ====================
+    // ==================== 12. STEP 3: 3D MASSING ALTERNATIVES ====================
     function setChingType(type) {
       appState.chingType = type;
       appState.project.ching = type;
@@ -3014,19 +2942,6 @@
         drawFace([3, 0, 4, 7], 0.68);
         drawFace([4, 5, 6, 7], 0.96);
 
-        if (isGlass) {
-          ctx.save();
-          ctx.strokeStyle = '#ffffff';
-          ctx.globalAlpha = 0.88;
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(pts[4].x, pts[4].y);
-          [5, 6, 7].forEach(i => ctx.lineTo(pts[i].x, pts[i].y));
-          ctx.closePath();
-          ctx.stroke();
-          ctx.restore();
-        }
-
         if (appState.show3DLabels) {
           const topCenter = project3D(b.x, h + 8, b.z);
           const fullRoomName = getRoomDisplayName(b.rm);
@@ -3034,7 +2949,7 @@
           const unitLabel = appState.lang === 'en' ? ' m²)' : ' ตร.ม.)';
           const labelTxt = fullRoomName + ' (' + areaVal + unitLabel;
 
-          ctx.font = '600 10.5px "IBM Plex Sans Thai", "Noto Sans Thai", "Plus Jakarta Sans", "Inter", sans-serif';
+          ctx.font = '600 10.5px "IBM Plex Sans Thai", "Plus Jakarta Sans", "Inter", sans-serif';
           const tw = ctx.measureText(labelTxt).width + 12;
           ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
           ctx.strokeStyle = zMeta.color;
@@ -3183,8 +3098,6 @@
           badge.textContent = isEn ? ('EXCEED — Over FAR (+' + (statutoryGfa - maxFarArea).toLocaleString() + ' m²)') : ('EXCEED — เกินเกณฑ์เบื้องต้น (+' + (statutoryGfa - maxFarArea).toLocaleString() + ' ตร.ม.)');
         }
       }
-
-      renderVersionComparePanel(nla, activeGross, Number(p.cost) > 0 ? activeGross * p.cost : 0);
     }
 
     function updateRoomQty(id, val) {
@@ -3219,52 +3132,6 @@
         rm.sourceTag = tag;
         recalculateAll();
       }
-    }
-
-    function captureBaselineSnapshot(silent) {
-      const p = appState.project;
-      if (!p) return;
-      const nla = p.rooms.reduce((sum, r) => sum + getRoomNetTotal(r), 0);
-      const rRatio = Number(p.circ) / 100;
-      const gross = appState.circMethod === 'gross' && rRatio < 0.95
-        ? Math.round(nla / (1 - rRatio))
-        : Math.round(nla * (1 + rRatio));
-      const totalUsers = p.userGroups.reduce((s, g) => s + Number(g.count || 0), 0);
-      appState.baselineSnapshot = {
-        capturedAt: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }),
-        users: totalUsers,
-        nla: nla,
-        gross: gross,
-        budget: gross * Number(p.cost || 0)
-      };
-      if (!silent) {
-        recalculateAll();
-        showToast(appState.lang === 'en' ? 'Baseline snapshot captured for Before/After comparison' : 'บันทึกจุดเปรียบเทียบ (Before/After Snapshot) เรียบร้อยแล้ว');
-      }
-    }
-
-    function renderVersionComparePanel(curNla, curGross, curBudget) {
-      const box = document.getElementById('versionCompareContainer');
-      if (!box || !appState.baselineSnapshot) return;
-      const isEn = appState.lang === 'en';
-      const base = appState.baselineSnapshot;
-      const curUsers = appState.project.userGroups.reduce((s, g) => s + Number(g.count || 0), 0);
-      const dUsers = curUsers - base.users;
-      const dNla = curNla - base.nla;
-      const dGross = curGross - base.gross;
-      const dBudget = curBudget - base.budget;
-      const fmtDelta = (v, unit) => (v === 0 ? '0' + unit : (v > 0 ? '+' : '') + v.toLocaleString() + unit);
-
-      box.innerHTML =
-        '<div class="flex flex-wrap items-center justify-between gap-2">' +
-        '<div class="font-bold text-amber-950">📸 ' + (isEn ? 'Project Version Snapshot Comparison (Before vs. Current)' : 'เปรียบเทียบผลกระทบการปรับเปลี่ยนโครงการ (Before vs. After Snapshot)') + ' <span class="font-mono-code text-[10px] text-amber-700">(' + base.capturedAt + ')</span></div>' +
-        '<button onclick="captureBaselineSnapshot(false)" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-[10px]">' + (isEn ? 'Update Baseline' : 'ตั้งค่าปัจจุบันเป็นจุดเริ่มใหม่') + '</button></div>' +
-        '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">' +
-        '<div class="p-2 rounded-xl bg-white border border-amber-200"><div class="text-slate-500 text-[10px]">' + (isEn ? 'Total Users' : 'จำนวนผู้ใช้รวม') + '</div><div class="font-mono-code font-bold text-slate-900">' + base.users + ' → ' + curUsers + ' <span class="text-amber-700">(' + fmtDelta(dUsers, '') + ')</span></div></div>' +
-        '<div class="p-2 rounded-xl bg-white border border-amber-200"><div class="text-slate-500 text-[10px]">Net Area (NLA)</div><div class="font-mono-code font-bold text-slate-900">' + base.nla.toLocaleString() + ' → ' + curNla.toLocaleString() + ' <span class="text-amber-700">(' + fmtDelta(dNla, ' m²') + ')</span></div></div>' +
-        '<div class="p-2 rounded-xl bg-white border border-amber-200"><div class="text-slate-500 text-[10px]">Est. Gross-up</div><div class="font-mono-code font-bold text-slate-900">' + base.gross.toLocaleString() + ' → ' + curGross.toLocaleString() + ' <span class="text-amber-700">(' + fmtDelta(dGross, ' m²') + ')</span></div></div>' +
-        '<div class="p-2 rounded-xl bg-white border border-amber-200"><div class="text-slate-500 text-[10px]">' + (isEn ? 'Est. Budget' : 'งบประมาณเบื้องต้น') + '</div><div class="font-mono-code font-bold text-slate-900">' + (Math.round((curBudget / 1000000) * 10) / 10) + 'M <span class="text-amber-700">(' + fmtDelta(Math.round(dBudget / 1000), 'k') + ')</span></div></div>' +
-        '</div>';
     }
 
     function confirmAddRoom() {
